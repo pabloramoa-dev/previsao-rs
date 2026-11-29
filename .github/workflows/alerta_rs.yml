@@ -57,7 +57,7 @@ jobs:
     needs: prechecagem
     if: ${{ always() && (github.event_name != 'schedule' || (vars.AUTOMATION_ENABLED == 'true' && needs.prechecagem.outputs.seguir == 'sim')) }}
     concurrency:
-      group: canal-publicacao
+      group: alerta-preventivo-rs
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
