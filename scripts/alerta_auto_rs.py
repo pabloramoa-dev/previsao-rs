@@ -97,12 +97,13 @@ def prioridades_rs(agora=None) -> set[str]:
 def municipios(aviso: dict) -> list[str]:
     """Nomes dos municípios do RS no aviso (texto do INMET; senão, cidades cadastradas)."""
     txt = aviso.get("municipios_texto") or ""
-    nomes = [n.strip() for n in re.findall(r"([^,()]+?)\s*-\s*RS\s*\(\s*43\d{5}\s*\)", txt)]
+    nomes_por_codigo = {codigo: n.strip() for n, codigo in re.findall(r"([^,()]+?)\s*-\s*RS\s*\(\s*(43\d{5})\s*\)", txt)}
+    nomes = list(nomes_por_codigo.values())
     mapa = nomes_ibge()
     codigos = {str(c) for c in aviso.get('geocodes_rs', [])}
     if codigos:
         # Não mencionar município fora dos geocodes oficiais.
-        nomes = [mapa[c] for c in sorted(codigos) if c in mapa]
+        nomes = [nomes_por_codigo.get(c) or mapa[c] for c in sorted(codigos) if c in nomes_por_codigo or c in mapa]
     prioridades = prioridades_rs()
     nomes_prioritarios = {mapa[c].casefold() for c in codigos & prioridades if c in mapa}
     nomes.sort(key=lambda n: (n.casefold() not in nomes_prioritarios, n.casefold()))
@@ -219,7 +220,7 @@ def roteiro(aviso: dict, todos: list[dict], agora: datetime) -> dict:
                 del falas[i]
                 break
 
-    mostrados = nomes[:15]
+    mostrados = nomes
     lista_legenda = ", ".join(mostrados) + (f" e mais {qtd - len(mostrados)}" if qtd > len(mostrados) and mostrados else "")
     leg = [f"⚠️ {COR[n]} · {orgao.upper()} — {tipo_up} no RS",
            f"🕒 Válido {ate}",
@@ -227,6 +228,9 @@ def roteiro(aviso: dict, todos: list[dict], agora: datetime) -> dict:
     leg += [f"• {r}" for r in riscos]
     if outros:
         leg.append("Outros avisos vigentes no RS: " + ", ".join(outros))
+    if len("\n".join(leg)) > 1700:
+        leg[2] = f"📍 {qtd} municípios; consulte a relação completa na fonte oficial."
+    leg.append("Fonte oficial: " + str(aviso.get("fonte") or "https://avisos.inmet.gov.br/"))
     leg += ["", "Defesa Civil: 199 · Bombeiros: 193",
             "Manda pra quem mora no RS! {arroba}",
             "", "#AlertaRS #TempoRS #PrevisaoRS"]
