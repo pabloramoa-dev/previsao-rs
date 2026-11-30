@@ -1,13 +1,13 @@
 name: Alerta RS 24h (Bira e Bia)
 
 # Consulta avisos oficiais a cada 15 min (GitHub pode atrasar).
-# Alerta laranja/vermelho a qualquer hora; amarelo na janela 10h00–15h.
+# Alerta laranja/vermelho a qualquer hora; amarelo na janela 11h00–15h.
 # Mantém gate, idempotência, Reel e Story; push/manual padrão sem publicar.
 
 on:
   schedule:
     - cron: "5,20,35,50 * * * *"
-    - cron: "0 13 * * *"
+    - cron: "0 14 * * *"
   push:
     paths:
       - '.github/workflows/alerta_rs.yml'
@@ -26,7 +26,7 @@ permissions:
   contents: write
 
 env:
-  ALVO: "10:00"
+  ALVO: "11:00"
   PRAZO: "15:00"
   FUSO_UTC: "-3"
 
