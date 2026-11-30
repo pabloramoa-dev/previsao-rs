@@ -24,6 +24,18 @@
       "publicado_em": "2026-11-28T14:30:41.943113-03:00",
       "story_container": "18026235443747073",
       "story_media_id": "17917430829482827"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-no-rio-uruguai-risco-muito-alto-de-inundacao-em-itaqui-6b0cb37d60130",
+      "nivel": 3,
+      "tipo": "Inundação do Rio Uruguai",
+      "fim": "2026-11-30T19:30:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "media_id": "17998260326874808",
+      "publicado_em": "2026-11-29T22:59:08.122307-03:00",
+      "story_container": "18026600732747073",
+      "story_media_id": "17966321943252147"
     }
   ]
 }
