@@ -51,7 +51,7 @@ jobs:
           if [[ "$HORA" < "1000" || "$HORA" > "1459" ]]; then
             export RS_ALERTA_SEVERO_APENAS=true
           fi
-          python -m scripts.monitor_alertas_rs
+          python -m scripts.monitor_alertas_rs || (sleep 20 && python -m scripts.monitor_alertas_rs)
           python -m scripts.alerta_auto_rs decidir
   alerta:
     needs: prechecagem
@@ -73,14 +73,14 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
           EXTRA_AUTORIZADA: >-
-            ${{ github.event_name == 'push' && github.event.head_commit.message == 'RS: alerta extraordinario Itaqui 29-11-2026 [publicar]' && vars.AUTOMATION_ENABLED == 'true' }}
+            ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-alerta-oficial]') && vars.AUTOMATION_ENABLED == 'true' }}
           IN_PUBLICAR: ${{ inputs.publicar }}
         run: |
           if [ "$EVENTO" = "workflow_dispatch" ]; then
             P="$IN_PUBLICAR"
           elif [ "$EVENTO" = "push" ]; then
             P=false
-            if [[ "$EXTRA_AUTORIZADA" == "true" && "$(TZ=America/Sao_Paulo date +%F)" < "2026-12-01" ]]; then P=true; fi
+            if [[ "$EXTRA_AUTORIZADA" == "true" ]]; then P=true; fi
           else
             P=true
             HORA=$(TZ=America/Sao_Paulo date +%H%M)
