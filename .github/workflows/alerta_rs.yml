@@ -72,7 +72,8 @@ jobs:
         id: modo
         env:
           EVENTO: ${{ github.event_name }}
-          EXTRA_AUTORIZADA: ${{ github.event_name == 'push' && github.event.head_commit.message == 'RS: alerta extraordinario Itaqui 29-11-2026 [publicar]' && vars.AUTOMATION_ENABLED == 'true' }}
+          EXTRA_AUTORIZADA: >-
+            ${{ github.event_name == 'push' && github.event.head_commit.message == 'RS: alerta extraordinario Itaqui 29-11-2026 [publicar]' && vars.AUTOMATION_ENABLED == 'true' }}
           IN_PUBLICAR: ${{ inputs.publicar }}
         run: |
           if [ "$EVENTO" = "workflow_dispatch" ]; then
