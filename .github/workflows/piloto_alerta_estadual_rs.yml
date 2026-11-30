@@ -1,0 +1,78 @@
+name: Alerta real estadual RS - revisao sem publicar
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/piloto_alerta_estadual_rs.yml'
+permissions:
+  contents: read
+jobs:
+  alerta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Consultar fontes oficiais novamente
+        run: |
+          pip install -q PyYAML
+          python -m scripts.monitor_alertas_rs
+      - name: Roteiro estadual real para aprovacao
+        run: |
+          python - <<'PY'
+          import json, yaml
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          d=json.load(open('output/alertas_rs.json'))
+          now=datetime.now(ZoneInfo('America/Sao_Paulo'))
+          assert now.date().isoformat() in ('2026-11-29','2026-11-30'), 'Boletins editoriais precisam de nova verificacao'
+          alerts=[a for a in d['avisos'] if datetime.fromisoformat(a['fim'])>now]
+          assert alerts, 'Sem aviso oficial vigente'
+          codes=set().union(*(set(a['geocodes_rs']) for a in alerts))
+          assert codes=={'4310603'}, 'Novos municipios em alerta: revisar roteiro antes de renderizar'
+          a=next(a for a in alerts if 'itaqui' in a['id_aviso'] and a['severidade']=='Grande perigo')
+          assert datetime.fromisoformat(a['fim']).isoformat()=='2026-11-30T19:30:00-03:00'
+          r={
+            'tipo':'alerta','apresenta':'bia','validade':'2026-11-30T19:30','titulo':'ALERTA NO RIO GRANDE DO SUL',
+            'etiquetas':['DEFESA CIVIL RS','RISCO MUITO ALTO EM ITAQUI'],
+            'ceu':'tempestade','trilha':False,
+            'fonte':'Defesa Civil RS: alerta de Itaqui (29/11, 20h21) e boletins meteorológico e hidrológico (29/11, 12h47 e 12h45).',
+            'ticker':['ITAQUI: INUNDAÇÃO','SÃO BORJA E URUGUAIANA: ATENÇÃO À CHEIA','SEGUNDA: TEMPORAIS ISOLADOS','DEFESA CIVIL 199'],
+            'falas':[
+              {'cena':'abertura','fala':'Atenção, Rio Grande do Sul! Risco muito alto de inundação em Itaqui.'},
+              {'cena':'alerta','titulo':'ITAQUI','detalhe':'RIO URUGUAI · ATÉ 19H30 DE 30/11','fala':'Na consulta estadual, um dos quatrocentos e noventa e sete municípios tem alerta formal identificado: Itaqui, válido até dezenove e trinta de segunda.'},
+              {'cena':'frase','fala':'O boletim hidrológico também aponta cheia em São Borja e alerta para inundação em Uruguaiana.'},
+              {'cena':'alerta','titulo':'TEMPORAIS','detalhe':'SEGUNDA · GRANIZO E VENTO','fala':'Segunda à tarde e à noite, há risco de temporais isolados em boa parte do estado, com granizo e rajadas acima de setenta quilômetros por hora.'},
+              {'cena':'frase','fala':'Evite áreas inundáveis. Emergências: cento e noventa e três.'},
+              {'cena':'cta','chamada':'COMPARTILHE O ALERTA','sub':'PREVISÃO RS','fala':'Compartilhe com quem mora no Rio Grande do Sul.'}
+            ],
+            'legenda':'Alerta real: 1 de 497 municípios (0,2%) identificado nos avisos estruturados e HTML consultados: Itaqui. Isso não significa ausência de risco nos demais. Boletim hidrológico: São Borja e Uruguaiana também merecem atenção. Boletim meteorológico: temporais isolados em boa parte do RS na segunda, sem lista municipal exata. Fontes oficiais: https://www.defesacivil.rs.gov.br/defesa-civil-alerta-inundacao-no-rio-uruguai-risco-muito-alto-de-inundacao-em-itaqui-6b0cb37d60130 https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-atualiza-as-condicoes-hidrologicas-para-os-proximos-dias https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-atualiza-as-condicoes-meteorologicas-para-os-proximos-dias'
+          }
+          Path('output/alerta_estadual.yaml').write_text(yaml.safe_dump(r,allow_unicode=True,sort_keys=False))
+          PY
+      - name: Preparar HyperFrames
+        uses: ./.github/actions/setup-hyperframes
+      - name: Dependencias
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -r requirements/test.txt -r requirements/comunicado.txt
+      - name: Renderizar alerta real com Bira e Bia
+        run: |
+          python hyperframes/comunicado_dupla.py output/alerta_estadual.yaml --so-validar
+          python hyperframes/comunicado_dupla.py output/alerta_estadual.yaml --out output/Alerta_RS_estadual.mp4
+          python scripts/qa_video.py output/Alerta_RS_estadual.mp4 --max 60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alerta-rs-estadual-mp4
+          path: |
+            output/Alerta_RS_estadual.mp4
+            output/alerta_estadual.yaml
+            output/alertas_rs.json
+            output/LEGENDA.txt
+            output/CAPA.jpg
+          retention-days: 7
+          if-no-files-found: error
