@@ -160,22 +160,21 @@ def roteiro(aviso: dict, todos: list[dict], agora: datetime) -> dict:
     sev = str(aviso.get("severidade") or "Perigo potencial")
     nomes = municipios(aviso)
     qtd = int(aviso.get("municipios_rs") or len(nomes))
-    fim_h, fim_d = _hora(aviso["fim"]), _dia(aviso["fim"], agora)
-    ate = f"até as {fim_h} de {fim_d}"
+    fim_dt = datetime.fromisoformat(aviso["fim"])
+    fim_d = f"dia {fim_dt.day} do {fim_dt.month}"
+    ate = f"até {fim_d}"
     inicio = datetime.fromisoformat(aviso["inicio"])
     if inicio > agora:
-        ate = f"das {_hora(aviso['inicio'])} de {_dia(aviso['inicio'],agora)} {ate}"
-    exemplos = nomes[:3]
-    percentual = round(100*qtd/497,1)
-    detalhe = " · ".join(exemplos) if exemplos else f"{qtd} MUNICÍPIOS"
-    if exemplos:
-        cidades_fala = ", ".join(exemplos[:-1]) + (" e " if len(exemplos) > 1 else "") + exemplos[-1]
-        onde = f"{qtd} municípios gaúchos, entre eles {cidades_fala}" if qtd > len(exemplos) else cidades_fala
-    else:
+        ate = f"a partir do dia {inicio.day} do {inicio.month}, {ate}"
+    if qtd > 10:
         onde = f"{qtd} municípios gaúchos"
-    if qtd >= 20:
-        onde = f"{qtd} municípios, {percentual:g} por cento dos 497 municípios gaúchos"
-        detalhe = f"{qtd} MUNICÍPIOS · {percentual:g}%"
+    elif nomes:
+        onde = ", ".join(nomes)
+        if len(nomes) < qtd:
+            onde += ". A fonte não detalhou todos os nomes"
+    else:
+        onde = "localidades não identificadas nominalmente"
+    detalhe = onde.upper()
     riscos = _lista(aviso.get("riscos"))[:2]
     riscos_falados = [_unidades_para_fala(risco) for risco in riscos]
     instr = _lista(aviso.get("instrucoes"))
@@ -224,16 +223,14 @@ def roteiro(aviso: dict, todos: list[dict], agora: datetime) -> dict:
                 del falas[i]
                 break
 
-    mostrados = nomes
-    lista_legenda = ", ".join(mostrados) + (f" e mais {qtd - len(mostrados)}" if qtd > len(mostrados) and mostrados else "")
     leg = [f"⚠️ {COR[n]} · {orgao.upper()} — {tipo_up} no RS",
            f"🕒 Válido {ate}",
-           f"📍 {qtd} municípios ({percentual:g}% do RS)" + (f": {lista_legenda}" if nomes else "")]
+           f"📍 {onde}"]
     leg += [f"• {r}" for r in riscos]
     if outros:
         leg.append("Outros avisos vigentes no RS: " + ", ".join(outros))
     if len("\n".join(leg)) > 1700:
-        leg[2] = f"📍 {qtd} municípios; consulte a relação completa na fonte oficial."
+        leg[2] = f"📍 {onde}; consulte a fonte oficial."
     leg.append("Fonte oficial: " + str(aviso.get("fonte") or "https://avisos.inmet.gov.br/"))
     leg += ["", "Defesa Civil: 199 · Bombeiros: 193",
             "Manda pra quem mora no RS! {arroba}",
@@ -244,11 +241,11 @@ def roteiro(aviso: dict, todos: list[dict], agora: datetime) -> dict:
         "apresenta": "bia",
         "validade": datetime.fromisoformat(aviso["fim"]).strftime("%Y-%m-%dT%H:%M"),
         "titulo": ("ALERTA DE " + tipo_up)[:32],
-        "etiquetas": [f"{COR[n]} · {orgao.upper()}", f"{fim_d.upper()} · ATÉ {fim_h.upper()}"],
+        "etiquetas": [f"{COR[n]} · {orgao.upper()}", f"ATÉ {fim_d.upper()}"],
         "ceu": ceu(tipo),
         "trilha": False,
         "fonte": f"{orgao} — {sev.lower()} de {tipo.lower()} (aviso {aviso['id_aviso']})",
-        "ticker": [tipo_up[:24], f"{qtd} MUNICÍPIOS", f"ATÉ {fim_h.upper()}", "DEFESA CIVIL 199"],
+        "ticker": [tipo_up[:24], detalhe, f"ATÉ {fim_d.upper()}", "DEFESA CIVIL 199"],
         "falas": falas,
         "legenda": "\n".join(leg) + "\n",
     }
