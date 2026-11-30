@@ -31,7 +31,7 @@ FORMATOS = (('today', antes_de_sair, 'hoje'), ('tomorrow', amanha_no_estado, 'am
 
 
 def test_formatos_sem_grande_volume_abrem_com_gancho_localizado(snapshot):
-    """Abaixo de 50 mm a abertura é o gancho localizado do rodízio, sem chuva."""
+    """Abaixo de 50 mm pode haver gancho factual de chuva, sem alerta obrigatório."""
     for chave, montar, quando in FORMATOS:
         bloco = snapshot['forecast'][chave]
         _chover(bloco, 20, 49.9)
@@ -39,7 +39,9 @@ def test_formatos_sem_grande_volume_abrem_com_gancho_localizado(snapshot):
         primeira = beats[0]['fala'].lower()
         assert not beats[0]['dados'].get('alerta_chuva_24h')
         assert quando in primeira and len(primeira.split()) <= 12
-        assert not any(p in primeira for p in ('milímetro', 'chuva', 'olá', 'eu sou'))
+        assert not any(p in primeira for p in ('olá', 'eu sou', 'preste atenção'))
+        if 'chuva' in primeira:
+            assert '20 milímetros' in primeira
         assert any(loc['name'].lower() in primeira for loc in bloco['locations'])
         assert beats[-1]['dados']['destaque_chuva']
         assert 'Muçum' in beats[-1]['fala'] and '49,9 milímetros' in beats[-1]['fala']
