@@ -37,7 +37,7 @@ def publicar(a):
     rec=next((x for x in h["registros"] if str(x["id_aviso"])==str(d["id_aviso"]) and x["nivel"]==d["nivel"]),None)
     if rec is None:
         rec={k:d[k] for k in ("id_aviso","nivel","tipo","fim")}
-        rec.update(story_status="pending",reel_status="pending")
+        rec.update(story_status="pending",reel_status="pending",lote=d.get("lote",[]))
         h["registros"].append(rec)
     if not rec.get("media_id"):
         mid=procurar(marker)
@@ -58,6 +58,9 @@ def publicar(a):
     rec.update(story_status="unknown",story_container=cid); salvar(p,h)
     sid=ig.publish(cid)
     rec.update(story_status="published",story_media_id=sid)
+    for item in rec.get("lote",[]):
+        if not any(str(x["id_aviso"])==str(item["id_aviso"]) and x["nivel"]==item["nivel"] for x in h["registros"]):
+            h["registros"].append(dict(item,media_id=rec["media_id"],story_media_id=sid,reel_status="published",story_status="published"))
     salvar(p,h)
     print("Story media_id=",sid)
 

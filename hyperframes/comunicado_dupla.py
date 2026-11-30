@@ -311,10 +311,11 @@ def cena_cartaz(p, cena, bat):
                      if d.get(chave))
     selo = f'<div class="ct-selo" data-layout-allow-overlap="true"><span>{esc(d["selo"])}</span></div>' if d.get('selo') else ''
     tam = 112 if len(nome) <= 16 else 96 if len(nome) <= 24 else 80
+    cor = {'vermelho':'#b9222b','laranja':'#a94c00','amarelo':'#8b6300'}.get(d.get('gravidade'),'#d63a2f')
     miolo = f'''{C.paisagem(p["ceu"], "ct" + cena["id"], com_sol=False)}
  <div class="qd-veu"></div>
  <div class="ct-card">
-  <div class="ct-topo">{esc(d.get("rotulo", "AGENDA"))}</div>
+  <div class="ct-topo" style="background-color:{cor}">{esc(d.get("rotulo", "AGENDA"))}</div>
   <div class="ct-nome" style="font-size:{tam}px">{esc(nome)}</div>
   {linhas}
  </div>

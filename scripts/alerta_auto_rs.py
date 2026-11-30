@@ -255,6 +255,21 @@ def _ler(p: Path, padrao):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else padrao
 
 
+def roteiro_painel(avisos,agora):
+    from padrao_alertas import montar,cartazes
+    graus={3:"Extreme",2:"Severe",1:"Moderate",0:"Minor"}
+    normalizados=[dict(evento=str(a["tipo"]),tipo=str(a["tipo"]),fonte=a.get("orgao") or "INMET",
+                       severidade=graus.get(nivel(a.get("severidade")),"Minor"),
+                       cidades=municipios(a),inicio=a["inicio"],fim=a["fim"],
+                       descricao=" ".join(_lista(a.get("riscos")))) for a in avisos]
+    beats,legenda,lista=montar(normalizados,"Rio Grande do Sul","{arroba}",agora,TZ)
+    fim=min(datetime.fromisoformat(a["fim"]) for a in avisos)
+    if len(legenda)>2150:
+        legenda=legenda[:2000].rsplit("\n",1)[0]+"\nListas completas: https://avisos.inmet.gov.br/ e https://idap.mdr.gov.br/\n{arroba}"
+    return dict(tipo="alerta",apresenta="bia",validade=fim.isoformat(),titulo=beats[0]["dados"]["titulo"].upper(),
+                etiquetas=["AVISOS OFICIAIS"],fonte="INMET / Defesa Civil",ceu="tempestade",trilha=False,
+                ticker=["DEFESA CIVIL 199","BOMBEIROS 193"],falas=cartazes(beats),legenda=legenda),lista
+
 def decidir(a) -> None:
     agora = datetime.now(TZ)
     dados = _ler(Path(a.alertas), {"avisos": []})
@@ -265,13 +280,15 @@ def decidir(a) -> None:
     aviso = escolher(avisos, historico)
     decisao = {"consultado_em": dados.get("consultado_em"), "avisos_vigentes": len(avisos), "seguir": "nao"}
     if aviso:
-        rot = roteiro(aviso, avisos, agora)
+        rot, lista = roteiro_painel(avisos, agora)
         out = Path(a.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(yaml.safe_dump(rot, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        out.with_name('LISTA_COMPLETA.txt').write_text(lista,encoding='utf-8')
         decisao.update(seguir="sim", roteiro=str(out), id_aviso=str(aviso["id_aviso"]),
                        nivel=nivel(aviso.get("severidade")), tipo=aviso["tipo"],
-                       severidade=aviso.get("severidade"), fim=aviso["fim"])
+                       severidade=aviso.get("severidade"), fim=min(v["fim"] for v in avisos),
+                       lote=[dict(id_aviso=str(v["id_aviso"]),nivel=nivel(v.get("severidade")),tipo=v["tipo"],fim=v["fim"]) for v in avisos])
     else:
         decisao["motivo"] = "nenhum aviso oficial vigente" if not avisos else "avisos vigentes já publicados"
     Path(a.decisao).parent.mkdir(parents=True, exist_ok=True)
