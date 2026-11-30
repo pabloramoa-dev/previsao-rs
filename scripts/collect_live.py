@@ -30,45 +30,42 @@ def main() -> None:
     parser.add_argument('--turno', choices=['manha', 'noite'], default='manha')
     args = parser.parse_args()
 
-    locations = (config.locations_for_reel(turno=args.turno)
-                 if args.rodizio else config.locations_by_tier(args.tier))
-    if not locations:
-        raise SystemExit(f"nenhum local no tier {args.tier}")
-
-    collected = open_meteo.fetch_all_models(locations)
-    # Provedor independente entra como mais um "modelo": e o que faz a
-    # concordancia da secao 5.2 medir divergencia entre PROVEDORES, e nao so
-    # entre modelos servidos pelo mesmo lugar.
-    collected.update(met_no.collect(locations))
+    cadastro, pontos, relatorios = [], {}, {}
+    if args.rodizio:
+        from src.previsao.editorial.cobertura_integral_rs import cadastro as todos_municipios, valido, relatorio, representantes, salvar
+        cadastro = todos_municipios()
+        hoje = datetime.now(estado.fuso()).date()
+        alvo = (hoje + timedelta(days=int(args.turno == 'noite'))).isoformat()
+        # Sem teto de 48 cidades ou de quatro minutos: cada sede é consultada.
+        principal = met_no.fetch(cadastro, workers=2)
+        pontos = dict((principal.payload or {}).get('points', {}))
+        faltantes = [p for p in cadastro if not valido(pontos.get(p['id'], {}), alvo)]
+        if faltantes:
+            retry = met_no.fetch(faltantes, workers=2, force_refresh=True)
+            pontos.update((retry.payload or {}).get('points', {}))
+            principal = replace(principal, status='ok' if pontos else 'failed',
+                                age_minutes=max(principal.age_minutes,retry.age_minutes),
+                                payload={'model':met_no.MODEL,'points':pontos})
+        for d in (hoje, hoje+timedelta(days=1)):
+            relatorios[d.isoformat()] = relatorio(cadastro,pontos,d.isoformat())
+        salvar(relatorios, Path(args.out).parent / 'cobertura_497_rs.json')
+        report = relatorios[alvo]
+        print(f"[cobertura RS {alvo}] {report['validos']}/{report['total']} municípios válidos; faltantes: {report['faltantes']}")
+        if report['validos'] != 497:
+            raise SystemExit("Cobertura incompleta: não publicar previsão estadual como completa")
+        locations = representantes(cadastro,pontos,alvo,hoje.toordinal()+int(args.turno=='noite'))
+        collected = open_meteo.fetch_all_models(locations)
+        collected[met_no.MODEL] = principal
+    else:
+        locations = config.locations_by_tier(args.tier)
+        if not locations:
+            raise SystemExit(f"nenhum local no tier {args.tier}")
+        collected = open_meteo.fetch_all_models(locations)
+        collected.update(met_no.collect(locations))
     observed = observations.collect(locations)
-
     previous = None
     if args.previous and Path(args.previous).exists():
         previous = json.loads(Path(args.previous).read_text(encoding="utf-8"))
-
-    cadastro, pontos = [], {}
-    if args.rodizio:
-        from src.previsao.editorial.cobertura_rs import cadastro_estadual, lote_varredura, priorizar
-        cadastro = cadastro_estadual()
-        hoje = datetime.now(estado.fuso()).date()
-        extras = lote_varredura(cadastro, locations, hoje, args.turno)
-        complemento = met_no.fetch(extras, max_seconds=240)
-        pontos = (complemento.payload or {}).get('points', {}) if complemento.usable else {}
-        principal = collected.get(met_no.MODEL)
-        if principal and principal.usable:
-            todos = dict((principal.payload or {}).get('points', {}))
-            todos.update(pontos)
-            # O canal usa MET Norway; não misturar dados de uma seleção antiga
-            # se no futuro outros modelos forem ativados.
-            if not config.source(open_meteo.SOURCE).get('enabled', False):
-                alvo = (hoje + timedelta(days=int(args.turno == 'noite'))).isoformat()
-                novas = priorizar(locations, cadastro, todos, alvo)
-                if [p['id'] for p in novas] != [p['id'] for p in locations]:
-                    locations = novas
-                    collected[met_no.MODEL] = replace(principal, payload={'model': met_no.MODEL, 'points': todos},
-                        age_minutes=max(principal.age_minutes, complemento.age_minutes))
-                    observed = observations.collect(locations)
-            pontos = todos
 
     document = snap.build(collected, locations,
                           previous_snapshot=previous, observed=observed, marine=marine.collect(locations))
@@ -76,6 +73,9 @@ def main() -> None:
     if args.rodizio:
         from src.previsao.editorial.chuva_rs import anexar_varredura
         anexar_varredura(document, cadastro, pontos)
+        for bloco in document['forecast'].values():
+            if isinstance(bloco,dict) and bloco.get('date') in relatorios:
+                bloco['cobertura_integral_rs'] = relatorios[bloco['date']]
         for chave in ('today', 'tomorrow'):
             v = document['forecast'][chave]['rain_scan_rs']
             print(f"[chuva RS {chave}] {v['validos']}/{v['total']} pontos com volume válido")

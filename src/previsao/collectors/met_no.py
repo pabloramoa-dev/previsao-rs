@@ -175,6 +175,8 @@ def fetch(
     *,
     session: requests.Session | None = None,
     max_seconds: float | None = None,
+    workers: int = 1,
+    force_refresh: bool = False,
 ) -> SourceResult:
     """Uma requisicao por ponto (a met.no nao aceita multiponto).
 
@@ -193,20 +195,30 @@ def fetch(
     algum_cache = False
 
     deadline = monotonic() + max_seconds if max_seconds is not None else None
-    for loc in locations:
+    def consultar(loc):
         if deadline is not None and monotonic() >= deadline:
-            faltaram.append(loc['id'])
-            continue
+            return loc, None
         params = {"lat": f"{loc['latitude']:.4f}", "lon": f"{loc['longitude']:.4f}"}
-        result = get_json(SOURCE, spec["endpoint"], params,
-                          cache_key=f"{loc['id']}:{params['lat']},{params['lon']}",
-                          session=session)
-        if not result.ok or not result.payload:
-            faltaram.append(loc["id"])
-            continue
-        points[loc["id"]] = to_open_meteo_shape(result.payload)
-        idades.append(result.age_minutes)
-        algum_cache = algum_cache or result.status in {"cached", "degraded"}
+        key=f"{loc['id']}:{params['lat']},{params['lon']}"
+        if force_refresh:
+            # Uma segunda tentativa real, sem reaproveitar resposta incompleta.
+            from .base import _cache_path
+            _cache_path(SOURCE,key).unlink(missing_ok=True)
+        result = get_json(SOURCE, spec["endpoint"], params, cache_key=key, session=session)
+        if not result.usable or not result.payload:
+            return loc, None
+        return loc, result
+
+    from concurrent.futures import ThreadPoolExecutor
+    # Concorrência limitada, sem compartilhar Session entre threads.
+    with ThreadPoolExecutor(max_workers=1 if session else min(2,max(1,workers))) as pool:
+        for loc, result in pool.map(consultar, locations):
+            if result is None:
+                faltaram.append(loc["id"])
+                continue
+            points[loc["id"]] = to_open_meteo_shape(result.payload)
+            idades.append(result.age_minutes)
+            algum_cache = algum_cache or result.status == "cached"
 
     if not points:
         return SourceResult(f"{SOURCE}:{MODEL}", "failed",

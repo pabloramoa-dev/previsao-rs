@@ -325,9 +325,7 @@ def antes_de_sair(snapshot, incerto):
         batidas.append(batida(
             f"{estado.em(inicio=True)}, a máxima prevista chega a {quente['max_c']:g} graus {em_local(quente['name'])}.",
             'gancho', numero=f"{quente['max_c']:g}°", sub='MÁXIMA PREVISTA HOJE'))
-    resumo = batida_resumo(locs, 'HOJE NA REGIÃO')
-    if resumo:
-        batidas.append(resumo)
+    batidas.extend(resumos_rs(locs, snapshot['forecast']['today'], 'HOJE'))
     if 'rain_scan_rs' not in snapshot['forecast']['today']:
         batidas.append(batida_chuva(locs))
     if contraste['gust']['relevant']:
@@ -379,9 +377,7 @@ def amanha_no_estado(snapshot, incerto):
             'gancho', numero=f"{quente['max_c']:g}°", sub='MÁXIMA PREVISTA AMANHÃ'))
     # Sem repetir "amanhã" em toda frase: a abertura já disse, e o selo e os
     # cartões mostram AMANHÃ na tela.
-    resumo = batida_resumo(locs, 'AMANHÃ NA REGIÃO')
-    if resumo:
-        batidas.append(resumo)
+    batidas.extend(resumos_rs(locs, bloco, 'AMANHÃ'))
     if 'rain_scan_rs' not in bloco:
         batidas.append(batida_chuva(locs, amanha=True))
     if contraste['gust']['relevant']:
@@ -423,6 +419,26 @@ def batida_final_chuva(snapshot, formato, candidate=None):
                       destaque_chuva=True)
     return batida(fala, 'gancho', numero=f"{decimal_br(volume)} mm",
                   sub=f"{ponto['name'].upper()} · {quando.upper()}", destaque_chuva=True)
+
+
+def resumos_rs(locs, bloco, titulo):
+    report = bloco.get('cobertura_integral_rs')
+    if not report or report['validos'] != 497:
+        resumo=batida_resumo(locs,titulo+' NA REGIÃO')
+        return [resumo] if resumo else []
+    cidades=cinco_regioes(locs,minimo=12)
+    if len(cidades)!=12:
+        raise ValueError('Quadro estadual incompleto')
+    out=[]
+    for i in (0,6):
+        group=cidades[i:i+6]
+        regions=[r for r in report['regioes'] if r['regiao'] in {c['regiao'] for c in group}]
+        lo=round(min(r['minima'] for r in regions))
+        hi=round(max(r['maxima'] for r in regions))
+        n=sum(r['validos'] for r in regions)
+        fala=f"{n} municípios nestas seis regiões, temperaturas entre {lo} e {hi} graus."
+        out.append(batida(fala,'resumo',cidades=group,titulo=f'{titulo} · {i//6+1}/2'))
+    return out
 
 
 def batida_resumo(locations, titulo, quando=''):

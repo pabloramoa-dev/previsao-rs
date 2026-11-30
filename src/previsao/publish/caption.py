@@ -342,6 +342,13 @@ def build_caption(snapshot: dict, item: dict | None = None) -> str:
         linhas.append(f"Cobertura do destaque: {final['validos']}/{final['total']} pontos cadastrados com dados. "
                       "Previsão, não aviso oficial.")
 
+    bloco = snapshot.get('forecast',{}).get('tomorrow' if formato=='amanha_no_estado' else 'today',{})
+    cobertura = bloco.get('cobertura_integral_rs')
+    if cobertura:
+        linhas.append(f"Cobertura estadual: {cobertura['validos']}/{cobertura['total']} municípios.")
+        for r in cobertura['regioes']:
+            if r['validos']:
+                linhas.append(f"• {r['regiao']} ({r['validos']}): {round(r['minima'])}° a {round(r['maxima'])}°; chuva até {r['chuva_max']:g} mm")
     partes = [abertura(formato),
               '',
               '\n'.join(linhas),
