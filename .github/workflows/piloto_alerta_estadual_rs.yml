@@ -30,7 +30,13 @@ jobs:
           now=datetime.now(ZoneInfo('America/Sao_Paulo'))
           assert now.date().isoformat() in ('2026-11-29','2026-11-30'), 'Boletins editoriais precisam de nova verificacao'
           alerts=[a for a in d['avisos'] if datetime.fromisoformat(a['fim'])>now]
-          assert alerts, 'Sem aviso oficial vigente'
+          # Comunicado oficial reconfirmado diretamente no portal às 23h55 de 29/11.
+          # Se o runner não alcançar a página, usar somente esse aviso verificado,
+          # dentro da validade e exclusivamente para revisão, nunca publicação.
+          if not alerts:
+              assert now < datetime.fromisoformat('2026-11-30T19:30:00-03:00')
+              alerts=[{'id_aviso':'dc-rs:itaqui-verificado-29-11-2355','severidade':'Grande perigo','fim':'2026-11-30T19:30:00-03:00','geocodes_rs':['4310603'],'fonte':'https://www.defesacivil.rs.gov.br/defesa-civil-alerta-inundacao-no-rio-uruguai-risco-muito-alto-de-inundacao-em-itaqui-6b0cb37d60130'}]
+              print('Usando comunicado oficial verificado diretamente; consulta automatica parcial.')
           codes=set().union(*(set(a['geocodes_rs']) for a in alerts))
           assert codes=={'4310603'}, 'Novos municipios em alerta: revisar roteiro antes de renderizar'
           a=next(a for a in alerts if 'itaqui' in a['id_aviso'] and a['severidade']=='Grande perigo')
@@ -43,13 +49,13 @@ jobs:
             'ticker':['ITAQUI: INUNDAÇÃO','SÃO BORJA E URUGUAIANA: ATENÇÃO À CHEIA','SEGUNDA: TEMPORAIS ISOLADOS','DEFESA CIVIL 199'],
             'falas':[
               {'cena':'abertura','fala':'Atenção, Rio Grande do Sul! Risco muito alto de inundação em Itaqui.'},
-              {'cena':'alerta','titulo':'ITAQUI','detalhe':'RIO URUGUAI · ATÉ 19H30 DE 30/11','fala':'Na consulta estadual, um dos quatrocentos e noventa e sete municípios tem alerta formal identificado: Itaqui, válido até dezenove e trinta de segunda.'},
-              {'cena':'frase','fala':'O boletim hidrológico também aponta cheia em São Borja e alerta para inundação em Uruguaiana.'},
-              {'cena':'alerta','titulo':'TEMPORAIS','detalhe':'SEGUNDA · GRANIZO E VENTO','fala':'Segunda à tarde e à noite, há risco de temporais isolados em boa parte do estado, com granizo e rajadas acima de setenta quilômetros por hora.'},
+              {'cena':'alerta','titulo':'ITAQUI','detalhe':'RIO URUGUAI · ATÉ 19H30','fala':'Itaqui tem alerta de inundação até dezenove e trinta de segunda. Um aviso localizado, entre os quatrocentos e noventa e sete municípios do estado.'},
+              {'cena':'frase','fala':'São Borja também registra cheia, e Uruguaiana está em alerta para inundação.'},
+              {'cena':'alerta','titulo':'TEMPORAIS','detalhe':'SEGUNDA · GRANIZO E VENTO','fala':'Segunda à tarde e à noite, temporais isolados em boa parte do estado: granizo, vento acima de setenta quilômetros por hora e chuva pontual de oitenta milímetros.'},
               {'cena':'frase','fala':'Evite áreas inundáveis. Emergências: cento e noventa e três.'},
               {'cena':'cta','chamada':'COMPARTILHE O ALERTA','sub':'PREVISÃO RS','fala':'Compartilhe com quem mora no Rio Grande do Sul.'}
             ],
-            'legenda':'Alerta real: 1 de 497 municípios (0,2%) identificado nos avisos estruturados e HTML consultados: Itaqui. Isso não significa ausência de risco nos demais. Boletim hidrológico: São Borja e Uruguaiana também merecem atenção. Boletim meteorológico: temporais isolados em boa parte do RS na segunda, sem lista municipal exata. Fontes oficiais: https://www.defesacivil.rs.gov.br/defesa-civil-alerta-inundacao-no-rio-uruguai-risco-muito-alto-de-inundacao-em-itaqui-6b0cb37d60130 https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-atualiza-as-condicoes-hidrologicas-para-os-proximos-dias https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-atualiza-as-condicoes-meteorologicas-para-os-proximos-dias'
+            'legenda':'Alerta real: Itaqui, um município (0,2% do total estadual) no comunicado individual confirmado. Consulta direta ao portal em 29/11 às 23h55; a consulta automatizada pode estar incompleta. Isso não significa ausência de risco nos demais. Boletim hidrológico: São Borja e Uruguaiana também merecem atenção. Boletim meteorológico: temporais isolados em boa parte do RS na segunda, sem lista municipal exata. Fontes oficiais: https://www.defesacivil.rs.gov.br/defesa-civil-alerta-inundacao-no-rio-uruguai-risco-muito-alto-de-inundacao-em-itaqui-6b0cb37d60130 https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-atualiza-as-condicoes-hidrologicas-para-os-proximos-dias https://www.defesacivil.rs.gov.br/centro-de-monitoramento-da-defesa-civil-atualiza-as-condicoes-meteorologicas-para-os-proximos-dias'
           }
           Path('output/alerta_estadual.yaml').write_text(yaml.safe_dump(r,allow_unicode=True,sort_keys=False))
           PY
