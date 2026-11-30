@@ -20,3 +20,15 @@ def test_cap_rs_com_validade_e_ibge():
     assert len(a)==1 and a[0]["orgao"]=="Defesa Civil" and a[0]["geocodes_rs"]==["4314902"]
     assert normalizar_cap(raw.replace(b"4314902",b"3550308"),now)==[]
     assert normalizar_cap(raw.replace(b"Actual",b"Test"),now)==[]
+
+def test_portal_itaqui_vigente_sem_inmet():
+    from scripts.defesa_civil_portal_rs import article, Page, EXTRA
+    now=datetime(2026,11,29,22,30,tzinfo=ZoneInfo("America/Sao_Paulo"))
+    page=Page()
+    page.feed("<h1>Defesa Civil alerta</h1><p>Publicação: 29/11/2026 às 20h21min</p><p>Defesa Civil alerta: INUNDAÇÃO no Rio Uruguai. Risco muito alto de inundação em Itaqui. Validade até 19h30 do dia 30 de novembro. Evite áreas inundáveis.</p><h2>Avisos e alertas</h2><p>São Borja</p>")
+    a=article(EXTRA,page,now,{"4310603":"Itaqui","4318002":"São Borja"})
+    assert a["geocodes_rs"]==["4310603"] and a["severidade"]=="Grande perigo"
+    assert a["fim"]=="2026-11-30T19:30:00-03:00"
+    assert escolher([a],{"registros":[]})==a
+    assert article(EXTRA,page,datetime(2026,11,30,20,tzinfo=ZoneInfo("America/Sao_Paulo")),{"4310603":"Itaqui"}) is None
+    assert article("https://example.com/alerta",page,now,{"4310603":"Itaqui"}) is None

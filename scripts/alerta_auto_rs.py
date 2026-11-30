@@ -1,7 +1,7 @@
 """Alerta automático do RS (12h30): aviso oficial do INMET -> comunicado Bira + Bia.
 
 Lê `output/alertas_rs.json` (gerado por `scripts.monitor_alertas_rs`) e decide
-se há aviso INÉDITO para publicar. Só usa o que o INMET publicou: tipo,
+se há aviso INÉDITO para publicar. Aceita avisos oficiais do INMET ou da Defesa Civil independentemente: tipo,
 severidade, validade, municípios, riscos e instruções. Nada é inventado: sem
 aviso oficial vigente, não há Reel.
 
@@ -260,7 +260,7 @@ def decidir(a) -> None:
     historico = _ler(Path(a.historico), {"versao": 1, "registros": []})
     avisos = [v for v in dados.get("avisos", []) if datetime.fromisoformat(v["fim"]) > agora]
     if os.getenv("RS_ALERTA_SEVERO_APENAS") == "true":
-        avisos = [v for v in avisos if nivel(v.get("severidade")) >= 2]
+        avisos = [v for v in avisos if nivel(v.get("severidade")) >= 2 or str(v.get("orgao", "")).casefold().startswith("defesa civil")]
     aviso = escolher(avisos, historico)
     decisao = {"consultado_em": dados.get("consultado_em"), "avisos_vigentes": len(avisos), "seguir": "nao"}
     if aviso:

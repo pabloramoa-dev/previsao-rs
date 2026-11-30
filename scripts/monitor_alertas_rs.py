@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+from scripts.defesa_civil_portal_rs import consultar_portal
 TZ=ZoneInfo("America/Sao_Paulo")
 URL="https://apiprevmet3.inmet.gov.br/avisos/ativos"
 IDAP="https://idapfile.mdr.gov.br/idap/api/rss/cap"
@@ -117,11 +118,30 @@ def consultar_defesa_civil(agora):
 
 def main():
     req=Request(URL,headers={"User-Agent":"previsaors/1.0 (github.com/pabloramoa-dev/previsao-rs)"})
-    with urlopen(req,timeout=35) as r:payload=json.load(r)
     now=datetime.now(TZ)
-    avisos=normalizar(payload,now)
+    inmet_status="ok"
+    try:
+        with urlopen(req,timeout=35) as r:payload=json.load(r)
+        avisos=normalizar(payload,now)
+    except Exception as e:
+        inmet_status="indisponivel:"+type(e).__name__
+        avisos=[]
     defesa=consultar_defesa_civil(now)
-    avisos+=defesa["avisos"]
+    portal_avisos, portal_status=consultar_portal(now)
+    defesa["avisos_portal"]=portal_avisos
+    defesa["alertas_html_status"]=portal_status
+    avisos+=defesa["avisos"]+portal_avisos
+    # Se CAP e portal descrevem o mesmo risco/município, preferir o CAP
+    # (identificador oficial), sem publicar o mesmo alerta duas vezes.
+    cap=defesa["avisos"]
+    def duplicado(a):
+        if a not in portal_avisos: return False
+        return any(set(a["geocodes_rs"])==set(b["geocodes_rs"]) and a["severidade"]==b["severidade"]
+                   and (a["tipo"].lower().split()[0] in b["tipo"].lower() or b["tipo"].lower().split()[0] in a["tipo"].lower())
+                   and abs((datetime.fromisoformat(a["fim"])-datetime.fromisoformat(b["fim"])).total_seconds())<3600
+                   for b in cap)
+    avisos=[a for a in avisos if not duplicado(a)]
+    print(f"INMET={inmet_status}; Defesa Civil HTML={portal_status}; alertas HTML={len(portal_avisos)}")
     # SACE: registrar disponibilidade do portal e bacias a revisar.
     # Não afirmar que cotas foram medidas/validadas.
     riscos_path=Path(__file__).resolve().parents[1]/"config/riscos_rs.json"

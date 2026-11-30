@@ -1,17 +1,17 @@
 name: Alerta RS 24h (Bira e Bia)
 
-# Consulta avisos oficiais a cada 15 min (GitHub pode atrasar).
-# Alerta laranja/vermelho a qualquer hora; amarelo na janela 11h00–15h.
+# Consulta oficial às 7h, 11h e 19h (GitHub pode atrasar).
+# Defesa Civil válida é independente do INMET; avisos graves em qualquer execução.
 # Mantém gate, idempotência, Reel e Story; push/manual padrão sem publicar.
 
 on:
   schedule:
-    - cron: "5,20,35,50 * * * *"
-    - cron: "0 14 * * *"
+    - cron: "0 10,14,22 * * *"
   push:
     paths:
       - '.github/workflows/alerta_rs.yml'
       - 'scripts/monitor_alertas_rs.py'
+      - 'scripts/defesa_civil_portal_rs.py'
       - 'scripts/alerta_auto_rs.py'
       - 'scripts/publicar_alerta_rs.py'
       - 'tests/test_alerta_rs_rede.py'
@@ -72,12 +72,14 @@ jobs:
         id: modo
         env:
           EVENTO: ${{ github.event_name }}
+          EXTRA_AUTORIZADA: ${{ github.event_name == 'push' && github.event.head_commit.message == 'RS: alerta extraordinario Itaqui 29-11-2026 [publicar]' && vars.AUTOMATION_ENABLED == 'true' }}
           IN_PUBLICAR: ${{ inputs.publicar }}
         run: |
           if [ "$EVENTO" = "workflow_dispatch" ]; then
             P="$IN_PUBLICAR"
           elif [ "$EVENTO" = "push" ]; then
             P=false
+            if [[ "$EXTRA_AUTORIZADA" == "true" && "$(TZ=America/Sao_Paulo date +%F)" < "2026-12-01" ]]; then P=true; fi
           else
             P=true
             HORA=$(TZ=America/Sao_Paulo date +%H%M)
@@ -194,19 +196,7 @@ jobs:
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
           PREVISAO_CAPA_URL: ${{ steps.media.outputs.capa }}
         run: |
-          dia=$(TZ=America/Sao_Paulo date +%F)
-          ref="tags/alerta-diario-${dia}"
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent 2>/dev/null; then
-            echo "Alerta diário já reservado: $dia" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent; then
-            if gh api "repos/$GITHUB_REPOSITORY/git/ref/$ref" --silent; then
-              echo "Alerta diário já reservado: $dia" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            exit 1
-          fi
+          # Idempotência por aviso/nível e recibo Meta em publicar_alerta_rs.py.
           export PREVISAO_CAPA_MS=$(cat output/capa_ms.txt 2>/dev/null || echo 0)
           python -c 'import json; from datetime import datetime; d=json.load(open("output/alerta_decisao.json")); assert datetime.fromisoformat(d["fim"]) > datetime.now().astimezone(), "Aviso expirado antes da publicação"'
           python -m scripts.publicar_alerta_rs \
