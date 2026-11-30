@@ -1,0 +1,61 @@
+name: Piloto real RS - 497 municipios (sem publicar)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/piloto_cobertura_integral_rs.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      HYPERFRAMES_NO_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/previsao_kokoro
+          key: kokoro-v1.0
+      - name: Dependencias
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -r requirements/test.txt numpy scipy kokoro-onnx soundfile
+      - name: Preparar HyperFrames
+        uses: ./.github/actions/setup-hyperframes
+      - name: Baixar coleta real validada
+        uses: actions/download-artifact@v4
+        with:
+          name: snapshot-46341282139
+          run-id: 46341282139
+          github-token: ${{ github.token }}
+          path: output/coleta
+      - name: Validar cobertura de amanha
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=next(Path('output/coleta').rglob('snapshot.json'))
+          d=json.loads(p.read_text())
+          r=d['forecast']['tomorrow']['cobertura_integral_rs']
+          assert r['validos']==r['total']==497 and len(r['regioes'])==12
+          Path('output/snapshot.json').write_text(p.read_text())
+          PY
+      - name: Render real Bia
+        run: python hyperframes/gerar_hf.py --snapshot output/snapshot.json --personagem bia --format amanha_no_estado --out output/Previsao_RS_497_municipios.mp4
+      - name: Guardar MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: previsao-rs-497-municipios
+          path: output/Previsao_RS_497_municipios.mp4
+          if-no-files-found: error
+          retention-days: 7
