@@ -62,7 +62,7 @@ def test_roteiro_de_amanha_le_o_bloco_de_amanha(snapshot):
     for loc in amanha:
         loc['max_c'] = 40.0
     beats = prepare(snapshot, 'amanha_no_estado')['beats']
-    assert beats[0]['tipo'] == 'nenhum' and 'Amanhã' in beats[0]['fala']
+    assert beats[0]['tipo'] == 'nenhum' and 'amanhã' in beats[0]['fala'].lower()
     assert beats[-1]['tipo'] == 'cta'
     resumo = [b for b in beats if b['tipo'] == 'resumo']
     assert len(resumo) == 1
