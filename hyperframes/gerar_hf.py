@@ -357,7 +357,7 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         'data_previsao': bloco.get('date') or data_iso,
         'hora': f'{int(hora_alvo):02d}:00',
         'ceu': ceu_do_dia(locs),
-        'cidades': cinco_regioes(locs),
+        'cidades': cinco_regioes(locs, minimo=12 if bloco.get('cobertura_integral_rs') else 6),
         'batidas': [dict(b, ini=tempos[i][0], fim=tempos[i][1]) for i, b in enumerate(batidas)],
         'cenas': cenas, 'cortes': cortes, 'transicoes': trans,
         'palavras': palavras,

@@ -205,6 +205,17 @@ jobs:
       - name: Coletar a previsão atual
         run: python -m scripts.collect_live output/snapshot.json --rodizio
 
+      - name: Guardar auditoria da cobertura mesmo quando faltar dado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-rs-${{ github.run_id }}
+          path: |
+            output/cobertura_497_rs.json
+            output/cobertura_497_rs_*.csv
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Avaliar pautas e atualizar a fila
         run: python -m scripts.editorial_scan output/snapshot.json --out data/editorial_queue.json
 

@@ -25,7 +25,7 @@ permissions:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +40,7 @@ jobs:
           python -m pytest -q
 
       - name: Coletar e normalizar
-        run: python -m scripts.collect_live output/snapshot.json --tier ${{ inputs.tier || '1' }}
+        run: python -m scripts.collect_live output/snapshot.json --rodizio
 
       - name: Gerar Stories com o visual aprovado
         run: python -m src.previsao.render.stories output/snapshot.json output/stories
@@ -78,9 +78,12 @@ jobs:
           PY
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: snapshot-${{ github.run_id }}
           path: |
             output/snapshot.json
+            output/cobertura_497_rs.json
+            output/cobertura_497_rs_*.csv
             output/stories/*.png
           retention-days: 14

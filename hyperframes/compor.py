@@ -440,7 +440,7 @@ def cena_quadro(p, cena, bat):
     <div class="qd-regiao">{esc((c.get("regiao") or "RIO GRANDE DO SUL").upper())}</div>
    </div>
    <div class="qd-cels"><span class="qd-min">{metric(c, "min", "°")}</span><span class="qd-max">{metric(c, "max", "°")}</span></div></div>
-   <div class="qd-metrics">{metricas(c)}</div>
+   <div class="qd-metrics">{f'<span>REGIÃO <b>{esc(c["faixa_regional"])}</b></span><span>CHUVA LOCAL <b>{metric(c, "chuva_mm", " mm", 1)}</b></span>' if c.get("faixa_regional") else metricas(c)}</div>
   </div>''')
     miolo = f'''{paisagem(p["ceu"], "qd")}
  <div class="qd-veu"></div>

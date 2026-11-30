@@ -433,6 +433,9 @@ def resumos_rs(locs, bloco, titulo):
     for i in (0,6):
         group=cidades[i:i+6]
         regions=[r for r in report['regioes'] if r['regiao'] in {c['regiao'] for c in group}]
+        for c in group:
+            r=next(r for r in regions if r['regiao']==c['regiao'])
+            c['faixa_regional']=f"{round(r['minima'])}°–{round(r['maxima'])}° · {r['validos']} municípios"
         lo=round(min(r['minima'] for r in regions))
         hi=round(max(r['maxima'] for r in regions))
         n=sum(r['validos'] for r in regions)

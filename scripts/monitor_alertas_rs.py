@@ -142,6 +142,19 @@ def main():
                    for b in cap)
     avisos=[a for a in avisos if not duplicado(a)]
     print(f"INMET={inmet_status}; Defesa Civil HTML={portal_status}; alertas HTML={len(portal_avisos)}")
+    # Conferência de todos os códigos oficiais, inclusive cidades fora do rodízio.
+    cadastro=json.loads((Path(__file__).resolve().parents[1]/"data/municipios_rs.json").read_text())["municipios"]
+    if len(cadastro)!=497: raise ValueError("Cadastro IBGE RS incompleto")
+    for a in avisos:
+        a["geocodes_rs"]=sorted(set(a["geocodes_rs"]) & set(cadastro))
+        a["municipios_rs"]=len(a["geocodes_rs"])
+    avisos=[a for a in avisos if a["municipios_rs"]]
+    por_tipo={}
+    for a in avisos: por_tipo.setdefault(a["tipo"],set()).update(a["geocodes_rs"])
+    cobertura={"total_municipios":497,"municipios_com_aviso_identificado":len(set().union(*por_tipo.values())) if por_tipo else 0,
+               "por_tipo":{k:{"municipios":len(v),"percentual":round(100*len(v)/497,1),"codigos":sorted(v)} for k,v in por_tipo.items()},
+               "fontes":{"inmet":inmet_status,"idap":defesa["status"],"portal":portal_status},
+               "limites":"Fontes oficiais consultadas; boletins PDF, polígonos sem códigos e avisos municipais fora dos feeds podem exigir revisão."}
     # SACE: registrar disponibilidade do portal e bacias a revisar.
     # Não afirmar que cotas foram medidas/validadas.
     riscos_path=Path(__file__).resolve().parents[1]/"config/riscos_rs.json"
@@ -154,7 +167,7 @@ def main():
         hidro["status"]="indisponivel"
         hidro["erro"]=type(e).__name__
     out=Path("output/alertas_rs.json");out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text(json.dumps({"consultado_em":now.isoformat(),"avisos":avisos,"autopublicacao":"ver alerta_auto_rs","defesa_civil":defesa,"verificacao_hidrologica":False,"hidrologia":hidro},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    out.write_text(json.dumps({"consultado_em":now.isoformat(),"avisos":avisos,"autopublicacao":"ver alerta_auto_rs","defesa_civil":defesa,"verificacao_hidrologica":False,"hidrologia":hidro,"cobertura_estadual":cobertura},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     lines=[f"## Monitoramento de alertas RS — {now:%d/%m/%Y %H:%M}","",f"- Fonte: [INMET]({URL})",f"- Avisos oficiais vigentes ou iniciando em até 24h no RS: **{len(avisos)}**",f"- Defesa Civil (IDAP): {defesa['status']}; portal: {defesa.get('portal_status')}; avisos CAP com IBGE RS: {len(defesa['avisos'])}",f"- Boletins estaduais para revisão: {PORTAL}","- Publicação: decidida por scripts/alerta_auto_rs.py (só aviso oficial inédito)",""]
     lines += [f"- {a['tipo']} — {a['severidade']} — {a['municipios_rs']} municípios — até {a['fim']}" for a in avisos]
     if defesa["status"]!="ok": lines.append("ATENÇÃO: fonte IDAP indisponível; ausência de alertas não confirmada.")

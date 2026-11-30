@@ -43,7 +43,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     env:
       FONTE: ${{ inputs.fonte }}
       PUBLICAR: ${{ inputs.publicar }}
@@ -118,7 +118,18 @@ jobs:
 
       - name: Coletar dados ao vivo
         if: ${{ env.FONTE == 'live' }}
-        run: python -m scripts.collect_live output/snapshot.json
+        run: python -m scripts.collect_live output/snapshot.json --rodizio --turno "${{ inputs.turno }}"
+
+      - name: Guardar auditoria da cobertura mesmo quando faltar dado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-rs-${{ github.run_id }}
+          path: |
+            output/cobertura_497_rs.json
+            output/cobertura_497_rs_*.csv
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Avaliar pautas e atualizar a fila
         if: ${{ env.FONTE == 'live' }}

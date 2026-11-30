@@ -49,6 +49,12 @@ def main() -> None:
         for d in (hoje, hoje+timedelta(days=1)):
             relatorios[d.isoformat()] = relatorio(cadastro,pontos,d.isoformat())
         salvar(relatorios, Path(args.out).parent / 'cobertura_497_rs.json')
+        import csv
+        for data, registro in relatorios.items():
+            with (Path(args.out).parent / f'cobertura_497_rs_{data}.csv').open('w',encoding='utf-8',newline='') as f:
+                writer=csv.DictWriter(f,fieldnames=list(registro['municipios'][0]))
+                writer.writeheader()
+                writer.writerows(registro['municipios'])
         report = relatorios[alvo]
         print(f"[cobertura RS {alvo}] {report['validos']}/{report['total']} municípios válidos; faltantes: {report['faltantes']}")
         if report['validos'] != 497:
