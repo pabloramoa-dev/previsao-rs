@@ -225,7 +225,7 @@ def roteiro(aviso: dict, todos: list[dict], agora: datetime) -> dict:
 
     leg = [f"⚠️ {COR[n]} · {orgao.upper()} — {tipo_up} no RS",
            f"🕒 Válido {ate}",
-           f"📍 {onde}"]
+           f"📍 {', '.join(nomes) if nomes else onde}"]
     leg += [f"• {r}" for r in riscos]
     if outros:
         leg.append("Outros avisos vigentes no RS: " + ", ".join(outros))
