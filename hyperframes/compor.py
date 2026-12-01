@@ -431,22 +431,24 @@ def cena_quadro(p, cena, bat):
                 f'<span>VOLUME <b>{metric(c, "chuva_mm", " mm", 1)}</b></span>'
                 f'<span>RAJADAS <b>{metric(c, "vento_kmh", " km/h")}</b></span>')
     linhas = []
+    tem_faixa_regional = any(c.get("faixa_regional") for c in cidades)
     for c in cidades:
         linhas.append(f'''
   <div class="qd-linha">
    <div class="qd-barra"></div>
    <div class="qd-main"><div class="qd-local">
     <div class="qd-cidade">{icone_local(c)} {esc(c["nome"].upper())}</div>
-    <div class="qd-regiao">{esc((c.get("regiao") or "RIO GRANDE DO SUL").upper())}</div>
+    <div class="qd-regiao">REGIÃO: {esc((c.get("regiao") or "RIO GRANDE DO SUL").upper())}</div>
    </div>
    <div class="qd-cels"><span class="qd-min">{metric(c, "min", "°")}</span><span class="qd-max">{metric(c, "max", "°")}</span></div></div>
-   <div class="qd-metrics">{f'<span>REGIÃO <b>{esc(c["faixa_regional"])}</b></span><span>CHUVA LOCAL <b>{metric(c, "chuva_mm", " mm", 1)}</b></span>' if c.get("faixa_regional") else metricas(c)}</div>
+   <div class="qd-metrics{(" qd-regional" if c.get("faixa_regional") else "")}">{f'<span>FAIXA REGIONAL: <b>{esc(c["faixa_regional"])}</b></span><span>CHUVA NA CIDADE: <b>{metric(c, "chuva_mm", " mm", 1)}</b></span>' if c.get("faixa_regional") else metricas(c)}</div>
   </div>''')
     miolo = f'''{paisagem(p["ceu"], "qd")}
  <div class="qd-veu"></div>
  <div class="qd-topo"><span class="qd-check">✓</span><span class="qd-titulo">{esc(res["dados"].get("titulo", "NA REGIÃO"))}</span></div>
  <div class="qd-painel">
-  <div class="qd-head"><span>AS {len(cidades)} REGIÕES</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b></span></div>
+  <div class="qd-head"><span>{f"{len(cidades)} CIDADES-BASE" if tem_faixa_regional else f"AS {len(cidades)} REGIÕES"}</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b></span></div>
+   {'<div class="qd-local-label">TEMPERATURAS DA CIDADE</div>' if tem_faixa_regional else ""}
   {"".join(linhas)}
   <div class="qd-dicas" data-qa-bounds="true">{esc(" · ".join(p.get("dicas_praticas", [])))}</div>
  </div>'''
@@ -623,6 +625,9 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
 .qd-max {{ color:{YEL}; }}
 .qd-metrics {{ display:flex;justify-content:space-between;gap:10px;font-family:"BarlowCB",sans-serif;font-size:28px;color:#b9ccdd;line-height:30px; }}
 .qd-metrics b {{ color:white;font-weight:700; }}
+ .qd-regional {{ font-size:23px; gap:12px; }}
+ .qd-regional span {{ white-space:nowrap; }}
+ .qd-local-label {{ text-align:right;font-family:"BarlowCB",sans-serif;font-size:20px;color:#91bfd0;line-height:22px;padding-right:8px; }}
 .qd-dicas {{ font-family:"BarlowCB",sans-serif;font-size:26px;color:{YEL};margin-top:12px;text-align:center;line-height:1.25; }}
 /* ---------- alerta ---------- */
 .al-fundo {{ position: absolute; inset: 0; background-color: {RED}; background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.18) 0 44px, rgba(0,0,0,0) 44px 88px); }}
@@ -871,6 +876,8 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
   }});
   if (D.direcao.length) tl.to("#ap-wrap", {{scale:1,duration:.22,ease:"power2.out"}},Math.max(0,D.dur-.27));
   D.cenas.forEach(function (c) {{
+    // O avatar não pode cobrir as últimas linhas do quadro estadual.
+    tl.set("#ap-wrap", {{ y: c.tipo === "quadro" ? 220 : 0 }}, c.ini);
     var dado = (c.tipo === "numero" || c.tipo === "quadro" || c.tipo === "alerta");
     tl.to("#ap-pupilas", {{ x: dado ? 8 : 0, y: dado ? -7 : 0, duration: 0.2 }}, c.ini + 0.1);
     if (dado) {{
