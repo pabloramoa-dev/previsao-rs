@@ -5231,7 +5231,7 @@
     "created_at": "2026-12-01T10:30:50.033650-03:00",
     "expires_at": "2026-12-01T12:30:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -5486,7 +5486,7 @@
     "created_at": "2026-12-01T10:30:50.033650-03:00",
     "expires_at": "2026-12-01T12:30:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -5588,7 +5588,7 @@
     "created_at": "2026-12-01T10:30:50.033650-03:00",
     "expires_at": "2026-12-01T12:30:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -5670,7 +5670,7 @@
     "created_at": "2026-12-01T10:30:50.033650-03:00",
     "expires_at": "2026-12-01T12:30:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -5770,7 +5770,7 @@
     "created_at": "2026-12-01T10:30:50.033650-03:00",
     "expires_at": "2026-12-01T12:30:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -5885,5 +5885,631 @@
       "duracao_s": 37.17,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "arambare",
+      "morro_reuter",
+      "vespasiano_correa",
+      "vera_cruz",
+      "caxias_do_sul",
+      "jaquirana",
+      "cidreira",
+      "mormaco",
+      "barra_do_quarai",
+      "sao_jose_do_norte",
+      "catuipe",
+      "entre_rios_do_sul"
+    ],
+    "facts": {
+      "arambare": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morro_reuter": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vespasiano_correa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caxias_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mormaco": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "catuipe": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "entre_rios_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "forecast": {
+        "2026-12-05": [
+          {
+            "id": "arambare",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "morro_reuter",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vespasiano_correa",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vera_cruz",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "caxias_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "jaquirana",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cidreira",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mormaco",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barra_do_quarai",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_do_norte",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "catuipe",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "entre_rios_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-06": [
+          {
+            "id": "arambare",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "morro_reuter",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vespasiano_correa",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vera_cruz",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "caxias_do_sul",
+            "max_c": 18,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "jaquirana",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cidreira",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mormaco",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barra_do_quarai",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_do_norte",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "catuipe",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "entre_rios_do_sul",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "a9829f654ff1f3cc07dd",
+    "dedupe_key": "aae77c3b3b67508e0655280720bfb5e09311590bf501da35f0eb0a9dfa30cd16",
+    "created_at": "2026-12-01T17:41:37.510902-03:00",
+    "expires_at": "2026-12-01T19:41:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "arambare",
+      "morro_reuter",
+      "vespasiano_correa",
+      "vera_cruz",
+      "caxias_do_sul",
+      "jaquirana",
+      "cidreira",
+      "mormaco",
+      "barra_do_quarai",
+      "sao_jose_do_norte",
+      "catuipe",
+      "entre_rios_do_sul"
+    ],
+    "facts": {
+      "arambare": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morro_reuter": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vespasiano_correa": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caxias_do_sul": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mormaco": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "catuipe": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "entre_rios_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-02"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "ce0c3cb513c63fc5f281",
+    "dedupe_key": "4b973264808a846dfbb216ed92066a7e4f9baaf44b2a3363b3fe2046b6117c1c",
+    "created_at": "2026-12-01T17:41:37.510902-03:00",
+    "expires_at": "2026-12-01T19:41:36-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 81.6,
+    "language": "forecast",
+    "claimed_at": "2026-12-01T18:00:09-03:00",
+    "published_at": "2026-12-01T18:00:53-03:00",
+    "media_id": "18103548020090129",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Se você mora em Mormaço, Ibirapuitã, preste atenção! Grande volume de chuva previsto amanhã: até 50,8 milímetros em 24 horas, com risco de alagamentos.",
+      "tema": "chuva",
+      "cta": "Manda pra quem vai sair amanhã.",
+      "duracao_s": 38.5,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "morro_reuter",
+      "cidreira"
+    ],
+    "facts": {
+      "morro_reuter": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 6.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "cidreira",
+          "name": "Cidreira",
+          "value": 24.0
+        },
+        "high": {
+          "id": "morro_reuter",
+          "name": "Morro Reuter",
+          "value": 30.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "92803774940d2bb2bf73",
+    "dedupe_key": "b6c5a1e6401284ac42cda53a8d95f5aa0a4f0182c14f9474e7d5caba32aa1acb",
+    "created_at": "2026-12-01T17:41:37.510902-03:00",
+    "expires_at": "2026-12-01T19:41:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "arambare",
+      "morro_reuter",
+      "vespasiano_correa",
+      "vera_cruz",
+      "caxias_do_sul",
+      "jaquirana",
+      "cidreira",
+      "mormaco",
+      "barra_do_quarai",
+      "sao_jose_do_norte",
+      "catuipe",
+      "entre_rios_do_sul"
+    ],
+    "facts": {
+      "arambare": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morro_reuter": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vespasiano_correa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caxias_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mormaco": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "catuipe": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "entre_rios_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "69380403fb34cff13084",
+    "dedupe_key": "6541b35b94c481c3a7664b18efb4a7deb831eb3a7f52ac002c6ef93941c268fb",
+    "created_at": "2026-12-01T17:41:37.510902-03:00",
+    "expires_at": "2026-12-01T19:41:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "arambare",
+      "morro_reuter",
+      "vespasiano_correa",
+      "vera_cruz",
+      "caxias_do_sul",
+      "jaquirana",
+      "cidreira",
+      "mormaco",
+      "barra_do_quarai",
+      "sao_jose_do_norte",
+      "catuipe",
+      "entre_rios_do_sul"
+    ],
+    "facts": {
+      "arambare": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morro_reuter": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vespasiano_correa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caxias_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mormaco": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "catuipe": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "entre_rios_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "674109b51b02242de3a2",
+    "dedupe_key": "1ecf63149d0d45cb4255f651c3442dbe575aaf17c57a9d73fc91860c04eb073b",
+    "created_at": "2026-12-01T17:41:37.510902-03:00",
+    "expires_at": "2026-12-01T19:41:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
   }
 ]
