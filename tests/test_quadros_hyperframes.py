@@ -27,3 +27,17 @@ def test_quadro_mostra_seis_regioes_sem_ocultar_zona_norte():
     assert "AS 6 REGIÕES" in html
     assert html.count('class="qd-linha"') == 6
     assert "ZONA NORTE" in html
+
+
+def test_quadro_rs_distingue_temperaturas_da_cidade_e_da_regiao():
+    cidades = [dict(nome="Balneário Pinhal", regiao="Litoral Norte e Médio",
+                    min=21, max=27, chuva_mm=4.8,
+                    faixa_regional="19°–32° · 23 municípios")]
+    p = dict(ceu="sol", dur=10)
+    c = dict(id="quadro", tipo="quadro", ini=0, batidas=[0])
+    b = [dict(dados=dict(cidades=cidades, titulo="HOJE"))]
+    html = cena_quadro(p, c, b)
+    for value in ("CIDADES-BASE", "TEMPERATURAS DA CIDADE", "REGIÃO:",
+                  "FAIXA REGIONAL:", "CHUVA NA CIDADE:", "19°–32° · 23 municípios",
+                  "21°", "27°", "4,8 mm"):
+        assert value in html
