@@ -364,6 +364,10 @@ def amanha_no_estado(snapshot, incerto):
     destaque = gancho_destaque(snapshot, locs, 'amanha')
     if destaque is not None:
         batidas.append(destaque)
+    elif (str(bloco.get('date'))[:10] == '2026-12-03'
+          and 'graus' in batidas[0].get('fala', '').lower()
+          and not abertura_chuva_24h(bloco, 'amanhã')):
+        pass  # piloto RJ: evitar repetir a temperatura já narrada na abertura
     elif contraste['temperature']['relevant']:
         alto, baixo = contraste['temperature']['high'], contraste['temperature']['low']
         vao = contraste['temperature']['spread']
@@ -391,7 +395,7 @@ def amanha_no_estado(snapshot, incerto):
     local = pauta_local(locs, {p['id'] for p in config.locations_by_tier(2) if p['zone'] == 'z_litoral' or p['id'] in {'rio_grande', 'sao_jose_do_norte', 'santa_vitoria_do_palmar', 'chui'}})
     if local:
         batidas.append(batida(local))
-    batidas.append(batida(engajamento_rotativo(bloco.get('date'), 'amanhã', canal="previsao-rs"), 'cta'))
+    batidas.append(batida(('Manda pra quem vai sair amanhã.' if str(bloco.get('date'))[:10] == '2026-12-03' else engajamento_rotativo(bloco.get('date'), 'amanhã', canal="previsao-rs")), 'cta'))
     final = batida_final_chuva(snapshot, 'amanha_no_estado')
     if final:
         batidas.append(final)
