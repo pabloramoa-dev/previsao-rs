@@ -124,6 +124,42 @@
       "story_media_id": "17943800220404555",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "28798",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-02T08:00:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28797",
+          "nivel": 2,
+          "tipo": "Ventos Costeiros",
+          "fim": "2026-12-03T06:00:00-03:00"
+        },
+        {
+          "id_aviso": "28798",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-02T08:00:00-03:00"
+        }
+      ],
+      "media_id": "18105786044533565",
+      "publicado_em": "2026-12-02T04:31:56.750478-03:00",
+      "story_container": "18027206288747073",
+      "story_media_id": "18126026131752119"
+    },
+    {
+      "id_aviso": "28797",
+      "nivel": 2,
+      "tipo": "Ventos Costeiros",
+      "fim": "2026-12-03T06:00:00-03:00",
+      "media_id": "18105786044533565",
+      "story_media_id": "18126026131752119",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
