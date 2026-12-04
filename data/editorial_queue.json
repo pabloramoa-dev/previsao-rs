@@ -8836,7 +8836,7 @@
     "created_at": "2026-12-04T05:42:23.629402-03:00",
     "expires_at": "2026-12-04T07:42:21-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -9091,7 +9091,7 @@
     "created_at": "2026-12-04T05:42:23.629402-03:00",
     "expires_at": "2026-12-04T07:42:21-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -9205,5 +9205,531 @@
       "duracao_s": 27.31,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "nova_santa_rita",
+      "pareci_novo",
+      "arroio_do_meio",
+      "candelaria",
+      "david_canabarro",
+      "muitos_capoes",
+      "cidreira",
+      "barros_cassal",
+      "itaqui",
+      "cacapava_do_sul",
+      "condor",
+      "ernestina"
+    ],
+    "facts": {
+      "nova_santa_rita": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pareci_novo": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "arroio_do_meio": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candelaria": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "david_canabarro": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "muitos_capoes": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barros_cassal": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itaqui": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cacapava_do_sul": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "condor": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ernestina": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "forecast": {
+        "2026-12-05": [
+          {
+            "id": "nova_santa_rita",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pareci_novo",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "arroio_do_meio",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "candelaria",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "david_canabarro",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "muitos_capoes",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cidreira",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barros_cassal",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itaqui",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cacapava_do_sul",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "condor",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ernestina",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-06": [
+          {
+            "id": "nova_santa_rita",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pareci_novo",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "arroio_do_meio",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "candelaria",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "david_canabarro",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "muitos_capoes",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cidreira",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barros_cassal",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itaqui",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cacapava_do_sul",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "condor",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ernestina",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "394697e83afebb92cb4b",
+    "dedupe_key": "972afef4c4e2d923656084abda61139b73bca8ba4a169bda42846e9ecba850b0",
+    "created_at": "2026-12-04T17:45:01.143519-03:00",
+    "expires_at": "2026-12-04T19:44:59-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "cidreira",
+      "itaqui"
+    ],
+    "facts": {
+      "cidreira": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itaqui": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 6.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "cidreira",
+          "name": "Cidreira",
+          "value": 20.0
+        },
+        "high": {
+          "id": "itaqui",
+          "name": "Itaqui",
+          "value": 26.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "163eaa08622a1ba490cd",
+    "dedupe_key": "219f144ee789244c0d702d5444a99786754aa1b5ee4d6a9f51edb7c4421e4c7a",
+    "created_at": "2026-12-04T17:45:01.143519-03:00",
+    "expires_at": "2026-12-04T19:44:59-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "nova_santa_rita",
+      "pareci_novo",
+      "arroio_do_meio",
+      "candelaria",
+      "david_canabarro",
+      "muitos_capoes",
+      "cidreira",
+      "barros_cassal",
+      "itaqui",
+      "cacapava_do_sul",
+      "condor",
+      "ernestina"
+    ],
+    "facts": {
+      "nova_santa_rita": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pareci_novo": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "arroio_do_meio": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candelaria": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "david_canabarro": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "muitos_capoes": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barros_cassal": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itaqui": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cacapava_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "condor": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ernestina": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-05"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "9e26dc4a0c7061ae51da",
+    "dedupe_key": "d58493ff8ebb2a9004e79c7ef91de128a29942f32519d9881578085169907494",
+    "created_at": "2026-12-04T17:45:01.143519-03:00",
+    "expires_at": "2026-12-04T19:44:59-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 78.4,
+    "language": "forecast",
+    "claimed_at": "2026-12-04T18:00:07-03:00",
+    "published_at": "2026-12-04T18:00:51-03:00",
+    "media_id": "18056232830816697",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Ernestina: temperatura entre 16 e 28 graus amanhã.",
+      "tema": "temperatura",
+      "cta": "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada.",
+      "duracao_s": 34.79,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "nova_santa_rita",
+      "pareci_novo",
+      "arroio_do_meio",
+      "candelaria",
+      "david_canabarro",
+      "muitos_capoes",
+      "cidreira",
+      "barros_cassal",
+      "itaqui",
+      "cacapava_do_sul",
+      "condor",
+      "ernestina"
+    ],
+    "facts": {
+      "nova_santa_rita": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pareci_novo": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "arroio_do_meio": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "candelaria": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "david_canabarro": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "muitos_capoes": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barros_cassal": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itaqui": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cacapava_do_sul": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "condor": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ernestina": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "85021a229d587593d8d3",
+    "dedupe_key": "a426d4fdbe4aadd8379d128fa41c05d0be2be53ab35375aef875640550eff686",
+    "created_at": "2026-12-04T17:45:01.143519-03:00",
+    "expires_at": "2026-12-04T19:44:59-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
   }
 ]
