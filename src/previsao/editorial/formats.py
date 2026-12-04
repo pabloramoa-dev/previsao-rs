@@ -456,6 +456,16 @@ def batida_resumo(locations, titulo, quando=''):
     return batida(fala_resumo(cidades, quando), 'resumo', cidades=cidades, titulo=titulo)
 
 
+FECHO_PREVISAO = "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada."
+
+def fechar_previsao(beats):
+    if beats[-1]["tipo"] == "cta" or beats[-1]["fala"].startswith("Manda pra quem "):
+        beats[-1] = batida(FECHO_PREVISAO, "cta", chamada="COMENTE SUA CIDADE", sub="Previsão atualizada")
+    else:
+        beats.append(batida(FECHO_PREVISAO, "cta", chamada="COMENTE SUA CIDADE", sub="Previsão atualizada"))
+    return beats
+
+
 def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topic=None):
     """`topic` vem da pauta escolhida: sem ele, `chove_onde` podia desenhar
     'chuva' enquanto a legenda (que segue a pauta) falava de 'temperatura' —
@@ -469,10 +479,10 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
     locs = [e for e in snapshot['forecast']['today']['locations'] if e['id'] in candidate['location_ids']]
     if format == 'antes_de_sair':
         return {'title': TITLES[format], 'candidate': candidate, 'publication': False,
-                'beats': antes_de_sair(snapshot, candidate['language'] == 'probabilistic')}
+                'beats': fechar_previsao(antes_de_sair(snapshot, candidate['language'] == 'probabilistic'))}
     if format == 'amanha_no_estado':
         return {'title': TITLES[format], 'candidate': candidate, 'publication': False,
-                'beats': amanha_no_estado(snapshot, candidate['language'] == 'probabilistic')}
+                'beats': fechar_previsao(amanha_no_estado(snapshot, candidate['language'] == 'probabilistic'))}
     lines = []
     if format == 'chove_onde':
         topic = candidate['topic']
@@ -585,4 +595,4 @@ def prepare(snapshot, format='antes_de_sair', reference=None, history=None, topi
     if final:
         beats[-1]['tipo'] = 'cta'
         beats.append(final)
-    return {'title':TITLES[format], 'candidate':candidate,'beats':beats,'publication':False}
+    return {'title':TITLES[format], 'candidate':candidate,'beats': fechar_previsao(beats),'publication':False}
