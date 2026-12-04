@@ -8463,7 +8463,7 @@
     "created_at": "2026-12-03T17:42:15.808691-03:00",
     "expires_at": "2026-12-03T19:42:14-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -8521,7 +8521,7 @@
     "created_at": "2026-12-03T17:42:15.808691-03:00",
     "expires_at": "2026-12-03T19:42:14-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -8621,7 +8621,7 @@
     "created_at": "2026-12-03T17:42:15.808691-03:00",
     "expires_at": "2026-12-03T19:42:14-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -8735,6 +8735,474 @@
       "tema": "frio",
       "cta": "Manda pra quem vai sair amanhã.",
       "duracao_s": 27.62,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "minas_do_leao",
+      "novo_hamburgo",
+      "anta_gorda",
+      "boqueirao_do_leao",
+      "cotipora",
+      "monte_alegre_dos_campos",
+      "caraa",
+      "alto_alegre",
+      "itacurubi",
+      "bage",
+      "chiapetta",
+      "erechim"
+    ],
+    "facts": {
+      "minas_do_leao": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_hamburgo": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "anta_gorda": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "boqueirao_do_leao": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cotipora": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "monte_alegre_dos_campos": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "alto_alegre": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itacurubi": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chiapetta": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "erechim": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-05"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "ab27e12fdfe25a8cc593",
+    "dedupe_key": "056bbad2e088d9ff9bee34608c9208df061f0676f61bb71d006604755e5c67bb",
+    "created_at": "2026-12-04T05:42:23.629402-03:00",
+    "expires_at": "2026-12-04T07:42:21-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "minas_do_leao",
+      "novo_hamburgo",
+      "anta_gorda",
+      "boqueirao_do_leao",
+      "cotipora",
+      "monte_alegre_dos_campos",
+      "caraa",
+      "alto_alegre",
+      "itacurubi",
+      "bage",
+      "chiapetta",
+      "erechim"
+    ],
+    "facts": {
+      "minas_do_leao": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_hamburgo": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "anta_gorda": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "boqueirao_do_leao": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cotipora": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "monte_alegre_dos_campos": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "alto_alegre": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itacurubi": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chiapetta": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "erechim": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 0,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "forecast": {
+        "2026-12-05": [
+          {
+            "id": "minas_do_leao",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "novo_hamburgo",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "anta_gorda",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "boqueirao_do_leao",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cotipora",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "monte_alegre_dos_campos",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "caraa",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "alto_alegre",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itacurubi",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bage",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "chiapetta",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "erechim",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-06": [
+          {
+            "id": "minas_do_leao",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "novo_hamburgo",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "anta_gorda",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "boqueirao_do_leao",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cotipora",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "monte_alegre_dos_campos",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "caraa",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "alto_alegre",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itacurubi",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bage",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "chiapetta",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "erechim",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "67f1db41e94ae90093b4",
+    "dedupe_key": "f1ddef7d6eee8b8b88aba3aecc5241f4074e8bbc7a79e42ac85f752de692869b",
+    "created_at": "2026-12-04T05:42:23.629402-03:00",
+    "expires_at": "2026-12-04T07:42:21-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "minas_do_leao",
+      "novo_hamburgo",
+      "anta_gorda",
+      "boqueirao_do_leao",
+      "cotipora",
+      "monte_alegre_dos_campos",
+      "caraa",
+      "alto_alegre",
+      "itacurubi",
+      "bage",
+      "chiapetta",
+      "erechim"
+    ],
+    "facts": {
+      "minas_do_leao": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_hamburgo": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "anta_gorda": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "boqueirao_do_leao": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cotipora": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "monte_alegre_dos_campos": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "alto_alegre": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itacurubi": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chiapetta": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "erechim": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 0,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 12,
+    "classification": "story",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "a2934e01dd69440f9d18",
+    "dedupe_key": "1adf59b7cb861cd11a84ae8ad9e703780f3565d9a3a1c0bfde5b717dc432f57a",
+    "created_at": "2026-12-04T05:42:23.629402-03:00",
+    "expires_at": "2026-12-04T07:42:21-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 80.8,
+    "language": "forecast",
+    "claimed_at": "2026-12-04T06:00:09-03:00",
+    "published_at": "2026-12-04T06:01:15-03:00",
+    "media_id": "18154828627552502",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Para hoje, Monte Alegre dos Campos: 11 a 23 graus.",
+      "tema": "temperatura",
+      "cta": "Siga para conferir a próxima previsão.",
+      "duracao_s": 27.31,
       "capa_s": 0.55
     }
   }
