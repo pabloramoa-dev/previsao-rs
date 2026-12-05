@@ -14,15 +14,13 @@ def salvar(p,h):
 
 def story_container(url):
     user,token,version,_=ig._cfg()
-    r=requests.post(f"{ig.base_url(version)}/{user}/media",data={"media_type":"STORIES","video_url":url,"access_token":token},timeout=30)
-    r.raise_for_status()
-    return r.json()["id"]
+    r=requests.post(f"{ig.base_url(version,token)}/{user}/media",headers={"Authorization":"Bearer "+token},data={"media_type":"STORIES","video_url":url},timeout=30)
+    return ig.check(r)["id"]
 
 def procurar(marker):
     user,token,version,_=ig._cfg()
-    r=requests.get(f"{ig.base_url(version)}/{user}/media",params={"fields":"id,caption","limit":50,"access_token":token},timeout=30)
-    r.raise_for_status()
-    return next((x["id"] for x in r.json().get("data",[]) if marker in (x.get("caption") or "")),None)
+    r=requests.get(f"{ig.base_url(version,token)}/{user}/media",headers={"Authorization":"Bearer "+token},params={"fields":"id,caption","limit":50},timeout=30)
+    return next((x["id"] for x in ig.check(r).get("data",[]) if marker in (x.get("caption") or "")),None)
 
 def publicar(a):
     p=Path(a.historico)
