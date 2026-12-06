@@ -1,14 +1,12 @@
-name: Alerta RS 24h (Bira e Bia)
+name: Alerta diário — 10h BRT
 
-# Consulta oficial às 7h, 11h e 19h (GitHub pode atrasar).
+# Consulta oficial diária às 10h de Brasília (GitHub pode atrasar).
 # Defesa Civil válida é independente do INMET; avisos graves em qualquer execução.
 # Mantém gate, idempotência, Reel e Story; push/manual padrão sem publicar.
 
 on:
   schedule:
-    - cron: "0 10,14,22 * * *"
-    # Checagem antecipada para a edição das 10h BRT, fora do pico da hora.
-    - cron: '31 12 * * *'
+    - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
   push:
     paths:
       - '.github/workflows/alerta_rs.yml'
