@@ -11910,7 +11910,7 @@
     "created_at": "2026-12-06T17:41:51.090219-03:00",
     "expires_at": "2026-12-06T19:41:49-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -12081,7 +12081,7 @@
     "created_at": "2026-12-06T17:41:51.090219-03:00",
     "expires_at": "2026-12-06T19:41:49-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -12163,7 +12163,7 @@
     "created_at": "2026-12-06T17:41:51.090219-03:00",
     "expires_at": "2026-12-06T19:41:49-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -12263,8 +12263,568 @@
     "created_at": "2026-12-06T17:41:51.090219-03:00",
     "expires_at": "2026-12-06T19:41:49-03:00",
     "vetoes": [],
+    "status": "expired",
+    "confidence": 79.2,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "sao_jeronimo",
+      "portao",
+      "bom_retiro_do_sul",
+      "encruzilhada_do_sul",
+      "fagundes_varela",
+      "sao_francisco_de_paula",
+      "imbe",
+      "campos_borges",
+      "macambara",
+      "cangucu",
+      "coronel_bicaco",
+      "erval_seco"
+    ],
+    "facts": {
+      "sao_jeronimo": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "portao": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_retiro_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "encruzilhada_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "fagundes_varela": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_francisco_de_paula": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campos_borges": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cangucu": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_bicaco": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "erval_seco": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "forecast": {
+        "2026-12-12": [
+          {
+            "id": "sao_jeronimo",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "portao",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_retiro_do_sul",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "encruzilhada_do_sul",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "fagundes_varela",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_francisco_de_paula",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "imbe",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campos_borges",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "macambara",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cangucu",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "coronel_bicaco",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "erval_seco",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-13": [
+          {
+            "id": "sao_jeronimo",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "portao",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_retiro_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "encruzilhada_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "fagundes_varela",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_francisco_de_paula",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "imbe",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campos_borges",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "macambara",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cangucu",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "coronel_bicaco",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "erval_seco",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "e562aa55ed9a3d979bb8",
+    "dedupe_key": "e59b55102526ecaab1bcddc7ee2ea8d257d02848bd03f43f89cf98be5f53c06f",
+    "created_at": "2026-12-07T05:41:59.045454-03:00",
+    "expires_at": "2026-12-07T07:41:57-03:00",
+    "vetoes": [],
     "status": "ready",
     "confidence": 79.2,
     "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "sao_jeronimo",
+      "sao_francisco_de_paula"
+    ],
+    "facts": {
+      "sao_jeronimo": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_francisco_de_paula": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 7.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "sao_francisco_de_paula",
+          "name": "São Francisco de Paula",
+          "value": 23.0
+        },
+        "high": {
+          "id": "sao_jeronimo",
+          "name": "São Jerônimo",
+          "value": 30.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "2cdb57f779762b17e9e2",
+    "dedupe_key": "144d994b485d4627a36710812085fbead95a5407d00761586b0aa7a248d33d7c",
+    "created_at": "2026-12-07T05:41:59.045454-03:00",
+    "expires_at": "2026-12-07T07:41:57-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 79.2,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "sao_jeronimo",
+      "portao",
+      "bom_retiro_do_sul",
+      "encruzilhada_do_sul",
+      "fagundes_varela",
+      "sao_francisco_de_paula",
+      "imbe",
+      "campos_borges",
+      "macambara",
+      "cangucu",
+      "coronel_bicaco",
+      "erval_seco"
+    ],
+    "facts": {
+      "sao_jeronimo": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "portao": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_retiro_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "encruzilhada_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "fagundes_varela": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_francisco_de_paula": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campos_borges": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cangucu": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_bicaco": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "erval_seco": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-08"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "1aa9f8a3f3fc0834eba3",
+    "dedupe_key": "5460ea2a114916e6b3482229e1a6a22a2055ccf7f12366be927ca5e8cd7aa408",
+    "created_at": "2026-12-07T05:41:59.045454-03:00",
+    "expires_at": "2026-12-07T07:41:57-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 79.2,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "sao_francisco_de_paula"
+    ],
+    "facts": {
+      "sao_francisco_de_paula": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "852e423a82c54b1116c1",
+    "dedupe_key": "c0421136344f13cfc8c6af8ccdbb72a9afb8a5760dfb584b4644f060ae2f2a15",
+    "created_at": "2026-12-07T05:41:59.045454-03:00",
+    "expires_at": "2026-12-07T07:41:57-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 79.2,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "sao_jeronimo",
+      "portao",
+      "bom_retiro_do_sul",
+      "encruzilhada_do_sul",
+      "fagundes_varela",
+      "sao_francisco_de_paula",
+      "imbe",
+      "campos_borges",
+      "macambara",
+      "cangucu",
+      "coronel_bicaco",
+      "erval_seco"
+    ],
+    "facts": {
+      "sao_jeronimo": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "portao": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_retiro_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "encruzilhada_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "fagundes_varela": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_francisco_de_paula": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campos_borges": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cangucu": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_bicaco": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "erval_seco": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "902057723f51e7b0e10a",
+    "dedupe_key": "27c561d082b7bbc4c62982d7248f2131657fb262637703a5c4917a4361557c0b",
+    "created_at": "2026-12-07T05:41:59.045454-03:00",
+    "expires_at": "2026-12-07T07:41:57-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 79.2,
+    "language": "forecast",
+    "claimed_at": "2026-12-07T06:00:07-03:00",
+    "published_at": "2026-12-07T06:01:09-03:00",
+    "media_id": "18451149745177622",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Maçambará, espere 18 a 30 graus hoje.",
+      "tema": "temperatura",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+      "duracao_s": 35.46,
+      "capa_s": 0.55
+    }
   }
 ]
