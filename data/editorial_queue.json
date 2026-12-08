@@ -13078,7 +13078,7 @@
     "created_at": "2026-12-07T17:42:13.813717-03:00",
     "expires_at": "2026-12-07T19:42:11-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -13136,7 +13136,7 @@
     "created_at": "2026-12-07T17:42:13.813717-03:00",
     "expires_at": "2026-12-07T19:42:11-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -13283,7 +13283,7 @@
     "created_at": "2026-12-07T17:42:13.813717-03:00",
     "expires_at": "2026-12-07T19:42:11-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -13383,8 +13383,580 @@
     "created_at": "2026-12-07T17:42:13.813717-03:00",
     "expires_at": "2026-12-07T19:42:11-03:00",
     "vetoes": [],
+    "status": "expired",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "sao_jose_dos_ausentes",
+      "crissiumal"
+    ],
+    "facts": {
+      "sao_jose_dos_ausentes": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "crissiumal": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 10.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "sao_jose_dos_ausentes",
+          "name": "São José dos Ausentes",
+          "value": 21.0
+        },
+        "high": {
+          "id": "crissiumal",
+          "name": "Crissiumal",
+          "value": 31.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "3370676c71ae2126d958",
+    "dedupe_key": "0758cd8355b1b4e32ad8716d713c72bb2240b6b2d8e44983e1431e22a4fd23e3",
+    "created_at": "2026-12-08T05:41:34.826486-03:00",
+    "expires_at": "2026-12-08T07:41:33-03:00",
+    "vetoes": [],
     "status": "ready",
     "confidence": 80.0,
     "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "sapucaia_do_sul",
+      "presidente_lucena",
+      "canudos_do_vale",
+      "estrela_velha",
+      "farroupilha",
+      "sao_jose_dos_ausentes",
+      "itati",
+      "colorado",
+      "manoel_viana",
+      "capao_do_leao",
+      "crissiumal",
+      "estacao"
+    ],
+    "facts": {
+      "sapucaia_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "presidente_lucena": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "canudos_do_vale": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estrela_velha": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "farroupilha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_ausentes": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itati": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colorado": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capao_do_leao": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "crissiumal": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estacao": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "forecast": {
+        "2026-12-12": [
+          {
+            "id": "sapucaia_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "presidente_lucena",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "canudos_do_vale",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "estrela_velha",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "farroupilha",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_dos_ausentes",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itati",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "colorado",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "manoel_viana",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capao_do_leao",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "crissiumal",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "estacao",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-13": [
+          {
+            "id": "sapucaia_do_sul",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "presidente_lucena",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "canudos_do_vale",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "estrela_velha",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "farroupilha",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_dos_ausentes",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itati",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "colorado",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "manoel_viana",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capao_do_leao",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "crissiumal",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "estacao",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "5ac8aa0349d447e91427",
+    "dedupe_key": "c2b583680d36917f1486c658343001464d8d835e564d25045e204eceb8eb7a50",
+    "created_at": "2026-12-08T05:41:34.826486-03:00",
+    "expires_at": "2026-12-08T07:41:33-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "sapucaia_do_sul",
+      "presidente_lucena",
+      "canudos_do_vale",
+      "estrela_velha",
+      "farroupilha",
+      "sao_jose_dos_ausentes",
+      "itati",
+      "colorado",
+      "manoel_viana",
+      "capao_do_leao",
+      "crissiumal",
+      "estacao"
+    ],
+    "facts": {
+      "sapucaia_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "presidente_lucena": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "canudos_do_vale": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estrela_velha": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "farroupilha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_ausentes": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itati": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colorado": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capao_do_leao": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "crissiumal": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estacao": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-09"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "b1a73eabda5cb199eb46",
+    "dedupe_key": "f59d0e50faad1bba67880954fc8fc14f71e9e22833d348803764ee9f04c840bb",
+    "created_at": "2026-12-08T05:41:34.826486-03:00",
+    "expires_at": "2026-12-08T07:41:33-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "estrela_velha",
+      "farroupilha",
+      "sao_jose_dos_ausentes"
+    ],
+    "facts": {
+      "estrela_velha": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "farroupilha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_ausentes": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "5228d4f4657de7f2e9b5",
+    "dedupe_key": "7355fb2b28258005e564f813b3a5242467d86ae4ccf691a7a5ab0f77d9cf8be7",
+    "created_at": "2026-12-08T05:41:34.826486-03:00",
+    "expires_at": "2026-12-08T07:41:33-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "sapucaia_do_sul",
+      "presidente_lucena",
+      "canudos_do_vale",
+      "estrela_velha",
+      "farroupilha",
+      "sao_jose_dos_ausentes",
+      "itati",
+      "colorado",
+      "manoel_viana",
+      "capao_do_leao",
+      "crissiumal",
+      "estacao"
+    ],
+    "facts": {
+      "sapucaia_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "presidente_lucena": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "canudos_do_vale": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estrela_velha": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "farroupilha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_dos_ausentes": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itati": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colorado": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capao_do_leao": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "crissiumal": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estacao": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "05e3dff9ab422888fe14",
+    "dedupe_key": "4a4f1b104833031775d0dffa3462b8205b99d334615f9e010c92afd466cd5fce",
+    "created_at": "2026-12-08T05:41:34.826486-03:00",
+    "expires_at": "2026-12-08T07:41:33-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 80.0,
+    "language": "forecast",
+    "claimed_at": "2026-12-08T06:00:06-03:00",
+    "published_at": "2026-12-08T06:01:21-03:00",
+    "media_id": "18175260931470001",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Estação, mínima de 16 e máxima de 28 graus hoje.",
+      "tema": "frio",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+      "duracao_s": 37.75,
+      "capa_s": 0.55
+    }
   }
 ]
