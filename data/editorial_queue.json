@@ -14210,7 +14210,7 @@
     "created_at": "2026-12-08T17:41:31.678091-03:00",
     "expires_at": "2026-12-08T19:41:30-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -14381,7 +14381,7 @@
     "created_at": "2026-12-08T17:41:31.678091-03:00",
     "expires_at": "2026-12-08T19:41:30-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -14481,8 +14481,628 @@
     "created_at": "2026-12-08T17:41:31.678091-03:00",
     "expires_at": "2026-12-08T19:41:30-03:00",
     "vetoes": [],
+    "status": "expired",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "vacaria",
+      "mata"
+    ],
+    "facts": {
+      "vacaria": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 9.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "vacaria",
+          "name": "Vacaria",
+          "value": 21.0
+        },
+        "high": {
+          "id": "mata",
+          "name": "Mata",
+          "value": 30.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "7c2d84cf26d3a94d96e2",
+    "dedupe_key": "27f0a45378e2f5a2683871c26dbe214fd4a779be67c717c25e99380f31f1ddf4",
+    "created_at": "2026-12-09T05:42:13.822238-03:00",
+    "expires_at": "2026-12-09T07:42:11-03:00",
+    "vetoes": [],
     "status": "ready",
     "confidence": 80.8,
     "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "sentinela_do_sul",
+      "riozinho",
+      "capitao",
+      "gramado_xavier",
+      "flores_da_cunha",
+      "vacaria",
+      "cidreira",
+      "dilermando_de_aguiar",
+      "mata",
+      "sao_jose_do_norte",
+      "cruz_alta",
+      "faxinalzinho"
+    ],
+    "facts": {
+      "sentinela_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "riozinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capitao": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado_xavier": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "flores_da_cunha": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dilermando_de_aguiar": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cruz_alta": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinalzinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "forecast": {
+        "2026-12-12": [
+          {
+            "id": "sentinela_do_sul",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "riozinho",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capitao",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "gramado_xavier",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "flores_da_cunha",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vacaria",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cidreira",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dilermando_de_aguiar",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mata",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_do_norte",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cruz_alta",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "faxinalzinho",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-13": [
+          {
+            "id": "sentinela_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "riozinho",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capitao",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "gramado_xavier",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "flores_da_cunha",
+            "max_c": 20,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vacaria",
+            "max_c": 19,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cidreira",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dilermando_de_aguiar",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mata",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_jose_do_norte",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cruz_alta",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "faxinalzinho",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "bf377885d73143382a9d",
+    "dedupe_key": "70b38bece53473c0ec819182cabfc3edaa93768d1724f5776eb618a58d37966e",
+    "created_at": "2026-12-09T05:42:13.822238-03:00",
+    "expires_at": "2026-12-09T07:42:11-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "sentinela_do_sul",
+      "riozinho",
+      "capitao",
+      "gramado_xavier",
+      "flores_da_cunha",
+      "vacaria",
+      "cidreira",
+      "dilermando_de_aguiar",
+      "mata",
+      "sao_jose_do_norte",
+      "cruz_alta",
+      "faxinalzinho"
+    ],
+    "facts": {
+      "sentinela_do_sul": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "riozinho": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capitao": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado_xavier": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "flores_da_cunha": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dilermando_de_aguiar": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cruz_alta": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinalzinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-10"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "e28d4fb1f06160d365e7",
+    "dedupe_key": "2311e1dd8bb11dc4156a18c82c3338eda051f20b2a18b7650d6983ed20574f7b",
+    "created_at": "2026-12-09T05:42:13.822238-03:00",
+    "expires_at": "2026-12-09T07:42:11-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "sentinela_do_sul",
+      "riozinho",
+      "capitao",
+      "gramado_xavier",
+      "flores_da_cunha",
+      "vacaria",
+      "cidreira",
+      "dilermando_de_aguiar",
+      "mata",
+      "cruz_alta",
+      "faxinalzinho"
+    ],
+    "facts": {
+      "sentinela_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "riozinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capitao": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado_xavier": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "flores_da_cunha": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dilermando_de_aguiar": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cruz_alta": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinalzinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "0173c8bb63981cddb79c",
+    "dedupe_key": "ba7087b347ba03b6c09fda72c506dbd7076ddca7ff148961b7eb4632e6054d3e",
+    "created_at": "2026-12-09T05:42:13.822238-03:00",
+    "expires_at": "2026-12-09T07:42:11-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "sentinela_do_sul",
+      "riozinho",
+      "capitao",
+      "gramado_xavier",
+      "flores_da_cunha",
+      "vacaria",
+      "cidreira",
+      "dilermando_de_aguiar",
+      "mata",
+      "sao_jose_do_norte",
+      "cruz_alta",
+      "faxinalzinho"
+    ],
+    "facts": {
+      "sentinela_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "riozinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capitao": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado_xavier": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "flores_da_cunha": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cidreira": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dilermando_de_aguiar": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_jose_do_norte": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cruz_alta": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinalzinho": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "93ce631d4001ebafa968",
+    "dedupe_key": "9807906c80e64b63876ce817e57b5a4625661fd5bfb92745dd7b830de49feb4c",
+    "created_at": "2026-12-09T05:42:13.822238-03:00",
+    "expires_at": "2026-12-09T07:42:11-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 80.8,
+    "language": "forecast",
+    "claimed_at": "2026-12-09T06:00:11-03:00",
+    "published_at": "2026-12-09T06:01:01-03:00",
+    "media_id": "18105797024562091",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Mata: previsão de 15,4 milímetros de chuva hoje.",
+      "tema": "chuva",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+      "duracao_s": 37.23,
+      "capa_s": 0.55
+    }
   }
 ]
