@@ -180,6 +180,58 @@
       "publicado_em": "2026-12-08T21:04:25.353531-03:00",
       "story_container": "18029084531747073",
       "story_media_id": "18086383283361902"
+    },
+    {
+      "id_aviso": "28857",
+      "nivel": 2,
+      "tipo": "Vendaval",
+      "fim": "2026-12-10T21:25:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28857",
+          "nivel": 2,
+          "tipo": "Vendaval",
+          "fim": "2026-12-10T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28859",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-11T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "idap:202893/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-10T21:25:00-03:00"
+        }
+      ],
+      "media_id": "18083436590554667",
+      "publicado_em": "2026-12-10T01:06:24.075979-03:00",
+      "story_container": "18029408045747073",
+      "story_media_id": "18032021615921347"
+    },
+    {
+      "id_aviso": "28859",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-11T23:59:00-03:00",
+      "media_id": "18083436590554667",
+      "story_media_id": "18032021615921347",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "idap:202893/2026",
+      "nivel": 1,
+      "tipo": "DESLIZAMENTOS",
+      "fim": "2026-12-10T21:25:00-03:00",
+      "media_id": "18083436590554667",
+      "story_media_id": "18032021615921347",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
