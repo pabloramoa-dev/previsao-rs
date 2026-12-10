@@ -15356,7 +15356,7 @@
     "created_at": "2026-12-09T17:41:34.031751-03:00",
     "expires_at": "2026-12-09T19:41:33-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -15527,7 +15527,7 @@
     "created_at": "2026-12-09T17:41:34.031751-03:00",
     "expires_at": "2026-12-09T19:41:33-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -15621,7 +15621,7 @@
     "created_at": "2026-12-09T17:41:34.031751-03:00",
     "expires_at": "2026-12-09T19:41:33-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -15721,8 +15721,580 @@
     "created_at": "2026-12-09T17:41:34.031751-03:00",
     "expires_at": "2026-12-09T19:41:33-03:00",
     "vetoes": [],
+    "status": "expired",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "rolante",
+      "bom_jesus"
+    ],
+    "facts": {
+      "rolante": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 8.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "bom_jesus",
+          "name": "Bom Jesus",
+          "value": 26.0
+        },
+        "high": {
+          "id": "rolante",
+          "name": "Rolante",
+          "value": 34.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "c9119ef2da84a1028b20",
+    "dedupe_key": "243a66e84ff068141678f134263551b23055f23440ea6703ef6d6e24f71bf43e",
+    "created_at": "2026-12-10T05:42:37.839210-03:00",
+    "expires_at": "2026-12-10T07:42:36-03:00",
+    "vetoes": [],
     "status": "ready",
     "confidence": 77.4,
     "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "sertao_santana",
+      "rolante",
+      "colinas",
+      "herveiras",
+      "garibaldi",
+      "bom_jesus",
+      "maquine",
+      "dona_francisca",
+      "nova_esperanca_do_sul",
+      "santa_vitoria_do_palmar",
+      "derrubadas",
+      "floriano_peixoto"
+    ],
+    "facts": {
+      "sertao_santana": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "rolante": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colinas": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herveiras": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "garibaldi": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maquine": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dona_francisca": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_esperanca_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_vitoria_do_palmar": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "derrubadas": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "floriano_peixoto": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "forecast": {
+        "2026-12-12": [
+          {
+            "id": "sertao_santana",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "rolante",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "colinas",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "herveiras",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "garibaldi",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_jesus",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "maquine",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dona_francisca",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_esperanca_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_vitoria_do_palmar",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "derrubadas",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "floriano_peixoto",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-13": [
+          {
+            "id": "sertao_santana",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "rolante",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "colinas",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "herveiras",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "garibaldi",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_jesus",
+            "max_c": 21,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "maquine",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dona_francisca",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_esperanca_do_sul",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_vitoria_do_palmar",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "derrubadas",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "floriano_peixoto",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "ea3f7da9561c858128eb",
+    "dedupe_key": "5cfa2688722838444e901e80c263f5662975e8ae8497f1eb2bef5014840c2992",
+    "created_at": "2026-12-10T05:42:37.839210-03:00",
+    "expires_at": "2026-12-10T07:42:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "sertao_santana",
+      "rolante",
+      "colinas",
+      "herveiras",
+      "garibaldi",
+      "bom_jesus",
+      "maquine",
+      "dona_francisca",
+      "nova_esperanca_do_sul",
+      "santa_vitoria_do_palmar",
+      "derrubadas",
+      "floriano_peixoto"
+    ],
+    "facts": {
+      "sertao_santana": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "rolante": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colinas": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herveiras": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "garibaldi": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maquine": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dona_francisca": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_esperanca_do_sul": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_vitoria_do_palmar": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "derrubadas": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "floriano_peixoto": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-11"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "455f93ebc980b561203a",
+    "dedupe_key": "231902f213978411d6aa423c1b71f6a6ec5af0f831c5a22eafa4ef75c1712a02",
+    "created_at": "2026-12-10T05:42:37.839210-03:00",
+    "expires_at": "2026-12-10T07:42:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "garibaldi",
+      "bom_jesus",
+      "derrubadas"
+    ],
+    "facts": {
+      "garibaldi": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "derrubadas": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "34c655b25c2f46b8d190",
+    "dedupe_key": "126b817505f1ee7be66b2e765d8af91763149edc4035fbf8239f47e44cc194d3",
+    "created_at": "2026-12-10T05:42:37.839210-03:00",
+    "expires_at": "2026-12-10T07:42:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "sertao_santana",
+      "rolante",
+      "colinas",
+      "herveiras",
+      "garibaldi",
+      "bom_jesus",
+      "maquine",
+      "dona_francisca",
+      "nova_esperanca_do_sul",
+      "santa_vitoria_do_palmar",
+      "derrubadas",
+      "floriano_peixoto"
+    ],
+    "facts": {
+      "sertao_santana": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "rolante": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "colinas": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herveiras": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "garibaldi": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "maquine": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dona_francisca": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_esperanca_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_vitoria_do_palmar": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "derrubadas": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "floriano_peixoto": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "56ed434a84ae953e017e",
+    "dedupe_key": "7355b931d1184ba3941aceee294ba1d53da17e33f491dd4a443ea2d7d8fd477e",
+    "created_at": "2026-12-10T05:42:37.839210-03:00",
+    "expires_at": "2026-12-10T07:42:36-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 77.4,
+    "language": "forecast",
+    "claimed_at": "2026-12-10T06:00:08-03:00",
+    "published_at": "2026-12-10T06:00:51-03:00",
+    "media_id": "18042189335895472",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Maquiné, faixa de 20 a 34 graus hoje.",
+      "tema": "temperatura",
+      "cta": "Qual é a sua cidade? Digite aqui para receber a previsão atualizada. Siga nosso perfil e compartilhe.",
+      "duracao_s": 38.11,
+      "capa_s": 0.55
+    }
   }
 ]
