@@ -275,9 +275,17 @@ def decidir(a) -> None:
     dados = _ler(Path(a.alertas), {"avisos": []})
     historico = _ler(Path(a.historico), {"versao": 1, "registros": []})
     avisos = [v for v in dados.get("avisos", []) if datetime.fromisoformat(v["fim"]) > agora]
-    if os.getenv("RS_ALERTA_SEVERO_APENAS") == "true":
+    # Política de alertas (10/12/2026): amarelo não vira vídeo. RS_ALERTA_SEVERO_APENAS=false volta ao antigo.
+    if os.getenv("RS_ALERTA_SEVERO_APENAS", "true") == "true":
         avisos = [v for v in avisos if nivel(v.get("severidade")) >= 2 or str(v.get("orgao", "")).casefold().startswith("defesa civil")]
     aviso = escolher(avisos, historico)
+    limite_dia = False
+    try:  # no máximo 1 alerta por dia; vermelho fura o limite
+        from politica_alertas import publicados_hoje, _limite
+        if aviso and nivel(aviso.get("severidade")) < 3 and publicados_hoje(agora) >= _limite():
+            aviso, limite_dia = None, True
+    except ImportError:
+        pass
     decisao = {"consultado_em": dados.get("consultado_em"), "avisos_vigentes": len(avisos), "seguir": "nao"}
     if aviso:
         rot, lista = roteiro_painel(avisos, agora)
@@ -290,7 +298,8 @@ def decidir(a) -> None:
                        severidade=aviso.get("severidade"), fim=min(v["fim"] for v in avisos),
                        lote=[dict(id_aviso=str(v["id_aviso"]),nivel=nivel(v.get("severidade")),tipo=v["tipo"],fim=v["fim"]) for v in avisos])
     else:
-        decisao["motivo"] = "nenhum aviso oficial vigente" if not avisos else "avisos vigentes já publicados"
+        decisao["motivo"] = ("limite de 1 alerta por dia já atingido" if limite_dia else
+                             "nenhum aviso laranja ou vermelho vigente" if not avisos else "avisos vigentes já publicados")
     Path(a.decisao).parent.mkdir(parents=True, exist_ok=True)
     Path(a.decisao).write_text(json.dumps(decisao, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(decisao, ensure_ascii=False))
