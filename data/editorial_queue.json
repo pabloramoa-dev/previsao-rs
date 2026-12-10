@@ -15779,7 +15779,7 @@
     "created_at": "2026-12-10T05:42:37.839210-03:00",
     "expires_at": "2026-12-10T07:42:36-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -16034,7 +16034,7 @@
     "created_at": "2026-12-10T05:42:37.839210-03:00",
     "expires_at": "2026-12-10T07:42:36-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -16136,7 +16136,7 @@
     "created_at": "2026-12-10T05:42:37.839210-03:00",
     "expires_at": "2026-12-10T07:42:36-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -16182,7 +16182,7 @@
     "created_at": "2026-12-10T05:42:37.839210-03:00",
     "expires_at": "2026-12-10T07:42:36-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -16296,5 +16296,531 @@
       "duracao_s": 38.11,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "tapes",
+      "santa_maria_do_herval",
+      "itapuca",
+      "ibarama",
+      "gramado",
+      "lagoa_vermelha",
+      "morrinhos_do_sul",
+      "espumoso",
+      "quarai",
+      "dom_feliciano",
+      "panambi",
+      "coqueiros_do_sul"
+    ],
+    "facts": {
+      "tapes": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_maria_do_herval": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itapuca": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ibarama": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "lagoa_vermelha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morrinhos_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "espumoso": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quarai": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_feliciano": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "panambi": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coqueiros_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "forecast": {
+        "2026-12-12": [
+          {
+            "id": "tapes",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_maria_do_herval",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itapuca",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ibarama",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "gramado",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "lagoa_vermelha",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "morrinhos_do_sul",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "espumoso",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "quarai",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dom_feliciano",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "panambi",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "coqueiros_do_sul",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-13": [
+          {
+            "id": "tapes",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_maria_do_herval",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "itapuca",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ibarama",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "gramado",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "lagoa_vermelha",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "morrinhos_do_sul",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "espumoso",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "quarai",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dom_feliciano",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "panambi",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "coqueiros_do_sul",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "4b119ffa8b36b2e7acd4",
+    "dedupe_key": "e8beb4304be2cf9195255899db5cd4298019192edb26ba6598a81c5c981d36b3",
+    "created_at": "2026-12-10T17:41:53.582764-03:00",
+    "expires_at": "2026-12-10T19:41:45-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "tapes",
+      "santa_maria_do_herval",
+      "itapuca",
+      "ibarama",
+      "gramado",
+      "lagoa_vermelha",
+      "morrinhos_do_sul",
+      "espumoso",
+      "quarai",
+      "dom_feliciano",
+      "panambi",
+      "coqueiros_do_sul"
+    ],
+    "facts": {
+      "tapes": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_maria_do_herval": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itapuca": {
+        "max_c": 18,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ibarama": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "lagoa_vermelha": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morrinhos_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "espumoso": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quarai": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_feliciano": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "panambi": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coqueiros_do_sul": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-11"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "2fd01cdb5412430996e8",
+    "dedupe_key": "5e345ae6e33d5d18aa53442a814d93188fc6eaa217f44a3216d94c161f03ee27",
+    "created_at": "2026-12-10T17:41:53.582764-03:00",
+    "expires_at": "2026-12-10T19:41:45-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 80.0,
+    "language": "forecast",
+    "claimed_at": "2026-12-10T18:00:06-03:00",
+    "published_at": "2026-12-10T18:00:50-03:00",
+    "media_id": "17961866928277519",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Se você mora em Coqueiros do Sul, Almirante Tamandaré do Sul, Nova Boa Vista e outras localidades, preste atenção! Grande volume de chuva previsto amanhã: até 80,4 milímetros em 24 horas, com risco de alagamentos. Em relação a hoje, fica menos quente: as máximas caem cerca de 6 graus. A madrugada fica mais fria.",
+      "tema": "chuva",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 36.13,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "tapes",
+      "lagoa_vermelha"
+    ],
+    "facts": {
+      "tapes": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "lagoa_vermelha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 4.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "lagoa_vermelha",
+          "name": "Lagoa Vermelha",
+          "value": 25.0
+        },
+        "high": {
+          "id": "tapes",
+          "name": "Tapes",
+          "value": 29.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "9e873116935a0f4dc377",
+    "dedupe_key": "f8e913c198c957149830834bf72aed58e6b1d64069902c64625f21daeaafad5c",
+    "created_at": "2026-12-10T17:41:53.582764-03:00",
+    "expires_at": "2026-12-10T19:41:45-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "tapes",
+      "santa_maria_do_herval",
+      "itapuca",
+      "ibarama",
+      "gramado",
+      "lagoa_vermelha",
+      "morrinhos_do_sul",
+      "espumoso",
+      "quarai",
+      "dom_feliciano",
+      "panambi",
+      "coqueiros_do_sul"
+    ],
+    "facts": {
+      "tapes": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_maria_do_herval": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "itapuca": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ibarama": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gramado": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "lagoa_vermelha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "morrinhos_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "espumoso": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quarai": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_feliciano": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "panambi": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coqueiros_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "3b5490ca4c3eab9372f9",
+    "dedupe_key": "f9fd05c827fce4bf9248c8576011ea9356700181ee74473cb969352ac970f2dc",
+    "created_at": "2026-12-10T17:41:53.582764-03:00",
+    "expires_at": "2026-12-10T19:41:45-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
   }
 ]
