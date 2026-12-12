@@ -17670,7 +17670,7 @@
     "created_at": "2026-12-11T17:42:25.877668-03:00",
     "expires_at": "2026-12-11T19:42:17-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 81.6,
     "language": "forecast"
   },
@@ -17841,7 +17841,7 @@
     "created_at": "2026-12-11T17:42:25.877668-03:00",
     "expires_at": "2026-12-11T19:42:17-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 81.6,
     "language": "forecast"
   },
@@ -17875,7 +17875,7 @@
     "created_at": "2026-12-11T17:42:25.877668-03:00",
     "expires_at": "2026-12-11T19:42:17-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 81.6,
     "language": "forecast"
   },
@@ -17975,8 +17975,616 @@
     "created_at": "2026-12-11T17:42:25.877668-03:00",
     "expires_at": "2026-12-11T19:42:17-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 81.6,
     "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "triunfo",
+      "brochier",
+      "coronel_pilar",
+      "jacuizinho",
+      "guabiju",
+      "campestre_da_serra",
+      "mostardas",
+      "faxinal_do_soturno",
+      "santiago",
+      "dom_pedrito",
+      "dois_irmaos_das_missoes",
+      "gaurama"
+    ],
+    "facts": {
+      "triunfo": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_pilar": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jacuizinho": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guabiju": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mostardas": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinal_do_soturno": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santiago": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dois_irmaos_das_missoes": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gaurama": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "forecast": {
+        "2026-12-12": [
+          {
+            "id": "triunfo",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "brochier",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "coronel_pilar",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "jacuizinho",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "guabiju",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campestre_da_serra",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mostardas",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "faxinal_do_soturno",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santiago",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dom_pedrito",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dois_irmaos_das_missoes",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "gaurama",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-13": [
+          {
+            "id": "triunfo",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "brochier",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "coronel_pilar",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "jacuizinho",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "guabiju",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campestre_da_serra",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mostardas",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "faxinal_do_soturno",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santiago",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dom_pedrito",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dois_irmaos_das_missoes",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "gaurama",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "f0ab5fb0d40841480325",
+    "dedupe_key": "3bb8425e9ca85736b20005491e0492b3896ca4f148fc9b5f7d29d7abf126a5ae",
+    "created_at": "2026-12-12T05:41:53.395034-03:00",
+    "expires_at": "2026-12-12T07:41:47-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "triunfo",
+      "brochier",
+      "coronel_pilar",
+      "jacuizinho",
+      "guabiju",
+      "campestre_da_serra",
+      "mostardas",
+      "faxinal_do_soturno",
+      "santiago",
+      "dom_pedrito",
+      "dois_irmaos_das_missoes",
+      "gaurama"
+    ],
+    "facts": {
+      "triunfo": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_pilar": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jacuizinho": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guabiju": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mostardas": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinal_do_soturno": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santiago": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dois_irmaos_das_missoes": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gaurama": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-13"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "bd4c1cd93cf0b04af3b1",
+    "dedupe_key": "a68ef67eb9e4a9b63e39fe9ec836bc4fe379c120017ca8292dc01e1ebdeda393",
+    "created_at": "2026-12-12T05:41:53.395034-03:00",
+    "expires_at": "2026-12-12T07:41:47-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "mostardas",
+      "dom_pedrito"
+    ],
+    "facts": {
+      "mostardas": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 4.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "mostardas",
+          "name": "Mostardas",
+          "value": 24.0
+        },
+        "high": {
+          "id": "dom_pedrito",
+          "name": "Dom Pedrito",
+          "value": 28.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "1ec1addd9312e3ebe493",
+    "dedupe_key": "f054aae1ee273f822f5a2d04587a4411e9ca2875d81f8c0bd76f6b4b06d7d4f7",
+    "created_at": "2026-12-12T05:41:53.395034-03:00",
+    "expires_at": "2026-12-12T07:41:47-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "triunfo",
+      "brochier",
+      "coronel_pilar",
+      "jacuizinho",
+      "guabiju",
+      "campestre_da_serra",
+      "faxinal_do_soturno",
+      "santiago",
+      "gaurama"
+    ],
+    "facts": {
+      "triunfo": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_pilar": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jacuizinho": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guabiju": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinal_do_soturno": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santiago": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gaurama": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "14ba2c63b6b5a1431219",
+    "dedupe_key": "e0c023726594311ac4ed3060f5f805a890deca2b8472404d16fe4ff5eb4ee892",
+    "created_at": "2026-12-12T05:41:53.395034-03:00",
+    "expires_at": "2026-12-12T07:41:47-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "triunfo",
+      "brochier",
+      "coronel_pilar",
+      "jacuizinho",
+      "guabiju",
+      "campestre_da_serra",
+      "mostardas",
+      "faxinal_do_soturno",
+      "santiago",
+      "dom_pedrito",
+      "dois_irmaos_das_missoes",
+      "gaurama"
+    ],
+    "facts": {
+      "triunfo": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "coronel_pilar": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jacuizinho": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "guabiju": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mostardas": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "faxinal_do_soturno": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santiago": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dois_irmaos_das_missoes": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "gaurama": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "4cca57a61dca5bdbf39f",
+    "dedupe_key": "1cefa0b1ab1ef449479bdd120688fcca33282ada42c5dbc45a2648d7db0e9ded",
+    "created_at": "2026-12-12T05:41:53.395034-03:00",
+    "expires_at": "2026-12-12T07:41:47-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 80.8,
+    "language": "forecast",
+    "claimed_at": "2026-12-12T06:00:06-03:00",
+    "published_at": "2026-12-12T06:00:49-03:00",
+    "media_id": "18124450139067162",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Se você mora em Brochier, preste atenção! Grande volume de chuva previsto hoje: até 50,9 milímetros em 24 horas, com risco de alagamentos.",
+      "tema": "chuva",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 32.54,
+      "capa_s": 0.55
+    }
   }
 ]
