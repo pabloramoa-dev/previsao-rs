@@ -320,6 +320,58 @@
       "publicado_em": "2026-12-13T02:13:22.974690-03:00",
       "story_container": "18030137066747073",
       "story_media_id": "18107390588531278"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-uruguai-risco-muito-alto-em-porto-maua",
+      "nivel": 3,
+      "tipo": "Inundação do Rio Uruguai",
+      "fim": "2026-12-16T06:40:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-uruguai-risco-muito-alto-em-porto-maua",
+          "nivel": 3,
+          "tipo": "Inundação do Rio Uruguai",
+          "fim": "2026-12-16T09:25:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-uruguai-risco-muito-alto-em-sao-borja",
+          "nivel": 3,
+          "tipo": "Inundação do Rio Uruguai",
+          "fim": "2026-12-16T09:00:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-uruguai-risco-alto-de-inundacao-entre-barra-do-guarita-e-porto-maua-6b211cc1341f7",
+          "nivel": 2,
+          "tipo": "Inundação do Rio Uruguai",
+          "fim": "2026-12-16T06:40:00-03:00"
+        }
+      ],
+      "media_id": "18115505573462575",
+      "publicado_em": "2026-12-15T10:41:55.211749-03:00",
+      "story_container": "18030659123747073",
+      "story_media_id": "18119193524163556"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-uruguai-risco-muito-alto-em-sao-borja",
+      "nivel": 3,
+      "tipo": "Inundação do Rio Uruguai",
+      "fim": "2026-12-16T09:00:00-03:00",
+      "media_id": "18115505573462575",
+      "story_media_id": "18119193524163556",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-uruguai-risco-alto-de-inundacao-entre-barra-do-guarita-e-porto-maua-6b211cc1341f7",
+      "nivel": 2,
+      "tipo": "Inundação do Rio Uruguai",
+      "fim": "2026-12-16T06:40:00-03:00",
+      "media_id": "18115505573462575",
+      "story_media_id": "18119193524163556",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
