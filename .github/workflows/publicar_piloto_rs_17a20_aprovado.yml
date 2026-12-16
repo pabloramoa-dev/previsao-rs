@@ -1,0 +1,107 @@
+name: Publicar Reel RS aprovado - 17 a 20 dezembro
+on:
+  push:
+    branches: [piloto/natal-rs-20261215]
+    paths: ['.github/workflows/publicar_piloto_rs_17a20_aprovado.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: canal-publicacao
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/piloto/natal-rs-20261215' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
+      EXPECTED_IG_USERNAME: previsaors
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d18ccf27f92cb6b8dbb3fbc21d334d4645e0fcd0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirmar destino, validade e origem exata do piloto aprovado
+        run: |
+          pip install 'requests>=2.32,<3' 'PyYAML>=6,<7'
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python - <<'PY'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from src.previsao.publish.instagram import verify_destination
+          assert datetime.now(ZoneInfo('America/Sao_Paulo')).date().isoformat() == '2026-12-16', 'Autorização específica para 16/12'
+          d=verify_destination()
+          assert d['username'].casefold()=='previsaors'
+          print('destino verificado:',d['username'])
+          PY
+          gh api repos/${{ github.repository }}/actions/artifacts/17007610698 --jq 'select(.expired==false and .workflow_run.id==49811768257 and .workflow_run.head_sha=="d18ccf27f92cb6b8dbb3fbc21d334d4645e0fcd0") | .id' | grep -x 17007610698
+      - uses: actions/download-artifact@v4
+        with:
+          name: piloto-rs-17a20-corrigido-sem-publicar
+          run-id: 49811768257
+          github-token: ${{ github.token }}
+          path: approved
+      - name: Validar MP4 aprovado e impedir duplicatas antes do upload
+        id: gate
+        run: |
+          test -s approved/Piloto_RS_17a20_corrigido.mp4
+          test -s approved/CAPA.jpg
+          test -s approved/LEGENDA.txt
+          python scripts/qa_video.py approved/Piloto_RS_17a20_corrigido.mp4 --max 120
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          from src.previsao.publish.instagram import already_published_caption
+          caption=Path('approved/LEGENDA.txt').read_text().strip()
+          assert '@previsaors' in caption.casefold()
+          duplicate=already_published_caption(caption)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('duplicate='+str(duplicate).lower()+'\n')
+          print('legenda equivalente já publicada:',duplicate)
+          PY
+      - name: Hospedar o arquivo exato temporariamente
+        if: steps.gate.outputs.duplicate == 'false'
+        id: media
+        run: |
+          tag="rs-aprovado-17a20-${{ github.run_id }}"
+          test "$(gh api repos/${{ github.repository }} --jq .visibility)" = public
+          gh release create "$tag" approved/Piloto_RS_17a20_corrigido.mp4 approved/CAPA.jpg --target d18ccf27f92cb6b8dbb3fbc21d334d4645e0fcd0 --title "$tag" --notes "Reel aprovado para @previsaors, hospedagem temporária"
+          echo "video=https://github.com/${{ github.repository }}/releases/download/$tag/Piloto_RS_17a20_corrigido.mp4" >> "$GITHUB_OUTPUT"
+          echo "cover=https://github.com/${{ github.repository }}/releases/download/$tag/CAPA.jpg" >> "$GITHUB_OUTPUT"
+      - name: Publicar uma vez e verificar o Reel
+        if: steps.gate.outputs.duplicate == 'false'
+        env:
+          PREVISAO_CAPA_URL: ${{ steps.media.outputs.cover }}
+          VIDEO_URL: ${{ steps.media.outputs.video }}
+        run: |
+          set -o pipefail
+          python -m src.previsao.publish.cli --video-url "$VIDEO_URL" --caption-file approved/LEGENDA.txt --publish | tee approved/recibo.txt
+          python - <<'PY'
+          import re,json,requests
+          from pathlib import Path
+          from src.previsao.publish.instagram import _cfg,base_url,_auth,check
+          media=re.search(r'media_id=\s*(\d+)',Path('approved/recibo.txt').read_text())
+          assert media, 'Recibo sem media_id'
+          _,token,version,_=_cfg()
+          d=check(requests.get(f'{base_url(version,token)}/{media.group(1)}',headers=_auth(token),params={'fields':'id,permalink,media_type,timestamp'},timeout=30))
+          print('REEL_CONFIRMADO',json.dumps(d,ensure_ascii=False))
+          Path('approved/publicacao.json').write_text(json.dumps(d,ensure_ascii=False))
+          PY
+      - name: Limpar hospedagem temporária
+        if: always() && steps.media.outcome == 'success'
+        run: gh release delete "rs-aprovado-17a20-${{ github.run_id }}" --cleanup-tag --yes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recibo-publicacao-rs-17a20
+          path: |
+            approved/recibo.txt
+            approved/publicacao.json
+          if-no-files-found: ignore
+          retention-days: 7
