@@ -1,0 +1,188 @@
+name: Piloto RS 17 a 20 dezembro - sem publicar
+on:
+  push:
+    branches: [piloto/natal-rs-20261215]
+    paths: ['.github/workflows/piloto_rs_17a20_20261216.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/piloto/natal-rs-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HYPERFRAMES_NO_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/previsao_kokoro
+          key: kokoro-v1.0
+      - uses: ./.github/actions/setup-hyperframes
+      - name: Dependencias do compositor original
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng libpango1.0-dev libcairo2-dev pkg-config
+          pip install -r requirements/test.txt -r requirements/comunicado.txt -r requirements/characters.txt
+      - name: Roteiro editorial e recursos visuais isolados
+        run: |
+          mkdir -p output
+          cat > output/rs_17a20.yaml <<'YAML'
+          tipo: aviso
+          apresenta: bia
+          selo: ESPECIAL
+          validade: "2026-12-20T23:59"
+          titulo: "RS: TEMPORAIS ATÉ DOMINGO"
+          etiquetas: ["17 A 20 DE DEZEMBRO", "PREVISÃO ATUALIZADA 16/12"]
+          ceu: tempestade
+          trilha: false
+          fonte: "Defesa Civil RS, boletim de 15/12/2026; Meteored, 16/12 às 06h44; Climatempo, 11/12. Consultas em 16/12/2026."
+          ticker: ["SEXTA: 20 A 80 MM NAS ÁREAS INSTÁVEIS", "RAJADAS PODEM SUPERAR 70 KM/H", "SÁBADO: NOROESTE EM ATENÇÃO", "DOMINGO: GRANIZO NA METADE SUL", "DEFESA CIVIL 199"]
+          falas:
+            - cena: abertura
+              quem: bia
+              fala: "Rio Grande do Sul, aproveite a quinta de sol! A partir de sexta, temporais podem voltar com granizo e ventos fortes. Veja a previsão até domingo."
+            - cena: cartaz
+              quem: bira
+              rotulo: "QUINTA-FEIRA · 17"
+              nome: "TEMPO FIRME"
+              quando: "Sol e tempo estável"
+              detalhe: "Máximas de 23 a 33 graus"
+              fala: "Na quinta, dia dezessete, predomina o tempo firme, com máximas entre vinte e três e trinta e três graus no estado."
+            - cena: cartaz
+              quem: bia
+              rotulo: "SEXTA-FEIRA · 18"
+              nome: "TEMPORAIS NO INTERIOR"
+              mapa: norte
+              fala: "Na sexta, temporais podem atingir Oeste, Missões, Noroeste, Centro, Norte e parte da Campanha. Atenção em Santa Rosa, Ijuí, Santo Ângelo e Passo Fundo."
+            - cena: numero
+              quem: bira
+              numero: "20–80 mm"
+              sub: "CHUVA NA SEXTA"
+              local: "ÁREAS COM INSTABILIDADE"
+              fala: "Segundo a Defesa Civil, a chuva pode somar de vinte a oitenta milímetros no dia, com granizo e rajadas que podem superar setenta quilômetros por hora. Antes da chuva, as máximas podem chegar a trinta e seis graus."
+            - cena: cartaz
+              quem: bia
+              rotulo: "SÁBADO · 19"
+              nome: "TEMPORAIS"
+              mapa: norte
+              fala: "No sábado, uma faixa de tempestades pode atravessar o estado desde a madrugada, com maior intensidade no Noroeste. Há projeção de formação de um ciclone entre Argentina e Uruguai, mas a intensidade dos efeitos no estado ainda é incerta."
+            - cena: cartaz
+              quem: bira
+              rotulo: "DOMINGO · 20"
+              nome: "CHUVA E GRANIZO"
+              mapa: sul
+              fala: "No domingo, as instabilidades podem se espalhar pelo estado. A metade sul merece atenção especial pelo risco de granizo, inclusive na Campanha e região de Pelotas."
+            - cena: cartaz
+              quem: bia
+              rotulo: "MONITORAMENTO DOS RIOS"
+              nome: "RIO URUGUAI"
+              mapa: rios
+              fala: "Quem vive perto do rio Uruguai e do Taquari deve acompanhar os níveis dos rios. Até agora não há previsão específica de tornado confirmada para esses quatro dias."
+            - cena: cta
+              quem: bia
+              chamada: "COMENTE SUA CIDADE"
+              sub: "@previsaors"
+              fala: "Em emergência, ligue cento e noventa e nove ou cento e noventa e três. Siga o Previsão RS para acompanhar as atualizações!"
+          legenda: |
+            Previsão do tempo no Rio Grande do Sul de 17 a 20 de dezembro de 2026. Quinta de tempo firme, com retorno de temporais na sexta e no fim de semana. A Defesa Civil prevê possibilidade de chuva de 20 a 80 mm na sexta nas regiões instáveis, granizo e rajadas acima de 70 km/h. Noroeste e Norte merecem atenção; no domingo, risco de granizo na metade sul. Formação de ciclone é uma projeção, não confirmação de impacto severo. Acompanhe os avisos oficiais e os níveis dos rios. @previsaors
+          YAML
+          cat > output/render_piloto.py <<'PY'
+          import sys, json, math, html, urllib.request
+          from pathlib import Path
+          sys.path[:0] = [str(Path.cwd() / 'hyperframes'), str(Path.cwd())]
+          import comunicado_dupla as D
+          import compor as C
+          # Contorno oficial do IBGE; sem simular radar nem trajetórias previstas.
+          url = 'https://servicodados.ibge.gov.br/api/v3/malhas/estados/43?formato=application/vnd.geo+json&qualidade=minima'
+          try:
+              with urllib.request.urlopen(url, timeout=25) as r:
+                  geo = json.load(r)
+              g = geo['features'][0]['geometry'] if geo['type']=='FeatureCollection' else geo
+              polys = g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]
+              points = [q for poly in polys for ring in poly for q in ring]
+              lo,hi = min(q[0] for q in points),max(q[0] for q in points)
+              la,ha = min(q[1] for q in points),max(q[1] for q in points)
+              def xy(lon,lat): return 60+(lon-lo)/(hi-lo)*760, 65+(ha-lat)/(ha-la)*455
+              def path(ring):
+                  return 'M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in [xy(q[0],q[1]) for q in ring])+' Z'
+              outline=' '.join(path(ring) for poly in polys for ring in poly)
+          except Exception as e:
+              print('Mapa IBGE indisponível, mantendo cartões de texto:',e)
+              outline=''
+          original = D.cena_cartaz
+          def cartaz(p,c,bat):
+              d=bat[c['batidas'][0]]['dados']
+              mode=d.get('mapa')
+              if not mode or not outline: return original(p,c,bat)
+              cities = [('Santa Rosa',-54.48,-27.87),('Ijuí',-53.91,-28.39),('Santo Ângelo',-54.26,-28.30),('Três Passos',-53.93,-27.46),('Erechim',-52.27,-27.63),('Passo Fundo',-52.41,-28.26)] if mode=='norte' else ([('Bagé',-54.11,-31.33),('Pelotas',-52.34,-31.77),('Rio Grande',-52.10,-32.03),('Dom Pedrito',-54.67,-30.98)] if mode=='sul' else [('São Borja',-56.00,-28.66),('Itaqui',-56.55,-29.13),('Uruguaiana',-57.09,-29.75),('Lajeado',-51.96,-29.47)])
+              color='#ffbf54' if mode in ('norte','sul') else '#63d5fa'
+              markers=''
+              for i,(name,lon,lat) in enumerate(cities):
+                  x,y=xy(lon,lat)
+                  markers+=f'<g class="rs-point"><circle class="rs-halo" cx="{x}" cy="{y}" r="18" fill="none" stroke="{color}" stroke-width="3"/><circle cx="{x}" cy="{y}" r="7" fill="{color}" stroke="#fff" stroke-width="2"/><text x="{x+12}" y="{y-10}" font-size="20" fill="white" paint-order="stroke" stroke="#10202e" stroke-width="5">{html.escape(name)}</text></g>'
+              svg=f'<svg viewBox="0 0 880 560" width="100%" height="auto"><defs><pattern id="grid{c["id"]}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#52768c" opacity=".27"/></pattern></defs><rect width="880" height="560" fill="url(#grid{c["id"]})"/><path class="rs-outline" d="{outline}" fill="#254c65" stroke="#a6c9df" stroke-width="3" fill-rule="evenodd"/>{markers}</svg>'
+              label='REGIÕES EM MONITORAMENTO' if mode in ('norte','sul') else 'ATENÇÃO AOS RIOS'
+              body=f'<div class="ct-card rs-card"><div class="ct-topo">{label}</div><div class="ct-nome" style="font-size:78px;color:white">{html.escape(d["nome"])}</div>{svg}<div class="rs-note">Mapa de referência • não representa área de alerta oficial</div></div>'
+              return C._scene(c,p,'#102c44',body)
+          D.cena_cartaz=cartaz
+          orig_html=D.html_comunicado
+          def enhanced(p,f,b,e):
+              h=orig_html(p,f,b,e)
+              css='.rs-card{background:#122e43!important;border-color:#77a3bc!important;top:205px!important;padding:22px!important;color:white}.rs-note{font:30px BarlowCB,sans-serif;color:#c5dce8;text-align:center}.rs-point text{font-family:BarlowCB,sans-serif}.rs-halo{transform-box:fill-box;transform-origin:center}'
+              h=h.replace('</style>',css+'</style>',1)
+              # GSAP seek-safe: data points and finger motion aligned with the actual narration.
+              js="""
+              D.cenas.forEach(function(c){
+                var panel=document.getElementById(c.id);
+                if(!panel || !panel.querySelector('.rs-card')) return;
+                var points=panel.querySelectorAll('.rs-point');
+                tl.fromTo(points,{opacity:0,y:8},{opacity:1,y:0,stagger:0.18,duration:0.35,ease:'power2.out'},c.ini+0.5);
+                var halos=panel.querySelectorAll('.rs-halo');
+                tl.fromTo(halos,{scale:0.7,opacity:0.8},{scale:1.55,opacity:0.2,duration:0.8,yoyo:true,repeat:Math.max(0,Math.floor((c.fim-c.ini-1)/0.8)-1),ease:'sine.inOut'},c.ini+0.7);
+                var who=window.__DUPLA.falante[c.batidas[0].i]===window.__DUPLA.principal?'ap':'bp';
+                var arm=document.getElementById(who+'-bracoD');
+                var finger=document.getElementById(who+'-dedo');
+                if(arm && finger){
+                  var o=document.getElementById(who+'-svg').getAttribute('data-ombro');
+                  tl.to(arm,{rotation:-82,svgOrigin:o,duration:0.38,ease:'sine.inOut'},c.ini+0.55);
+                  tl.to(finger,{rotation:12,svgOrigin:'480 270',duration:0.3,yoyo:true,repeat:1,ease:'sine.inOut'},c.ini+1.1);
+                  tl.to(arm,{rotation:0,svgOrigin:o,duration:0.38,ease:'sine.inOut'},Math.max(c.ini+1.9,c.fim-0.45));
+                }
+              });
+              """
+              h=h.replace('  window.__timelines["main"] = tl;',js+'\n  window.__timelines["main"] = tl;',1)
+              # Limita gestos originais exagerados do braço.
+              h=h.replace('rotation: -128','rotation: -82').replace('rotation: 128','rotation: 82')
+              return h
+          D.html_comunicado=enhanced
+          out=Path('output/Piloto_RS_17a20_dezembro.mp4').resolve()
+          p=D.preparar('output/rs_17a20.yaml',out)
+          Path('output/pacote_piloto.json').write_text(json.dumps(p,ensure_ascii=False,indent=2))
+          D.renderizar(out,p,'standard')
+          PY
+      - name: Validar e renderizar sem publicador
+        run: |
+          python hyperframes/comunicado_dupla.py output/rs_17a20.yaml --so-validar
+          python output/render_piloto.py
+          python scripts/qa_video.py output/Piloto_RS_17a20_dezembro.mp4 --max 120
+          ffmpeg -v error -i output/Piloto_RS_17a20_dezembro.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piloto-rs-17a20-mp4-sem-publicar
+          path: |
+            output/Piloto_RS_17a20_dezembro.mp4
+            output/CAPA.jpg
+            output/LEGENDA.txt
+            output/rs_17a20.yaml
+            output/pacote_piloto.json
+            output/work_comunicado/roteiro.txt
+            output/work_comunicado/sfx_usados.json
+          if-no-files-found: error
+          retention-days: 7
