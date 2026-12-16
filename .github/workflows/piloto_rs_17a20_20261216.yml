@@ -61,11 +61,12 @@ jobs:
               nome: "TEMPORAIS NO INTERIOR"
               mapa: norte
               fala: "Na sexta, temporais podem atingir Oeste, Missões, Noroeste, Centro, Norte e parte da Campanha. Atenção em Santa Rosa, Ijuí, Santo Ângelo e Passo Fundo."
-            - cena: numero
+            - cena: cartaz
               quem: bira
-              numero: "20–80 mm"
-              sub: "CHUVA NA SEXTA"
-              local: "ÁREAS COM INSTABILIDADE"
+              rotulo: "SEXTA-FEIRA · 18"
+              nome: "20 A 80 MM"
+              quando: "CHUVA NAS ÁREAS INSTÁVEIS"
+              detalhe: "GRANIZO E RAJADAS ACIMA DE 70 KM/H"
               fala: "Segundo a Defesa Civil, a chuva pode somar de vinte a oitenta milímetros no dia, com granizo e rajadas que podem superar setenta quilômetros por hora. Antes da chuva, as máximas podem chegar a trinta e seis graus."
             - cena: cartaz
               quem: bia
@@ -162,22 +163,26 @@ jobs:
               h=h.replace('rotation: -128','rotation: -82').replace('rotation: 128','rotation: 82')
               return h
           D.html_comunicado=enhanced
-          out=Path('output/Piloto_RS_17a20_dezembro.mp4').resolve()
+          out=Path('output/Piloto_RS_17a20_corrigido.mp4').resolve()
           p=D.preparar('output/rs_17a20.yaml',out)
           Path('output/pacote_piloto.json').write_text(json.dumps(p,ensure_ascii=False,indent=2))
+          # Garante que o intervalo permaneça literal na composição, sem contador numérico.
+          intervalo = [b for b in p['batidas'] if b['dados'].get('nome') == '20 A 80 MM']
+          assert len(intervalo) == 1 and intervalo[0]['cena'] == 'cartaz', 'Intervalo precisa de cartaz literal'
+          assert '20 A 80 MM' in (Path('hyperframes') / 'index.html').read_text(encoding='utf-8'), 'Intervalo ausente do HTML'
           D.renderizar(out,p,'standard')
           PY
       - name: Validar e renderizar sem publicador
         run: |
           python hyperframes/comunicado_dupla.py output/rs_17a20.yaml --so-validar
           python output/render_piloto.py
-          python scripts/qa_video.py output/Piloto_RS_17a20_dezembro.mp4 --max 120
-          ffmpeg -v error -i output/Piloto_RS_17a20_dezembro.mp4 -f null -
+          python scripts/qa_video.py output/Piloto_RS_17a20_corrigido.mp4 --max 120
+          ffmpeg -v error -i output/Piloto_RS_17a20_corrigido.mp4 -f null -
       - uses: actions/upload-artifact@v4
         with:
-          name: piloto-rs-17a20-mp4-sem-publicar
+          name: piloto-rs-17a20-corrigido-sem-publicar
           path: |
-            output/Piloto_RS_17a20_dezembro.mp4
+            output/Piloto_RS_17a20_corrigido.mp4
             output/CAPA.jpg
             output/LEGENDA.txt
             output/rs_17a20.yaml
