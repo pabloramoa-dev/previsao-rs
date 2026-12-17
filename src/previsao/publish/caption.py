@@ -287,6 +287,31 @@ CORPO = {
     'amanha_no_estado': _linhas_amanha_no_estado,
 }
 
+_DIAS_SEMANA = ('Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira',
+                'Sexta-feira', 'Sábado', 'Domingo')
+
+
+def linha_data(snapshot: dict, formato: str) -> str | None:
+    """Data da previsão na legenda ("📅 Quinta-feira, 17/12").
+
+    Sem a data, dois dias com os mesmos números geravam a mesma legenda e a
+    trava anti-duplicidade (feita para repostagem) bloqueava um Reel novo.
+    Com ela, a trava continua pegando a repetição do MESMO dia."""
+    if formato == 'fim_de_semana':
+        return None  # o corpo já lista as datas do fim de semana
+    from datetime import date
+    bloco = (snapshot.get('forecast') or {}).get(
+        'tomorrow' if formato == 'amanha_no_estado' else 'today') or {}
+    bruto = bloco.get('date')
+    if not bruto and formato != 'amanha_no_estado':
+        bruto = str(snapshot.get('generated_at') or '')[:10]
+    try:
+        d = date.fromisoformat(str(bruto)[:10])
+    except ValueError:
+        return None
+    return f"📅 {_DIAS_SEMANA[d.weekday()]}, {d:%d/%m}"
+
+
 def abertura(formato: str) -> str:
     """Primeira linha da legenda. As frases que citam o lugar vêm do estado."""
     em, onde = estado.em(), estado.legenda('abrangencia') or estado.em()
@@ -365,7 +390,8 @@ def _build_caption_original(snapshot: dict, item: dict | None = None) -> str:
         for r in cobertura['regioes']:
             if r['validos']:
                 linhas.append(f"• {r['regiao']} ({r['validos']}): {round(r['minima'])}° a {round(r['maxima'])}°; chuva até {r['chuva_max']:g} mm")
-    partes = [abertura(formato),
+    data_linha = linha_data(snapshot, formato)
+    partes = [abertura(formato)] + ([data_linha] if data_linha else []) + [
               '',
               '\n'.join(linhas),
               '',
