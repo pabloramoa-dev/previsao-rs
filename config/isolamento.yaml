@@ -16,6 +16,11 @@
     "reels/previsao_lib"
   ],
   "permitidos_por_arquivo": {
-    ".github/workflows/publicar_radar.yml": ["previsao-modelo"]
+    ".github/workflows/publicar_radar.yml": [
+      "previsao-modelo"
+    ],
+    ".github/workflows/carrossel-extraordinario.yml": [
+      "previsao-modelo"
+    ]
   }
 }
