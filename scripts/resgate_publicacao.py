@@ -30,6 +30,9 @@ FILA = Path("data/editorial_queue.json")
 WORKFLOW = {"manha": "reel_manha.yml", "noite": "reel_noite.yml"}
 # Janelas seguras (hora local), por canal via JANELA_MANHA / JANELA_NOITE
 # ("HH:MM-HH:MM"). Padrão do PR (prazos 14:00 e 23:00).
+TRAVA_AUTH = Path("data/meta_auth_bloqueio.json")
+
+
 def _janela(env: str, padrao: str) -> tuple[hora, hora]:
     ini, fim = os.environ.get(env, padrao).split("-")
     return (hora(*map(int, ini.split(":"))), hora(*map(int, fim.split(":"))))
@@ -249,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # Erro de autorização da Meta não se resolve repetindo: com a trava
     # ativa, o resgate não dispara nada (aviso administrativo e sai).
-    if Path("data/meta_auth_bloqueio.json").exists():
+    if TRAVA_AUTH.exists():
         print("::error title=Resgate suspenso::Trava de autorização da Meta ativa "
               "(data/meta_auth_bloqueio.json). Renove o token e rode o Health.")
         resumo("### Resgate suspenso\n\nTrava de autorização da Meta ativa; nenhum turno disparado.")

@@ -160,7 +160,15 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
-        run: python -c "from src.previsao.publish.instagram import verify_destination; print('destino:',verify_destination().get('username'))"
+        run: |
+          # Mesma checagem dos Reels: conta, leitura de mídias e cota. Com a trava
+          # de autorização ativa, o alerta não fala com a Meta (erro de permissão
+          # não se resolve repetindo); o Health remove a trava quando o acesso volta.
+          if [ -f data/meta_auth_bloqueio.json ]; then
+            echo "::error title=Publicação suspensa::Trava de autorização da Meta ativa (data/meta_auth_bloqueio.json)."
+            exit 3
+          fi
+          python -m scripts.meta_credenciais verificar
 
       - name: Exigir hospedagem pública
         if: ${{ steps.decisao.outputs.seguir == 'sim' && steps.modo.outputs.publicar == 'true' }}
@@ -210,10 +218,10 @@ jobs:
         if: ${{ always() && steps.decisao.outputs.seguir == 'sim' && steps.modo.outputs.publicar == 'true' }}
         run: |
           set -euo pipefail
-          test -f data/alertas_publicados.json || exit 0
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/alertas_publicados.json
+          [ -f data/alertas_publicados.json ] && git add data/alertas_publicados.json
+          git add -A data/meta_auth_bloqueio.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Alertas RS: histórico após execução ${{ github.run_id }}"
           git pull --rebase --autostash origin "$GITHUB_REF_NAME"

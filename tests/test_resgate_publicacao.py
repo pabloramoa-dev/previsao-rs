@@ -5,6 +5,18 @@ import pytest
 
 from scripts import resgate_publicacao as R
 
+
+@pytest.fixture(autouse=True)
+def _sem_trava_auth(tmp_path, monkeypatch):
+    """A trava real do repositório não pode decidir os testes."""
+    monkeypatch.setattr(rp_mod_trava(), "TRAVA_AUTH", tmp_path / "sem_trava.json")
+
+
+def rp_mod_trava():
+    import scripts.resgate_publicacao as m
+    return m
+
+
 BRT = ZoneInfo("America/Sao_Paulo")
 
 

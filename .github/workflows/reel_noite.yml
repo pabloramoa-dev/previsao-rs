@@ -153,7 +153,13 @@ jobs:
                   'use o botão "Run workflow".\n', encoding='utf-8')
           elif cedo and not manual:
               resumo.write_text('### Disparo prematuro: aguardando o próximo agendamento.\n', encoding='utf-8')
-          elif pular == 'sim':
+          elif trava_auth and not ja:
+              resumo.write_text(
+                  '### Publicação suspensa: trava de autorização da Meta\n\n'
+                  'Nada foi preparado nem publicado. Corrija o token/permissões e rode o '
+                  'Health; ele remove a trava ao confirmar leitura de mídias e cota.\n',
+                  encoding='utf-8')
+          elif pular == 'sim' and ja:
               resumo.write_text(
                   f'### Reel da noite de {hoje} já publicado\n\n'
                   f'- formato: `{ja[-1].get("format")}`\n'

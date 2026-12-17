@@ -2,6 +2,7 @@ name: Health — conexão com a Meta
 on:
   schedule:
     - cron: '17 8 * * *'    # todo dia 05h17 (Brasília), antes do Reel das 6h; não publica nada
+    - cron: '17 20 * * *'   # 17h17 (Brasília), antes do Reel das 18h: libera a trava se o acesso voltou
   workflow_dispatch:
   push:
     branches: [main]
