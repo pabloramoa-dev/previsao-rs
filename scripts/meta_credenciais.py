@@ -45,6 +45,19 @@ def ler_trava() -> dict | None:
     return dados if dados.get("status") == "bloqueado" else None
 
 
+def bloquear(relatorio, erro):
+    relatorio.update(status="bloqueado", erro={"http": erro.http, "code": erro.code,
+                                               "subcode": erro.subcode})
+    TRAVA.parent.mkdir(parents=True, exist_ok=True)
+    TRAVA.write_text(json.dumps(relatorio, indent=2) + "\n", encoding="utf-8")
+    aviso = (f"@previsaors bloqueado em {relatorio['etapa']} (Meta {erro.code}). "
+             "Confira o acesso do aplicativo e do usuário ao ativo, leitura e publicação. "
+             "Após corrigir, execute o Health antes de repetir.")
+    print("::error title=Autorização Meta recusada::" + aviso)
+    _resumo(aviso)
+    return 3
+
+
 def verificar() -> int:
     import requests
     from src.previsao.publish import instagram as ig
@@ -55,19 +68,26 @@ def verificar() -> int:
     relatorio = {"familia_token": familia, "host": ig.base_url(versao, token).split("/")[2],
                  "verificado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     try:
+        relatorio.update(versao=versao, etapa="destino")
         destino = ig.verify_destination()
+        if destino["username"].casefold() != "previsaors":
+            raise RuntimeError("Conta diferente de @previsaors")
+        user, token, version, _ = ig._cfg()
+        for edge, params in (
+            ("media", {"fields": "id,caption,timestamp", "limit": "25"}),
+            ("content_publishing_limit", {"fields": "quota_usage"}),
+        ):
+            relatorio["etapa"] = edge
+            response = requests.get(f"{ig.base_url(version, token)}/{user}/{edge}",
+                                    headers=ig._auth(token), params=params,
+                                    timeout=30, allow_redirects=False)
+            rows = ig.check(response).get("data")
+            if not isinstance(rows, list) or (edge == "content_publishing_limit"
+                                              and (not rows or "quota_usage" not in rows[0])):
+                raise ig.MetaError(response.status_code, mensagem="Resposta inesperada")
+        relatorio["etapa"] = "consultas_ok"
     except ig.MetaAuthError as erro:
-        relatorio.update(status="bloqueado", erro=erro.as_dict())
-        TRAVA.parent.mkdir(parents=True, exist_ok=True)
-        TRAVA.write_text(json.dumps(relatorio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps(relatorio, ensure_ascii=False))
-        print("::error title=AVISO ADMINISTRATIVO — Meta recusou a autorização::"
-              f"code={erro.code} subcode={erro.subcode}: {erro.mensagem}. Publicações automáticas "
-              "suspensas (trava data/meta_auth_bloqueio.json). Gere novo token do usuário do "
-              "sistema no BM01, atualize IG_ACCESS_TOKEN e rode o Health.")
-        _resumo("## ⛔ Autorização da Meta recusada — publicações suspensas\n\n```json\n"
-                + json.dumps(relatorio, ensure_ascii=False, indent=2) + "\n```")
-        return 3
+        return bloquear(relatorio, erro)
     except (ig.MetaError, requests.RequestException) as erro:
         relatorio.update(status="inconclusivo", motivo=type(erro).__name__)
         print(json.dumps(relatorio, ensure_ascii=False))

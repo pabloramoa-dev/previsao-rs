@@ -51,7 +51,7 @@ def test_trava_gravada_e_removida(tmp_path, monkeypatch):
     dados = json.loads((tmp_path / "trava.json").read_text())
     assert dados["status"] == "bloqueado" and dados["erro"]["code"] == 200
     assert mc.main(["travado"]) == 0
-    monkeypatch.setattr(requests, "get", lambda *a, **k: Resp(200, {"id": "123", "username": "previsaors"}))
+    monkeypatch.setattr(requests, "get", lambda *a, **k: Resp(200, {"id": "123", "username": "previsaors", "data": [{"quota_usage": 0}]}))
     assert mc.verificar() == 0
     assert not (tmp_path / "trava.json").exists()
     assert mc.main(["travado"]) == 1
@@ -65,3 +65,22 @@ def test_erro_de_rede_nao_trava(tmp_path, monkeypatch):
     monkeypatch.setattr(requests, "get", boom)
     assert mc.verificar() == 4
     assert not (tmp_path / "trava.json").exists()
+
+
+@pytest.mark.parametrize("edge", ["media", "content_publishing_limit"])
+def test_negado_antes_do_render(edge, tmp_path, monkeypatch):
+    _env(monkeypatch)
+    monkeypatch.setattr(mc, "TRAVA", tmp_path / "trava.json")
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url.split("/")[-1])
+        if calls[-1] == edge:
+            return Resp(400, {"error": {"code": 10, "message": "EAAteste"}})
+        return Resp(200, {"id": "123", "username": "previsaors", "data": []})
+
+    monkeypatch.setattr(requests, "get", get)
+    assert mc.verificar() == 3
+    assert mc.ler_trava()["etapa"] == edge
+    assert "EAAteste" not in mc.TRAVA.read_text()
+    assert calls[-1] == edge and calls.count(edge) == 1

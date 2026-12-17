@@ -92,4 +92,11 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    from .instagram import MetaAuthError
+    try:
+        main()
+    except MetaAuthError as erro:
+        from scripts.meta_credenciais import bloquear
+        from datetime import datetime, timezone
+        raise SystemExit(bloquear({"etapa": "publicação",
+                                   "verificado_em": datetime.now(timezone.utc).isoformat()}, erro)) from None

@@ -247,6 +247,15 @@ jobs:
 
       # --------------------------------------------------------------- Reel
 
+      - name: Verificar Meta e conta de destino
+        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
+          EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
+        run: python -m scripts.meta_credenciais verificar
+
       - name: Render com a pauta escolhida
         if: steps.pauta.outputs.seguir == 'sim'
         run: |
@@ -310,15 +319,6 @@ jobs:
           if n < momento(os.environ['ALVO'], n):
               raise SystemExit('Publicação antecipada bloqueada; use publicar=false para testar.')
           PY
-
-      - name: Verificar Meta e conta de destino
-        if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
-        env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
-          EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
-        run: python -m scripts.meta_credenciais verificar
 
       - name: Exigir repositório público para o Release que a Meta vai baixar
         if: ${{ steps.pauta.outputs.seguir == 'sim' && needs.trava.outputs.publicar == 'true' }}
