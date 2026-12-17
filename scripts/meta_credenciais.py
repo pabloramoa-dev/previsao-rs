@@ -58,6 +58,50 @@ def bloquear(relatorio, erro):
     return 3
 
 
+ESCOPOS_FACEBOOK = ("instagram_basic", "instagram_content_publish", "pages_show_list")
+
+
+def inspecionar_token(token: str, versao: str) -> dict:
+    """Metadados do token via /debug_token, sem nunca imprimir o token.
+
+    Devolve app, tipo, validade, escopos e os IDs-alvo dos escopos granulares
+    (IDs de contas, não segredos). Falha aqui nunca trava: é só diagnóstico."""
+    import requests
+    info: dict = {}
+    if not token.startswith("EAA"):
+        return {"debug_token": "não aplicável à família do token"}
+    try:
+        r = requests.get(f"https://graph.facebook.com/{versao}/debug_token",
+                         params={"input_token": token, "access_token": token},
+                         timeout=30, allow_redirects=False)
+        corpo = r.json()
+        dados = corpo.get("data") if isinstance(corpo, dict) else None
+    except (requests.RequestException, ValueError) as exc:
+        return {"debug_token": f"indisponível ({type(exc).__name__})"}
+    if not isinstance(dados, dict) or not dados:
+        return {"debug_token": f"sem dados (HTTP {r.status_code})"}
+    escopos = sorted(dados.get("scopes") or [])
+    alvo_ig = os.environ.get("IG_USER_ID", "")
+    granulares = {g.get("scope"): sorted(map(str, g.get("target_ids") or []))
+                  for g in dados.get("granular_scopes") or [] if g.get("scope")}
+    info.update(
+        app_id=str(dados.get("app_id", "")),
+        app_esperado=os.environ.get("META_APP_ID") or None,
+        tipo=dados.get("type"),
+        valido=bool(dados.get("is_valid")),
+        expira_em=dados.get("expires_at") or 0,
+        acesso_dados_expira_em=dados.get("data_access_expires_at") or 0,
+        escopos=escopos,
+        escopos_ausentes=[s for s in ESCOPOS_FACEBOOK if s not in escopos],
+        granulares=granulares,
+        ig_no_alvo_instagram_basic=(alvo_ig in granulares.get("instagram_basic", [alvo_ig])),
+        ig_no_alvo_content_publish=(alvo_ig in granulares.get("instagram_content_publish", [alvo_ig])),
+    )
+    if info["app_esperado"] and info["app_id"] != info["app_esperado"]:
+        info["alerta"] = "token emitido por outro app"
+    return info
+
+
 def verificar() -> int:
     import requests
     from src.previsao.publish import instagram as ig
@@ -67,6 +111,10 @@ def verificar() -> int:
     versao = os.environ.get("META_GRAPH_VERSION") or "v26.0"
     relatorio = {"familia_token": familia, "host": ig.base_url(versao, token).split("/")[2],
                  "verificado_em": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    token_info = inspecionar_token(token, versao) if token else {}
+    print(json.dumps({"token_metadados": token_info}, ensure_ascii=False))
+    _resumo("## Metadados do token (sem o valor)\n\n```json\n"
+            + json.dumps(token_info, ensure_ascii=False, indent=2) + "\n```")
     try:
         relatorio.update(versao=versao, etapa="destino")
         destino = ig.verify_destination()

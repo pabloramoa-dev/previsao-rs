@@ -84,3 +84,21 @@ def test_negado_antes_do_render(edge, tmp_path, monkeypatch):
     assert mc.ler_trava()["etapa"] == edge
     assert "EAAteste" not in mc.TRAVA.read_text()
     assert calls[-1] == edge and calls.count(edge) == 1
+
+
+def test_inspecionar_token_sem_vazar(monkeypatch):
+    monkeypatch.setenv("IG_USER_ID", "123")
+    monkeypatch.setenv("META_APP_ID", "999")
+    corpo = {"data": {"app_id": "111", "type": "SYSTEM_USER", "is_valid": True, "expires_at": 0,
+                      "scopes": ["instagram_content_publish", "pages_show_list"],
+                      "granular_scopes": [{"scope": "instagram_content_publish", "target_ids": ["456"]}]}}
+    monkeypatch.setattr(requests, "get", lambda *a, **k: Resp(200, corpo))
+    info = mc.inspecionar_token("EAAsegredo", "v26.0")
+    assert info["escopos_ausentes"] == ["instagram_basic"]
+    assert info["ig_no_alvo_content_publish"] is False
+    assert info["alerta"] == "token emitido por outro app"
+    assert "EAAsegredo" not in json.dumps(info)
+
+
+def test_inspecionar_token_ignora_familia_instagram():
+    assert "não aplicável" in mc.inspecionar_token("IGAAxyz", "v26.0")["debug_token"]

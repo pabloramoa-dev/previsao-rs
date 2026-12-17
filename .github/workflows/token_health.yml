@@ -50,6 +50,7 @@ jobs:
       - name: Diagnóstico diário das credenciais e trava de autorização
         if: always()
         env:
+          META_APP_ID: '1625273328811993'   # app "Previsao RS bot" (ID público, não é segredo)
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
