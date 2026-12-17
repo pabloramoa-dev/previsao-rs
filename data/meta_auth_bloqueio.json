@@ -1,0 +1,13 @@
+{
+  "familia_token": "facebook",
+  "host": "graph.facebook.com",
+  "verificado_em": "2026-12-17T15:03:18+00:00",
+  "versao": "v26.0",
+  "etapa": "media",
+  "status": "bloqueado",
+  "erro": {
+    "http": 400,
+    "code": 10,
+    "subcode": null
+  }
+}
