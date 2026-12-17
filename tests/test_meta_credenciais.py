@@ -90,7 +90,7 @@ def test_inspecionar_token_sem_vazar(monkeypatch):
     monkeypatch.setenv("IG_USER_ID", "123")
     monkeypatch.setenv("META_APP_ID", "999")
     corpo = {"data": {"app_id": "111", "type": "SYSTEM_USER", "is_valid": True, "expires_at": 0,
-                      "scopes": ["instagram_content_publish", "pages_show_list"],
+                      "scopes": ["instagram_content_publish", "public_profile"],
                       "granular_scopes": [{"scope": "instagram_content_publish", "target_ids": ["456"]}]}}
     monkeypatch.setattr(requests, "get", lambda *a, **k: Resp(200, corpo))
     info = mc.inspecionar_token("EAAsegredo", "v26.0")
@@ -102,3 +102,8 @@ def test_inspecionar_token_sem_vazar(monkeypatch):
 
 def test_inspecionar_token_ignora_familia_instagram():
     assert "não aplicável" in mc.inspecionar_token("IGAAxyz", "v26.0")["debug_token"]
+
+
+def test_alvo_vazio_vale_para_todos():
+    assert mc._no_alvo({"instagram_basic": []}, "instagram_basic", "123")
+    assert not mc._no_alvo({"instagram_basic": ["9"]}, "instagram_basic", "123")

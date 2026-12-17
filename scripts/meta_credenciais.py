@@ -58,7 +58,13 @@ def bloquear(relatorio, erro):
     return 3
 
 
-ESCOPOS_FACEBOOK = ("instagram_basic", "instagram_content_publish", "pages_show_list")
+# Token de usuário do sistema com o Instagram atribuído no BM não precisa de pages_*.
+ESCOPOS_FACEBOOK = ("instagram_basic", "instagram_content_publish")
+
+
+def _no_alvo(granulares: dict, escopo: str, alvo: str) -> bool:
+    ids = granulares.get(escopo)
+    return not ids or alvo in ids
 
 
 def inspecionar_token(token: str, versao: str) -> dict:
@@ -101,8 +107,9 @@ def inspecionar_token(token: str, versao: str) -> dict:
         escopos=escopos,
         escopos_ausentes=[s for s in ESCOPOS_FACEBOOK if s not in escopos],
         granulares=granulares,
-        ig_no_alvo_instagram_basic=(alvo_ig in granulares.get("instagram_basic", [alvo_ig])),
-        ig_no_alvo_content_publish=(alvo_ig in granulares.get("instagram_content_publish", [alvo_ig])),
+        # Lista de alvos vazia = escopo vale para todos os ativos atribuídos.
+        ig_no_alvo_instagram_basic=_no_alvo(granulares, "instagram_basic", alvo_ig),
+        ig_no_alvo_content_publish=_no_alvo(granulares, "instagram_content_publish", alvo_ig),
     )
     if info["app_esperado"] and info["app_id"] != info["app_esperado"]:
         info["alerta"] = "token emitido por outro app"
