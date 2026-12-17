@@ -79,7 +79,14 @@ def inspecionar_token(token: str, versao: str) -> dict:
     except (requests.RequestException, ValueError) as exc:
         return {"debug_token": f"indisponível ({type(exc).__name__})"}
     if not isinstance(dados, dict) or not dados:
-        return {"debug_token": f"sem dados (HTTP {r.status_code})"}
+        erro = corpo.get("error") if isinstance(corpo, dict) else None
+        saida = {"debug_token": f"sem dados (HTTP {r.status_code})"}
+        if isinstance(erro, dict):
+            from src.previsao.publish import instagram as ig
+            saida.update(code=erro.get("code"), subcode=erro.get("error_subcode"),
+                         tipo_erro=erro.get("type"),
+                         mensagem=ig.sanitize(str(erro.get("message", "")))[:200])
+        return saida
     escopos = sorted(dados.get("scopes") or [])
     alvo_ig = os.environ.get("IG_USER_ID", "")
     granulares = {g.get("scope"): sorted(map(str, g.get("target_ids") or []))
