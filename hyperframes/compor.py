@@ -472,15 +472,15 @@ def cena_quadro(p, cena, bat):
     <div class="qd-cidade">{icone_local(c)} {esc(c["nome"].upper())}</div>
     <div class="qd-regiao">REGIÃO: {esc((c.get("regiao") or "RIO GRANDE DO SUL").upper())}</div>
    </div>
-   <div class="qd-cels"><span class="qd-min">{metric(c, "min", "°")}</span><span class="qd-max">{metric(c, "max", "°")}</span></div></div>
-   <div class="qd-metrics{(" qd-regional" if c.get("faixa_regional") else "")}">{f'<span>FAIXA REGIONAL: <b>{esc(c["faixa_regional"])}</b></span><span>CHUVA NA CIDADE: <b>{metric(c, "chuva_mm", " mm", 1)}</b></span>' if c.get("faixa_regional") else metricas(c)}</div>
+   <div class="qd-cels"><span class="qd-min">{metric(c, "min", "°")}</span><span class="qd-max">{metric(c, "max", "°")}</span><span class="qd-chuva">{metric(c, "chuva_mm", "", 1)}</span></div></div>
+   <div class="qd-metrics{(" qd-regional" if c.get("faixa_regional") else "")}">{f'<span>FAIXA REGIONAL: <b>{esc(c["faixa_regional"])}</b></span>' if c.get("faixa_regional") else metricas(c)}</div>
   </div>''')
     miolo = f'''{paisagem(p["ceu"], "qd")}
  <div class="qd-veu"></div>
  <div class="qd-topo"><span class="qd-check">✓</span><span class="qd-titulo">{esc(res["dados"].get("titulo", "NA REGIÃO"))}</span></div>
  <div class="qd-painel">
-  <div class="qd-head"><span>{f"{len(cidades)} CIDADES-BASE" if tem_faixa_regional else f"AS {len(cidades)} REGIÕES"}</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b></span></div>
-   {'<div class="qd-local-label">TEMPERATURAS DA CIDADE</div>' if tem_faixa_regional else ""}
+  <div class="qd-head"><span>{f"{len(cidades)} CIDADES-BASE" if tem_faixa_regional else f"AS {len(cidades)} REGIÕES"}</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b><b>CHUVA (mm)</b></span></div>
+   {'<div class="qd-local-label">VALORES DA CIDADE</div>' if tem_faixa_regional else ""}
   {"".join(linhas)}
   <div class="qd-dicas" data-qa-bounds="true">{esc(" · ".join(p.get("dicas_praticas", [])))}</div>
  </div>'''
@@ -643,7 +643,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
 .qd-titulo {{ font-family: "BarlowC", sans-serif; font-size: 66px; color: #ffffff; text-shadow: 0 5px 0 {PT}; }}
 .qd-painel {{ position: absolute; top: 350px; left: 44px; right: 44px; padding: 20px 28px 22px; background-color: #0e1d2c; border: 6px solid {PT}; border-radius: 26px; box-shadow: 0 16px 0 {PT}; }}
 .qd-head {{ display: flex; justify-content: space-between; align-items: center; font-family: "BarlowCB", sans-serif; font-size: 36px; color: {YEL}; letter-spacing: 3px; margin-bottom: 8px; }}
-.qd-cols {{ display: flex; gap: 62px; padding-right: 22px; }}
+.qd-cols {{ display: grid; grid-template-columns: 82px 82px 142px; gap: 12px; text-align:center; letter-spacing:0; font-size:30px; flex-shrink:0; }}
 .qd-cols b {{ font-weight: 700; }}
 .qd-linha {{ position: relative; height: 116px; padding: 7px 0 7px 22px; border-top: 3px solid #22364a; }}
 .qd-barra {{ position:absolute;left:0;top:16px;width:8px;height:82px;background:{YEL};border-radius:5px; }}
@@ -651,8 +651,9 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
 .qd-local {{ display:flex;flex-direction:column;justify-content:center;min-width:0;max-width:68%;overflow:hidden; }}
 .qd-cidade {{ font-family:"BarlowC",sans-serif;font-size:37px;line-height:40px;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }}
 .qd-regiao {{ font-family:"BarlowCB",sans-serif;font-size:19px;line-height:21px;letter-spacing:1px;color:#91bfd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }}
-.qd-cels {{ display:flex;gap:30px;font-family:"BarlowC",sans-serif;font-size:44px;flex-shrink:0; }}
-.qd-cels span {{ width:82px;text-align:center; }}
+.qd-cels {{ display:grid;grid-template-columns:82px 82px 142px;gap:12px;font-family:"BarlowC",sans-serif;font-size:44px;flex-shrink:0; }}
+.qd-cels span {{ text-align:center; }}
+.qd-chuva {{ color:#9fd8ff; font-size:40px; }}
 .qd-min {{ color:#9fd8ff; }}
 .qd-max {{ color:{YEL}; }}
 .qd-metrics {{ display:flex;justify-content:space-between;gap:10px;font-family:"BarlowCB",sans-serif;font-size:28px;color:#b9ccdd;line-height:30px; }}
