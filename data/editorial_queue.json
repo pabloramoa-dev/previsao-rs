@@ -25426,8 +25426,8 @@
     "character": "bira",
     "hook_key": "ce4709de68c24dcf5101",
     "dedupe_key": "b26447eb8907d51c7390ccf3196de024fce5b64fe94c3f82f09938bfc7ec4594",
-    "created_at": "2026-12-18T09:15:28.143810-03:00",
-    "expires_at": "2026-12-18T11:15:20-03:00",
+    "created_at": "2026-12-18T09:54:05.626138-03:00",
+    "expires_at": "2026-12-18T11:53:56-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 79.2,
@@ -25528,8 +25528,8 @@
     "character": "bia",
     "hook_key": "8c719b04a7c806e70dde",
     "dedupe_key": "716d4b3a55df42dd113fa7a69b1fb55ed101c658600e6c9647ceffd6909c4eef",
-    "created_at": "2026-12-18T09:15:28.143810-03:00",
-    "expires_at": "2026-12-18T11:15:20-03:00",
+    "created_at": "2026-12-18T09:54:05.626138-03:00",
+    "expires_at": "2026-12-18T11:53:56-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 79.2,
@@ -25586,8 +25586,8 @@
     "character": "bira",
     "hook_key": "fdfc9661523e90cdc93c",
     "dedupe_key": "e2203ddffe24ffebd0fc72ed1d25ea720abce66256e4b7b4f092ff7173bd2d0e",
-    "created_at": "2026-12-18T09:15:28.143810-03:00",
-    "expires_at": "2026-12-18T11:15:20-03:00",
+    "created_at": "2026-12-18T09:54:05.626138-03:00",
+    "expires_at": "2026-12-18T11:53:56-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 79.2,
@@ -25644,8 +25644,8 @@
     "character": "bira",
     "hook_key": "2d7645b4b72cf5329557",
     "dedupe_key": "06b107743895cbe28b07ed48089d4d0e6a4240a6eab3d4909bd75c3a8d5941ff",
-    "created_at": "2026-12-18T09:15:28.143810-03:00",
-    "expires_at": "2026-12-18T11:15:20-03:00",
+    "created_at": "2026-12-18T09:54:05.626138-03:00",
+    "expires_at": "2026-12-18T11:53:56-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 79.2,
@@ -25761,5 +25761,117 @@
       "duracao_s": 28.95,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "barra_do_ribeiro",
+      "tabai",
+      "fontoura_xavier",
+      "passa_sete",
+      "nova_bassano",
+      "lagoa_vermelha",
+      "torres",
+      "ivora",
+      "alegrete",
+      "pedras_altas",
+      "girua",
+      "irai"
+    ],
+    "facts": {
+      "barra_do_ribeiro": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tabai": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "fontoura_xavier": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "passa_sete": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_bassano": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "lagoa_vermelha": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "torres": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ivora": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "alegrete": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pedras_altas": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "girua": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "irai": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "acdf2b835b2936b7f90b",
+    "dedupe_key": "dad4d415b0d56a1dc6379728cfdb8375974b87c02d44a21485ce08157b88c2d5-refeito1",
+    "created_at": "2026-12-18T09:15:28.143810-03:00",
+    "expires_at": "2026-12-18T11:15:20-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 79.2,
+    "language": "forecast",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Hoje no Rio Grande do Sul: máximas entre 29 e 34 graus e chuva em vários momentos do dia.",
+      "tema": "chuva",
+      "cta": "Comente sua cidade que a gente responde.",
+      "duracao_s": 28.95,
+      "capa_s": 0.55
+    },
+    "refeito_de": "dad4d415b0d56a1dc6379728cfdb8375974b87c02d44a21485ce08157b88c2d5",
+    "claimed_at": "2026-12-18T09:57:18-03:00",
+    "published_at": "2026-12-18T09:58:04-03:00",
+    "media_id": "18654982849026948"
   }
 ]
