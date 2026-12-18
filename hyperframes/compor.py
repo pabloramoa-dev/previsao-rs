@@ -917,7 +917,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
     tl.to("#ap-pupilas", {{ x: dado ? 8 : 0, y: dado ? -7 : 0, duration: 0.2 }}, c.ini + 0.1);
     if (dado) {{
       // braço direito sobe e aponta pro telão durante a cena de dado
-      // Braço dobrado: abre o ombro (+12°) e inclina o dedo para o telão. O -128°
+      // braço direito dobrado: abre o ombro (+12°) e inclina o dedo para o telão. O -128°
       // antigo era do braço reto e jogava a mão para trás do pescoço (17/12/2026).
       tl.to("#ap-bracoD", {{ rotation: 12, svgOrigin: ombro, duration: 0.35, ease: "power2.out" }}, c.ini + 0.15);
       tl.to("#ap-dedo", {{ rotation: 28, svgOrigin: "480 270", duration: 0.35, ease: "power2.out" }}, c.ini + 0.15);
