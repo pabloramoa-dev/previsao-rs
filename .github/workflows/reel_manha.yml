@@ -235,12 +235,17 @@ jobs:
       # Segunda camada da trava: aqui a fila já está atualizada pelo scan.
       - name: Escolher a pauta do dia
         id: pauta
+        env:
+          # Disparo manual com "ignorar trava" refaz a pauta já publicada hoje
+          # (cópia nova na fila). Cron e cron-job.org nunca passam por aqui.
+          REFAZER: ${{ github.event_name == 'workflow_dispatch' && inputs.ignorar_trava && 'sim' || 'nao' }}
         run: |
+          if [ "$REFAZER" = "sim" ]; then MODO="--refazer-publicado-hoje"; else MODO="--exigir-inedito-hoje"; fi
           python -m scripts.escolher_pauta \
             --queue data/editorial_queue.json \
             --out output/pauta.json \
             --turno manha \
-            --exigir-inedito-hoje
+            $MODO
 
       - name: Registrar por que não houve Reel
         if: steps.pauta.outputs.seguir != 'sim'

@@ -40,6 +40,29 @@ def anotar(**saidas: str) -> None:
                 arquivo.write(f'{chave}={valor}\n')
 
 
+def refazer(queue: str, hoje: str, turno: str | None) -> dict | None:
+    """Copia a pauta publicada hoje como item novo e pronto, para refazer o Reel.
+
+    O publicador recusa item `published` (e isso protege contra reexecucao).
+    Para refazer de proposito, a copia ganha dedupe_key proprio e volta a
+    `ready`; o original fica intacto na fila como registro do que foi ao ar.
+    """
+    original = state.published_on(queue, hoje, turno=turno)
+    if original is None:
+        return None
+    itens = state.load(queue)
+    n = sum(1 for i in itens if i.get('refeito_de') == original['dedupe_key']) + 1
+    copia = {k: v for k, v in original.items()
+             if k not in ('media_id', 'published_at', 'claimed_at', 'permalink', 'error')}
+    copia.update(status='ready', dedupe_key=f"{original['dedupe_key']}-refeito{n}",
+                 refeito_de=original['dedupe_key'])
+    itens.append(copia)
+    state.save(queue, itens)
+    print(f'Refazendo pauta publicada hoje: {original.get("format")} / '
+          f'{original.get("topic")} (media_id original={original.get("media_id")})')
+    return copia
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument('--queue', default=QUEUE_DEFAULT)
@@ -48,6 +71,9 @@ def main() -> None:
                    help='sai por seguir=nao se a fila ja registra publicacao de hoje')
     p.add_argument('--turno', choices=('manha', 'noite'), default=None,
                    help='manha = previsao do dia (Bira); noite = previsao de amanha (Bia)')
+    p.add_argument('--refazer-publicado-hoje', action='store_true',
+                   help='so no disparo manual: refaz a pauta ja publicada hoje no turno '
+                        '(copia nova na fila; o item original continua publicado)')
     p.add_argument('--exigir-pauta', action='store_true',
                    help='falha (em vez de seguir=nao) quando nao ha item pronto')
     args = p.parse_args()
@@ -63,7 +89,12 @@ def main() -> None:
             anotar(seguir='nao', motivo='ja_publicado_hoje')
             return
 
-    item = state.next_ready(args.queue, turno=args.turno)
+    if args.refazer_publicado_hoje:
+        item = refazer(args.queue, hoje, args.turno)
+        if item is None:
+            raise SystemExit(f'nada publicado hoje ({hoje}, turno {args.turno or "qualquer"}) para refazer')
+    else:
+        item = state.next_ready(args.queue, turno=args.turno)
     if item is None:
         print(f'Fila sem item pronto e dentro da validade (turno {args.turno or "qualquer"}).')
         if args.exigir_pauta:
