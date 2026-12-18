@@ -57,21 +57,9 @@
     {
       "media_id": "18199652566402495",
       "error": "HTTPError"
-    },
-    {
-      "media_id": "18027708116929533",
-      "error": "HTTPError"
-    },
-    {
-      "media_id": "18116701037231344",
-      "error": "HTTPError"
-    },
-    {
-      "media_id": "17961866928277519",
-      "error": "HTTPError"
     }
   ],
-  "updated_at": "2026-12-17T19:44:49.818092+00:00",
+  "updated_at": "2026-12-18T19:45:40.576639+00:00",
   "account": "previsaors",
   "comparacao_semanal_ganchos": []
 }
