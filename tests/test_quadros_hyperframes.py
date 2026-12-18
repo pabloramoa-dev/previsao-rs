@@ -53,3 +53,11 @@ def test_coluna_chuva_distingue_zero_de_dado_indisponivel():
                        dict(id="quadro", tipo="quadro", ini=0, batidas=[0]),
                        [dict(dados=dict(cidades=cidades))])
     assert re.findall(r'class="qd-chuva">([^<]+)</span>', html) == ["0,0", "—", "—", "—", "—"]
+
+
+def test_animacao_da_chuva_nao_atinge_coluna_de_mm_do_quadro():
+    """A gota caindo do cenário não pode pegar a célula .qd-chuva do quadro."""
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "hyperframes" / "compor.py").read_text(encoding="utf-8")
+    assert "querySelectorAll(\"[class$='-chuva']\")" not in src
+    assert "querySelectorAll(\"svg g[class$='-chuva']\")" in src

@@ -1005,7 +1005,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
   document.querySelectorAll("[class$='-raios']").forEach(function (r) {{
     tl.fromTo(r, {{ rotation: 0, svgOrigin: "0 0" }}, {{ rotation: 40, duration: D.dur, ease: "none" }}, 0);
   }});
-  document.querySelectorAll("[class$='-chuva']").forEach(function (c) {{
+  document.querySelectorAll("svg g[class$='-chuva']").forEach(function (c) {{
     tl.fromTo(c, {{ y: -120 }}, {{ y: 0, duration: 0.35, repeat: Math.floor(D.dur / 0.35), ease: "none" }}, 0);
   }});
 
