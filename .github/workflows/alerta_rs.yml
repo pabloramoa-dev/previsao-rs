@@ -6,7 +6,9 @@ name: Alerta diário — 10h BRT
 
 on:
   schedule:
-    - cron: '0 13 * * *' # 10h de Brasília (UTC-3)
+    - cron: '0 13 * * *' # 10h de Brasília (UTC-3) — reserva; o GitHub atrasa horas
+  repository_dispatch:
+    types: [alertas]   # gatilho principal: cron-job.org às 10h00 de Brasília
   push:
     paths:
       - '.github/workflows/alerta_rs.yml'
@@ -32,7 +34,7 @@ env:
 
 jobs:
   prechecagem:
-    if: github.event_name == 'schedule' && vars.AUTOMATION_ENABLED == 'true'
+    if: (github.event_name == 'schedule' || github.event_name == 'repository_dispatch') && vars.AUTOMATION_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
@@ -55,7 +57,7 @@ jobs:
           python -m scripts.alerta_auto_rs decidir
   alerta:
     needs: prechecagem
-    if: ${{ always() && (github.event_name != 'schedule' || (vars.AUTOMATION_ENABLED == 'true' && needs.prechecagem.outputs.seguir == 'sim')) }}
+    if: ${{ always() && ((github.event_name != 'schedule' && github.event_name != 'repository_dispatch') || (vars.AUTOMATION_ENABLED == 'true' && needs.prechecagem.outputs.seguir == 'sim')) }}
     concurrency:
       group: alerta-preventivo-rs
       cancel-in-progress: false
