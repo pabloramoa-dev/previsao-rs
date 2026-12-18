@@ -282,7 +282,7 @@ def decidir(a) -> None:
     limite_dia = False
     try:  # no máximo 1 alerta por dia; vermelho fura o limite
         from politica_alertas import publicados_hoje, _limite
-        if aviso and nivel(aviso.get("severidade")) < 3 and publicados_hoje(agora) >= _limite():
+        if aviso and int(os.getenv("ALERTA_LIMITE_DIA", "0")) > 0 and nivel(aviso.get("severidade")) < 3 and publicados_hoje(agora) >= _limite():
             aviso, limite_dia = None, True
     except ImportError:
         pass
