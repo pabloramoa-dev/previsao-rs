@@ -1,4 +1,4 @@
-name: Alerta diário — 10h BRT
+name: Alertas meteorológicos — oito consultas BRT
 
 # Consulta oficial diária às 10h de Brasília (GitHub pode atrasar).
 # Defesa Civil válida é independente do INMET; avisos graves em qualquer execução.
@@ -6,7 +6,7 @@ name: Alerta diário — 10h BRT
 
 on:
   schedule:
-    - cron: '0 13 * * *' # 10h de Brasília (UTC-3) — reserva; o GitHub atrasa horas
+    - cron: '0 1,9,13,15,17,19,21,23 * * *' # 06,10,12,14,16,18,20,22 BRT
   repository_dispatch:
     types: [alertas]   # gatilho principal: cron-job.org às 10h00 de Brasília
   push:
@@ -28,6 +28,7 @@ permissions:
   contents: write
 
 env:
+  ALERTA_LIMITE_DIA: "0"
   ALVO: "10:00"
   PRAZO: "15:00"
   FUSO_UTC: "-3"
