@@ -372,6 +372,42 @@
       "story_media_id": "18119193524163556",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-uruguai-risco-muito-alto-em-uruguaiana",
+      "nivel": 3,
+      "tipo": "Inundação do Rio Uruguai",
+      "fim": "2026-12-19T20:35:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28929",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-19T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-uruguai-risco-muito-alto-em-uruguaiana",
+          "nivel": 3,
+          "tipo": "Inundação do Rio Uruguai",
+          "fim": "2026-12-19T20:35:00-03:00"
+        }
+      ],
+      "media_id": "18407045221201310",
+      "publicado_em": "2026-12-19T17:08:05.507783-03:00",
+      "story_container": "18031558418747073",
+      "story_media_id": "18353980117269243"
+    },
+    {
+      "id_aviso": "28929",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-19T23:59:00-03:00",
+      "media_id": "18407045221201310",
+      "story_media_id": "18353980117269243",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
