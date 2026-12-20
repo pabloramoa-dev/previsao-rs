@@ -3,16 +3,16 @@
 O que a pessoa precisa para decidir o dia, nesta ordem:
   1. grande volume de chuva (>= 50 mm)    -> abre o Reel (regra da rede)
   2. ONDE e A QUE HORAS chove              -> horário, nunca só "%"
-  3. quanto calor faz de verdade           -> sensação térmica e UV, quando o dado existe
-  4. o quadro das regiões                  -> a voz só diz a faixa
-  5. uma dica prática                      -> água, protetor, guarda-chuva
+  3. quanto calor faz de verdade           -> sensação térmica, quando o dado existe
+  4. o quadro das regiões                  -> a voz detalha cinco cidades por chuva ou calor
+  5. uma dica prática                      -> guarda-chuva ou casaco
   6. CTA curto                             -> a central de atendimento responde
 
 Regras:
   - com vários modelos (ICON/ECMWF/GFS/MET), cada número é a MEDIANA deles;
     quando discordam muito da chuva, a fala admite que pode mudar;
   - só MET Norway (canais estaduais): a chuva sai do volume HORA A HORA
-    (sem "chance %"); sensação e UV só entram se o dado existir;
+    (sem "chance %"); sensação só entra se o dado existir;
   - vento só com rajada >= 45 km/h (ou vento médio >= 40 km/h sem rajada);
   - sem gancho duplo de temperatura e sem destaque fixo da semana;
   - a legenda do post usa os MESMOS fatos do vídeo.
@@ -313,6 +313,34 @@ def comparacao(snapshot):
 
 
 # ------------------------------------------------------------- roteiro ---
+def fala_cinco_cidades(cidades):
+    """Prioriza acumulados >= 2 mm; completa com as maiores máximas.
+
+    Seleciona só linhas do quadro, sem repetir cidade nem inventar dados.
+    Quando cinco cidades têm chuva significativa, são as cinco mais chuvosas.
+    """
+    unicas = {}
+    for cidade in cidades:
+        if cidade.get('nome'):
+            unicas.setdefault(cidade['nome'], cidade)
+    linhas = list(unicas.values())
+    chuva = sorted(
+        [c for c in linhas if _n(c.get('chuva_mm')) and c['chuva_mm'] >= CHUVA_MM],
+        key=lambda c: (-c['chuva_mm'], c['nome']))[:5]
+    nomes = {c['nome'] for c in chuva}
+    calor = sorted(
+        [c for c in linhas if c['nome'] not in nomes and _n(c.get('max'))],
+        key=lambda c: (-c['max'], c['nome']))[:5 - len(chuva)]
+    def numero(v):
+        return f'{v:g}'.replace('.', ',')
+    frases = [f"{c['nome']}: {numero(c['chuva_mm'])} milímetros de chuva prevista."
+              for c in chuva]
+    frases += [f"{c['nome']}: máxima de {numero(c['max'])} graus." for c in calor]
+    if not frases:
+        raise ValueError('quadro sem dados válidos para narrar')
+    return ' '.join(frases)
+
+
 def batidas_util(snapshot, amanha, cidades):
     """`cidades` = as linhas do quadro que o repositório já monta (cinco_regioes)."""
     bloco = snapshot['forecast']['tomorrow' if amanha else 'today']
@@ -332,8 +360,6 @@ def batidas_util(snapshot, amanha, cidades):
     t_max = round(max(maxs))
     calor_sens = s_max is not None and s_max >= 32 and s_max - t_max >= 3
     calor_forte = not calor_sens and t_max >= 35
-    uvs = [l['uv_index_max'] for l in locs if _n(l.get('uv_index_max'))]
-    uv = max(uvs) if uvs else None
 
     b = []
     # 1) abertura
@@ -433,11 +459,6 @@ def batidas_util(snapshot, amanha, cidades):
         onde = ('em quase toda a região' if len(quentes) >= 4 else
                 _lista_em(quentes) if quentes else _onde_geral())
         fala = f'Sensação de até {s_max} graus {onde}.'
-        if uv is not None and uv >= 8:
-            nivel_uv = 'muito alto' if uv < 11 else 'extremo'
-            # UV da MET é o de céu limpo: em dia de chuva, vale para os intervalos de sol
-            fala += (f' Nos intervalos de sol, o índice ultravioleta fica {nivel_uv}.' if grupos
-                     else f' Índice ultravioleta {nivel_uv}.')
         b.append(batida(fala, 'gancho', numero=f'{s_max}°', tema='calor',
                         sub='SENSAÇÃO TÉRMICA · ' + quando.upper(), destaque_local=True))
     elif calor_forte:
@@ -473,22 +494,13 @@ def batidas_util(snapshot, amanha, cidades):
     if forte:
         b.append(batida(forte[0], 'alerta', titulo='VENTO FORTE', detalhe=forte[1]))
 
-    # 5) quadro: a voz só diz a faixa
-    base = [c for c in cidades if c.get('regiao') != 'Região dos Lagos'] or cidades
-    if not base:
-        raise ValueError('quadro vazio')
-    lo, hi = round(min(c['max'] for c in base)), round(max(c['max'] for c in base))
-    fala = (f'Máxima de {hi} graus em toda a região.' if lo == hi else
-            f'Máximas de {lo} a {hi} graus. Confira sua região no quadro.')
+    # 5) cinco destaques entre as cidades efetivamente exibidas.
+    fala = fala_cinco_cidades(cidades)
     b.append(batida(fala, 'resumo', cidades=cidades,
                     titulo=('AMANHÃ' if amanha else 'HOJE') + ' NA REGIÃO'))
 
     # 6) uma dica prática
     dicas = []
-    if calor_sens or calor_forte or t_max >= 32:
-        dicas.append('beba água')
-    if uv is not None and uv >= 8:
-        dicas.append('use protetor')
     if grupos:
         j = grupos[0]['janela']
         dicas.append('leve guarda-chuva se for sair ' + PER_FALA[j[1]] if j and j[0] == 'periodo'
