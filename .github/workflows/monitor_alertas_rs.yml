@@ -17,4 +17,4 @@ jobs:
         with:
           name: alertas-rs-${{ github.run_id }}
           path: output/alertas_rs.json
-          retention-days: 7
+          retention-days: 3

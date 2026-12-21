@@ -58,4 +58,4 @@ jobs:
           name: previsao-rs-497-municipios
           path: output/Previsao_RS_497_municipios.mp4
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 3

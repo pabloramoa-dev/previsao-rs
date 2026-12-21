@@ -86,4 +86,4 @@ jobs:
             output/cobertura_497_rs.json
             output/cobertura_497_rs_*.csv
             output/stories/*.png
-          retention-days: 14
+          retention-days: 3

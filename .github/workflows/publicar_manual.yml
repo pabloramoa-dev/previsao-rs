@@ -129,7 +129,7 @@ jobs:
             output/cobertura_497_rs.json
             output/cobertura_497_rs_*.csv
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
       - name: Avaliar pautas e atualizar a fila
         if: ${{ env.FONTE == 'live' }}
@@ -194,7 +194,7 @@ jobs:
         with:
           name: reel-${{ github.run_id }}
           path: output/
-          retention-days: 14
+          retention-days: 3
 
       # ---------------------------------------------------------- publicação
 

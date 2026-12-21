@@ -80,5 +80,5 @@ jobs:
             output/alertas_rs.json
             output/LEGENDA.txt
             output/CAPA.jpg
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: error
