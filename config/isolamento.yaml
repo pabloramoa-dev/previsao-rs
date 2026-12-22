@@ -16,6 +16,9 @@
     "reels/previsao_lib"
   ],
   "permitidos_por_arquivo": {
+    ".github/workflows/alerta_rs.yml": [
+      "previsao-modelo"
+    ],
     ".github/workflows/publicar_radar.yml": [
       "previsao-modelo"
     ],
