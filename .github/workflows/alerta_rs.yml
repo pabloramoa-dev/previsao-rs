@@ -15,6 +15,10 @@ on:
       - 'scripts/alerta_auto_rs.py'
       - 'scripts/publicar_alerta_rs.py'
       - 'tests/test_alerta_rs_rede.py'
+  # Gatilho principal: cron-job.org às 13h40 (Brasília), POST /dispatches
+  # {"event_type":"alertas"}. O agendamento do GitHub atrasa horas: fica de reserva.
+  repository_dispatch:
+    types: [alertas]
   workflow_dispatch:
     inputs:
       publicar:
