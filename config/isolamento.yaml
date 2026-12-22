@@ -16,6 +16,9 @@
     "reels/previsao_lib"
   ],
   "permitidos_por_arquivo": {
+    "fontes_reserva.py": [
+      "previsao-modelo"
+    ],
     ".github/workflows/alerta_rs.yml": [
       "previsao-modelo"
     ],

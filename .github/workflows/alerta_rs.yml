@@ -39,7 +39,7 @@ jobs:
   prechecagem:
     if: (github.event_name == 'schedule' || github.event_name == 'repository_dispatch') && vars.AUTOMATION_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 100
     permissions:
       contents: read
     outputs:
@@ -56,8 +56,7 @@ jobs:
           if [[ "$HORA" < "1400" || "$HORA" > "1759" ]]; then
             export RS_ALERTA_SEVERO_APENAS=true
           fi
-          python -m scripts.monitor_alertas_rs || (sleep 20 && python -m scripts.monitor_alertas_rs)
-          python -m scripts.alerta_auto_rs decidir
+          python fontes_reserva.py --ate 15:00 -- scripts.monitor_alertas_rs --e scripts.alerta_auto_rs decidir
   alerta:
     needs: prechecagem
     if: ${{ always() && ((github.event_name != 'schedule' && github.event_name != 'repository_dispatch') || (vars.AUTOMATION_ENABLED == 'true' && needs.prechecagem.outputs.seguir == 'sim')) }}
@@ -99,7 +98,7 @@ jobs:
         if: ${{ steps.modo.outputs.publicar != 'atrasado' }}
         run: |
           pip install -q PyYAML
-          python -m scripts.monitor_alertas_rs || (sleep 20 && python -m scripts.monitor_alertas_rs)
+          python fontes_reserva.py -- scripts.monitor_alertas_rs
 
       - name: Há aviso inédito?
         id: decisao
