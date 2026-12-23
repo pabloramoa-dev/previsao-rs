@@ -464,6 +464,48 @@
       "story_media_id": "18036475904866823",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "28965",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-23T14:30:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28952",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-23T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28965",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-24T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-com-granizo-e-vento-que-atua-nas-proximidades-de-santa-vito-6b2bf811422ac",
+          "nivel": 2,
+          "tipo": "Granizo",
+          "fim": "2026-12-23T14:30:00-03:00"
+        }
+      ],
+      "media_id": "18140580988815217",
+      "publicado_em": "2026-12-23T13:56:40.968767-03:00",
+      "story_container": "18032331701747073",
+      "story_media_id": "17920196037510344"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-com-granizo-e-vento-que-atua-nas-proximidades-de-santa-vito-6b2bf811422ac",
+      "nivel": 2,
+      "tipo": "Granizo",
+      "fim": "2026-12-23T14:30:00-03:00",
+      "media_id": "18140580988815217",
+      "story_media_id": "17920196037510344",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
