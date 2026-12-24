@@ -31654,7 +31654,7 @@
     "created_at": "2026-12-23T17:42:35.567934-03:00",
     "expires_at": "2026-12-23T19:41:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -31909,7 +31909,7 @@
     "created_at": "2026-12-23T17:42:35.567934-03:00",
     "expires_at": "2026-12-23T19:41:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -32011,7 +32011,7 @@
     "created_at": "2026-12-23T17:42:35.567934-03:00",
     "expires_at": "2026-12-23T19:41:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -32045,7 +32045,7 @@
     "created_at": "2026-12-23T17:42:35.567934-03:00",
     "expires_at": "2026-12-23T19:41:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -32145,8 +32145,599 @@
     "created_at": "2026-12-23T17:42:35.567934-03:00",
     "expires_at": "2026-12-23T19:41:48-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "sinimbu",
+      "herval"
+    ],
+    "facts": {
+      "sinimbu": {
+        "max_c": 37,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herval": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 4,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 12.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "herval",
+          "name": "Herval",
+          "value": 25.0
+        },
+        "high": {
+          "id": "sinimbu",
+          "name": "Sinimbu",
+          "value": 37.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 22,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "375c6de63b55e9b3ef9d",
+    "dedupe_key": "2d2ae750b3a4959cced460090cae32b055801143dec182bbaa60924f50bb37e1",
+    "created_at": "2026-12-24T05:42:35.659278-03:00",
+    "expires_at": "2026-12-24T07:42:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "charqueadas",
+      "ararica",
+      "marques_de_souza",
+      "sinimbu",
+      "picada_cafe",
+      "vacaria",
+      "balneario_pinhal",
+      "paraiso_do_sul",
+      "macambara",
+      "herval",
+      "inhacora",
+      "machadinho"
+    ],
+    "facts": {
+      "charqueadas": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ararica": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marques_de_souza": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sinimbu": {
+        "max_c": 37,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "picada_cafe": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "balneario_pinhal": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paraiso_do_sul": {
+        "max_c": 35,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herval": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "inhacora": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "machadinho": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "forecast": {
+        "2026-12-26": [
+          {
+            "id": "charqueadas",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ararica",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "marques_de_souza",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sinimbu",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "picada_cafe",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vacaria",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "balneario_pinhal",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "paraiso_do_sul",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "macambara",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "herval",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "inhacora",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "machadinho",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-27": [
+          {
+            "id": "charqueadas",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "ararica",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "marques_de_souza",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sinimbu",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "picada_cafe",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vacaria",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "balneario_pinhal",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "paraiso_do_sul",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "macambara",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "herval",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "inhacora",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "machadinho",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "1ebfbb17485665a618bf",
+    "dedupe_key": "c30353f43a97e331bdba5c2de8d405aa0cb44e89f4f5b94c3dbd514993480906",
+    "created_at": "2026-12-24T05:42:35.659278-03:00",
+    "expires_at": "2026-12-24T07:42:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "charqueadas",
+      "ararica",
+      "marques_de_souza",
+      "sinimbu",
+      "picada_cafe",
+      "vacaria",
+      "balneario_pinhal",
+      "paraiso_do_sul",
+      "macambara",
+      "herval",
+      "inhacora",
+      "machadinho"
+    ],
+    "facts": {
+      "charqueadas": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ararica": {
+        "max_c": 38,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marques_de_souza": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sinimbu": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "picada_cafe": {
+        "max_c": 37,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "balneario_pinhal": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paraiso_do_sul": {
+        "max_c": 35,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herval": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "inhacora": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "machadinho": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-25"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "2bbbc39e1ac5014beb6e",
+    "dedupe_key": "9ec5160bbdbb9e422555f7726b276f3a3b976f0bc47fdcfb2b4be33eeee26d7e",
+    "created_at": "2026-12-24T05:42:35.659278-03:00",
+    "expires_at": "2026-12-24T07:42:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "charqueadas",
+      "ararica",
+      "sinimbu",
+      "picada_cafe",
+      "balneario_pinhal",
+      "paraiso_do_sul",
+      "macambara",
+      "herval"
+    ],
+    "facts": {
+      "charqueadas": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ararica": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sinimbu": {
+        "max_c": 37,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "picada_cafe": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "balneario_pinhal": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paraiso_do_sul": {
+        "max_c": 35,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herval": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "f09ee44c42bdbb101bcf",
+    "dedupe_key": "c636e182b7278547f0a4a9c960599d2d83f4e5d4f9f3615189b07dc97d348562",
+    "created_at": "2026-12-24T05:42:35.659278-03:00",
+    "expires_at": "2026-12-24T07:42:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "charqueadas",
+      "ararica",
+      "marques_de_souza",
+      "sinimbu",
+      "picada_cafe",
+      "vacaria",
+      "balneario_pinhal",
+      "paraiso_do_sul",
+      "macambara",
+      "herval",
+      "inhacora",
+      "machadinho"
+    ],
+    "facts": {
+      "charqueadas": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "ararica": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marques_de_souza": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sinimbu": {
+        "max_c": 37,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "picada_cafe": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vacaria": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "balneario_pinhal": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "paraiso_do_sul": {
+        "max_c": 35,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "macambara": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "herval": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "inhacora": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "machadinho": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "f8e583705613a3af1449",
+    "dedupe_key": "4cc9e73c3c7e4225b1723eb6746fe4758d4bd21bebe453dd7746d3f6ef6a0400",
+    "created_at": "2026-12-24T05:42:35.659278-03:00",
+    "expires_at": "2026-12-24T07:42:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 78.4,
     "language": "forecast"
   }
 ]
