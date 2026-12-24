@@ -4,7 +4,7 @@ import argparse
 _ap=argparse.ArgumentParser()
 _ap.add_argument('mp4')
 _ap.add_argument('--min', type=float, default=12.0)
-_ap.add_argument('--max', type=float, default=40.0, help='Reels diários: 40 s; alertas: 60 s')
+_ap.add_argument('--max', type=float, default=120.0, help='teto do canal: 120 s (24/12/2026)')
 _args=_ap.parse_args()
 p=_args.mp4
 r=subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p],capture_output=True,text=True,check=True)

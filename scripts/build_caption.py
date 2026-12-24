@@ -6,9 +6,32 @@ o texto geral do dia continua valendo.
 """
 import argparse
 import json
+import re
+from datetime import date
 from pathlib import Path
 
 from src.previsao.publish.caption import build_caption
+
+
+MESES = ('janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto',
+         'setembro', 'outubro', 'novembro', 'dezembro')
+
+
+def finalizar(texto: str, snapshot: dict, formato: str | None) -> str:
+    """Regra do canal: legenda para busca, com texto corrido e SEM hashtags."""
+    linhas = [re.sub(r'\s*#\w+', '', l).rstrip() for l in texto.splitlines()]
+    texto = re.sub(r'\n{3,}', '\n\n', '\n'.join(linhas)).strip()
+    amanha = formato == 'amanha_no_estado'
+    bloco = snapshot.get('forecast', {}).get('tomorrow' if amanha else 'today') or {}
+    try:
+        d = date.fromisoformat(str(bloco.get('date'))[:10])
+    except ValueError:
+        return texto
+    from src.previsao import estado
+    abre = (f'Previsão do tempo {estado.em()} para {"amanhã" if amanha else "hoje"}, '
+            f'{d.day} de {MESES[d.month - 1]} de {d.year}.')
+    completo = f'{abre}\n\n{texto}'
+    return completo if len(completo) <= 2200 else texto
 
 
 def main() -> None:
@@ -40,7 +63,8 @@ def main() -> None:
                 texto = None
     except Exception as _erro:
         print(f'[boletim_util] legenda antiga ({_erro!r})')
-    saida.write_text(texto or build_caption(snapshot, item), encoding='utf-8')
+    texto = finalizar(texto or build_caption(snapshot, item), snapshot, (item or {}).get('format'))
+    saida.write_text(texto, encoding='utf-8')
     print(saida)
 
 
