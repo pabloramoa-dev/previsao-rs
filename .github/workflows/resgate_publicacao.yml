@@ -1,7 +1,7 @@
 name: Resgate de publicação
 
 # Confere se o turno saiu (media_id na fila), dispara só o turno pendente dentro
-# da janela segura (America/Sao_Paulo, prazos 10:00 e 21:00 deste canal),
+# da janela segura (America/Sao_Paulo, manhã até 11:30, noite até 22:45, sempre com coleta nova),
 # acompanha a execução e termina VERMELHO se a Meta não confirmar. Nunca
 # publica previsão vencida; a trava anti-duplicação do Reel continua valendo.
 on:
@@ -26,9 +26,9 @@ permissions:
 
 jobs:
   resgatar:
-    if: ${{ vars.AUTOMATION_ENABLED != 'false' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'failure' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'repository_dispatch'))) }}
+    if: ${{ vars.AUTOMATION_ENABLED != 'false' && (github.event_name != 'workflow_run' || (contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion) && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'repository_dispatch'))) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 85
+    timeout-minutes: 150  # até 1 h de espera da janela + render + publicação
     concurrency:
       group: resgate-publicacao
       cancel-in-progress: false
@@ -40,6 +40,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
-          JANELA_MANHA: "06:00-09:30"
-          JANELA_NOITE: "17:50-20:30"
+          JANELA_MANHA: "06:00-11:30"
+          JANELA_NOITE: "17:50-22:45"
         run: python3 -m scripts.resgate_publicacao
