@@ -473,9 +473,8 @@ def batidas_util(snapshot, amanha, cidades):
                    key=lambda l: l['inmet']['umidade_min'])
     if secos:
         u = secos[0]['inmet']['umidade_min']
-        b.append(batida(f"Tempo seco: umidade de até {u} por cento {_em(secos[0]['name'])}. "
-                        'Evite exercício no meio da tarde.', 'gancho',
-                        f"Tempo seco: umidade de até {u}% {_em(secos[0]['name'])}. Evite exercício no meio da tarde.",
+        b.append(batida(f"Tempo seco: umidade de até {u} por cento {_em(secos[0]['name'])}.", 'gancho',
+                        f"Tempo seco: umidade de até {u}% {_em(secos[0]['name'])}.",
                         numero=f'{u}%', tema='seco', sub='UMIDADE DO AR · ' + quando.upper(),
                         local=secos[0]['name'].upper()))
 
