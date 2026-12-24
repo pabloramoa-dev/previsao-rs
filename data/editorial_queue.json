@@ -32794,7 +32794,7 @@
     "created_at": "2026-12-24T08:44:37.162759-03:00",
     "expires_at": "2026-12-24T10:44:30-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -33049,7 +33049,7 @@
     "created_at": "2026-12-24T08:44:37.162759-03:00",
     "expires_at": "2026-12-24T10:44:30-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -33151,7 +33151,7 @@
     "created_at": "2026-12-24T08:44:37.162759-03:00",
     "expires_at": "2026-12-24T10:44:30-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -33227,7 +33227,7 @@
     "created_at": "2026-12-24T08:44:37.162759-03:00",
     "expires_at": "2026-12-24T10:44:30-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 78.4,
     "language": "forecast"
   },
@@ -33396,7 +33396,7 @@
     "created_at": "2026-12-24T10:12:01.195672-03:00",
     "expires_at": "2026-12-24T12:11:53-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -33651,7 +33651,7 @@
     "created_at": "2026-12-24T10:12:01.195672-03:00",
     "expires_at": "2026-12-24T12:11:53-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -33753,7 +33753,7 @@
     "created_at": "2026-12-24T10:12:01.195672-03:00",
     "expires_at": "2026-12-24T12:11:53-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -33817,7 +33817,7 @@
     "created_at": "2026-12-24T10:12:01.195672-03:00",
     "expires_at": "2026-12-24T12:11:53-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
     "language": "forecast"
   },
@@ -33917,8 +33917,580 @@
     "created_at": "2026-12-24T10:12:01.195672-03:00",
     "expires_at": "2026-12-24T12:11:53-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.8,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "chuvisca",
+      "bom_principio",
+      "monte_belo_do_sul",
+      "sobradinho",
+      "pinto_bandeira",
+      "bom_jesus",
+      "capao_da_canoa",
+      "pinhal_grande",
+      "manoel_viana",
+      "bage",
+      "joia",
+      "marau"
+    ],
+    "facts": {
+      "chuvisca": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_principio": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "monte_belo_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sobradinho": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pinto_bandeira": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capao_da_canoa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pinhal_grande": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "joia": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marau": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "forecast": {
+        "2026-12-26": [
+          {
+            "id": "chuvisca",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_principio",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "monte_belo_do_sul",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sobradinho",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pinto_bandeira",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_jesus",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capao_da_canoa",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pinhal_grande",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "manoel_viana",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bage",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "joia",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "marau",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-27": [
+          {
+            "id": "chuvisca",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_principio",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "monte_belo_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sobradinho",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pinto_bandeira",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bom_jesus",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capao_da_canoa",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pinhal_grande",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "manoel_viana",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "bage",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "joia",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "marau",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "928b1969be163cbb6941",
+    "dedupe_key": "1d9a3c231b175838ff69bcda4cefeece1a79119b174398d58e71f3649666216b",
+    "created_at": "2026-12-24T17:42:12.930273-03:00",
+    "expires_at": "2026-12-24T19:41:26-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "chuvisca",
+      "joia"
+    ],
+    "facts": {
+      "chuvisca": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "joia": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 10.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "chuvisca",
+          "name": "Chuvisca",
+          "value": 24.0
+        },
+        "high": {
+          "id": "joia",
+          "name": "Jóia",
+          "value": 34.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "2af21f3d8bdd1473e83d",
+    "dedupe_key": "ec02addf920ab124a57458d3861b3f51037b4dcace1b12d3019f80e25f2d4cfb",
+    "created_at": "2026-12-24T17:42:12.930273-03:00",
+    "expires_at": "2026-12-24T19:41:26-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "chuvisca",
+      "bom_principio",
+      "monte_belo_do_sul",
+      "sobradinho",
+      "pinto_bandeira",
+      "bom_jesus",
+      "capao_da_canoa",
+      "pinhal_grande",
+      "manoel_viana",
+      "bage",
+      "joia",
+      "marau"
+    ],
+    "facts": {
+      "chuvisca": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_principio": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "monte_belo_do_sul": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sobradinho": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pinto_bandeira": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capao_da_canoa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pinhal_grande": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 35,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "joia": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marau": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-25"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "e8c9aafcafd14cbdd643",
+    "dedupe_key": "eb0531bd2249adc55c22703738b6bd961672b298eeb9f173cbe491f22aa11cf5",
+    "created_at": "2026-12-24T17:42:12.930273-03:00",
+    "expires_at": "2026-12-24T19:41:26-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 80.0,
+    "language": "forecast",
+    "claimed_at": "2026-12-24T18:00:06-03:00",
+    "published_at": "2026-12-24T18:00:53-03:00",
+    "media_id": "18093774002512133",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Se você mora em Bagé, preste atenção! Grande volume de chuva previsto amanhã: até 62,6 milímetros em 24 horas, com risco de alagamentos.",
+      "tema": "chuva",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 43.23,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "capao_da_canoa",
+      "manoel_viana",
+      "bage"
+    ],
+    "facts": {
+      "capao_da_canoa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "dd64e60ea466b39e2826",
+    "dedupe_key": "d8b4129052481adb8a2a8bd31822ab53347c0d0752d68033ff525ea35b5d43ee",
+    "created_at": "2026-12-24T17:42:12.930273-03:00",
+    "expires_at": "2026-12-24T19:41:26-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "chuvisca",
+      "bom_principio",
+      "monte_belo_do_sul",
+      "sobradinho",
+      "pinto_bandeira",
+      "bom_jesus",
+      "capao_da_canoa",
+      "pinhal_grande",
+      "manoel_viana",
+      "bage",
+      "joia",
+      "marau"
+    ],
+    "facts": {
+      "chuvisca": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_principio": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "monte_belo_do_sul": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sobradinho": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pinto_bandeira": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bom_jesus": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capao_da_canoa": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pinhal_grande": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "manoel_viana": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "bage": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "joia": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marau": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "115e9b2a9cc60d3b9fc7",
+    "dedupe_key": "1b0dd9285f975a9433c6623d8ebbde68a3907fd15500915eb12c876178d0f593",
+    "created_at": "2026-12-24T17:42:12.930273-03:00",
+    "expires_at": "2026-12-24T19:41:26-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 80.0,
     "language": "forecast"
   }
 ]
