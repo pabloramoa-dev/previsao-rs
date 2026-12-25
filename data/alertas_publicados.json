@@ -542,6 +542,106 @@
       "story_media_id": "17918467596483398",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "28986",
+      "nivel": 3,
+      "tipo": "Acumulado de Chuva",
+      "fim": "2026-12-25T14:00:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28984",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-25T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28986",
+          "nivel": 3,
+          "tipo": "Acumulado de Chuva",
+          "fim": "2026-12-25T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28975",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-26T12:00:00-03:00"
+        },
+        {
+          "id_aviso": "idap:205739/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-26T10:20:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-c-granizo-e-vento-atuam-nas-proximidades-de-bage-6b2e78bfa4-6b2e8592d160c",
+          "nivel": 2,
+          "tipo": "Alagamento",
+          "fim": "2026-12-25T14:20:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-severo-cell-broadcast-para-tempestade-com-granizo-grande-atuam-nas-proximidades-de-julio-de-ca-6b2e803667490",
+          "nivel": 3,
+          "tipo": "Inundação",
+          "fim": "2026-12-25T14:00:00-03:00"
+        }
+      ],
+      "media_id": "18102232748663036",
+      "publicado_em": "2026-12-25T13:58:38.666462-03:00",
+      "story_container": "18032799395747073",
+      "story_media_id": "18114005030569355"
+    },
+    {
+      "id_aviso": "28984",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-25T23:59:00-03:00",
+      "media_id": "18102232748663036",
+      "story_media_id": "18114005030569355",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "28975",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-26T12:00:00-03:00",
+      "media_id": "18102232748663036",
+      "story_media_id": "18114005030569355",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "idap:205739/2026",
+      "nivel": 1,
+      "tipo": "DESLIZAMENTOS",
+      "fim": "2026-12-26T10:20:00-03:00",
+      "media_id": "18102232748663036",
+      "story_media_id": "18114005030569355",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-c-granizo-e-vento-atuam-nas-proximidades-de-bage-6b2e78bfa4-6b2e8592d160c",
+      "nivel": 2,
+      "tipo": "Alagamento",
+      "fim": "2026-12-25T14:20:00-03:00",
+      "media_id": "18102232748663036",
+      "story_media_id": "18114005030569355",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-severo-cell-broadcast-para-tempestade-com-granizo-grande-atuam-nas-proximidades-de-julio-de-ca-6b2e803667490",
+      "nivel": 3,
+      "tipo": "Inundação",
+      "fim": "2026-12-25T14:00:00-03:00",
+      "media_id": "18102232748663036",
+      "story_media_id": "18114005030569355",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
