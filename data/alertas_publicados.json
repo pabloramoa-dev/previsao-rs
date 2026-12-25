@@ -642,6 +642,50 @@
       "story_media_id": "18114005030569355",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-quarai-6b2ee259e0873",
+      "nivel": 3,
+      "tipo": "Inundação",
+      "fim": "2026-12-25T23:59:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28984",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-25T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28986",
+          "nivel": 3,
+          "tipo": "Acumulado de Chuva",
+          "fim": "2026-12-25T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28975",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-26T12:00:00-03:00"
+        },
+        {
+          "id_aviso": "idap:205739/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-26T10:20:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-quarai-6b2ee259e0873",
+          "nivel": 3,
+          "tipo": "Inundação",
+          "fim": "2026-12-26T18:20:00-03:00"
+        }
+      ],
+      "media_id": "17982295355933824",
+      "publicado_em": "2026-12-25T19:09:34.582068-03:00",
+      "story_container": "18032843813747073",
+      "story_media_id": "18125339585325809"
     }
   ]
 }
