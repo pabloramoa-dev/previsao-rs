@@ -34547,7 +34547,7 @@
     "created_at": "2026-12-25T05:41:33.488469-03:00",
     "expires_at": "2026-12-25T07:41:28-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -34802,7 +34802,7 @@
     "created_at": "2026-12-25T05:41:33.488469-03:00",
     "expires_at": "2026-12-25T07:41:28-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -34904,7 +34904,7 @@
     "created_at": "2026-12-25T05:41:33.488469-03:00",
     "expires_at": "2026-12-25T07:41:28-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -34998,7 +34998,7 @@
     "created_at": "2026-12-25T05:41:33.488469-03:00",
     "expires_at": "2026-12-25T07:41:28-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 80.0,
     "language": "forecast"
   },
@@ -35112,5 +35112,571 @@
       "duracao_s": 37.92,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "cambara_do_sul",
+      "mato_queimado"
+    ],
+    "facts": {
+      "cambara_do_sul": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mato_queimado": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 4,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 14.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "cambara_do_sul",
+          "name": "Cambará do Sul",
+          "value": 22.0
+        },
+        "high": {
+          "id": "mato_queimado",
+          "name": "Mato Queimado",
+          "value": 36.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 22,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "fd18cef2d9ba9757faff",
+    "dedupe_key": "e20916a647a77f2a03eb45053f743056eb37b89af7b3168beb3397701717b3c3",
+    "created_at": "2026-12-25T17:41:34.689782-03:00",
+    "expires_at": "2026-12-25T19:41:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "cristal",
+      "brochier",
+      "mucum",
+      "tunas",
+      "protasio_alves",
+      "cambara_do_sul",
+      "capivari_do_sul",
+      "quevedos",
+      "mata",
+      "chui",
+      "mato_queimado",
+      "marcelino_ramos"
+    ],
+    "facts": {
+      "cristal": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mucum": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tunas": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "protasio_alves": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cambara_do_sul": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capivari_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quevedos": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chui": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mato_queimado": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marcelino_ramos": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "forecast": {
+        "2026-12-26": [
+          {
+            "id": "cristal",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "brochier",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mucum",
+            "max_c": 36,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "tunas",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "protasio_alves",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cambara_do_sul",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capivari_do_sul",
+            "max_c": 34,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "quevedos",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mata",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "chui",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mato_queimado",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "marcelino_ramos",
+            "max_c": 33,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-27": [
+          {
+            "id": "cristal",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "brochier",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mucum",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "tunas",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "protasio_alves",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "cambara_do_sul",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "capivari_do_sul",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "quevedos",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mata",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "chui",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mato_queimado",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "marcelino_ramos",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "99b41b6ea3a17dcdc812",
+    "dedupe_key": "dd562d97dcb94afd2888f3556f5937228bd6e96847b92762a88f5b5be6928a8e",
+    "created_at": "2026-12-25T17:41:34.689782-03:00",
+    "expires_at": "2026-12-25T19:41:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "cristal",
+      "brochier",
+      "mucum",
+      "tunas",
+      "protasio_alves",
+      "cambara_do_sul",
+      "capivari_do_sul",
+      "quevedos",
+      "mata",
+      "chui",
+      "mato_queimado",
+      "marcelino_ramos"
+    ],
+    "facts": {
+      "cristal": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mucum": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tunas": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "protasio_alves": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cambara_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capivari_do_sul": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quevedos": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chui": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mato_queimado": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marcelino_ramos": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-26"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "6f80ebc686b2083082ae",
+    "dedupe_key": "fd129a6c22e9541a4d897a37386d04bd96b49ba943e134b5e4c00b7085275787",
+    "created_at": "2026-12-25T17:41:34.689782-03:00",
+    "expires_at": "2026-12-25T19:41:27-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 81.6,
+    "language": "forecast",
+    "claimed_at": "2026-12-25T18:00:07-03:00",
+    "published_at": "2026-12-25T18:00:52-03:00",
+    "media_id": "18106229480388861",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Se você mora em Chuí, preste atenção! Grande volume de chuva previsto amanhã: até 51,6 milímetros em 24 horas, com risco de alagamentos. Em relação a hoje, fica menos quente: as máximas caem cerca de 2 graus. A madrugada fica mais fria.",
+      "tema": "chuva",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 48.46,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "cristal",
+      "chui"
+    ],
+    "facts": {
+      "cristal": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chui": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "dae31c1882f520176c8e",
+    "dedupe_key": "61b85228961b9603b39a37dce942e1dd22098e15523814d509540af43beabd65",
+    "created_at": "2026-12-25T17:41:34.689782-03:00",
+    "expires_at": "2026-12-25T19:41:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "cristal",
+      "brochier",
+      "mucum",
+      "tunas",
+      "protasio_alves",
+      "cambara_do_sul",
+      "capivari_do_sul",
+      "quevedos",
+      "mata",
+      "chui",
+      "mato_queimado",
+      "marcelino_ramos"
+    ],
+    "facts": {
+      "cristal": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "brochier": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mucum": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "tunas": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "protasio_alves": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "cambara_do_sul": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "capivari_do_sul": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quevedos": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mata": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "chui": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mato_queimado": {
+        "max_c": 36,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "marcelino_ramos": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "a99b6f266871dc064bc2",
+    "dedupe_key": "06745cfc07b8633892a1e27fa008398e94960ca0b448a87813dedbd09722f8c7",
+    "created_at": "2026-12-25T17:41:34.689782-03:00",
+    "expires_at": "2026-12-25T19:41:27-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
   }
 ]
