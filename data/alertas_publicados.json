@@ -686,6 +686,26 @@
       "publicado_em": "2026-12-25T19:09:34.582068-03:00",
       "story_container": "18032843813747073",
       "story_media_id": "18125339585325809"
+    },
+    {
+      "id_aviso": "28994",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-27T23:59:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "28994",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-27T23:59:00-03:00"
+        }
+      ],
+      "media_id": "18026201144976338",
+      "publicado_em": "2026-12-26T13:55:20.445614-03:00",
+      "story_container": "18032997896747073",
+      "story_media_id": "18105186665660033"
     }
   ]
 }
