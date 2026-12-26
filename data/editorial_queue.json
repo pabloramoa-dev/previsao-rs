@@ -35930,7 +35930,7 @@
     "created_at": "2026-12-26T05:42:35.556710-03:00",
     "expires_at": "2026-12-26T07:42:26-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 82.6,
     "language": "forecast"
   },
@@ -35988,7 +35988,7 @@
     "created_at": "2026-12-26T05:42:35.556710-03:00",
     "expires_at": "2026-12-26T07:42:26-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 82.6,
     "language": "forecast"
   },
@@ -36090,7 +36090,7 @@
     "created_at": "2026-12-26T05:42:35.556710-03:00",
     "expires_at": "2026-12-26T07:42:26-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 82.6,
     "language": "forecast"
   },
@@ -36190,7 +36190,7 @@
     "created_at": "2026-12-26T05:42:35.556710-03:00",
     "expires_at": "2026-12-26T07:42:26-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 82.6,
     "language": "forecast"
   },
@@ -36304,5 +36304,583 @@
       "duracao_s": 39.62,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "eldorado_do_sul",
+      "campo_bom",
+      "nova_alvorada",
+      "vale_do_sol",
+      "salvador_do_sul",
+      "campestre_da_serra",
+      "caraa",
+      "quinze_de_novembro",
+      "nova_esperanca_do_sul",
+      "santa_vitoria_do_palmar",
+      "miraguai",
+      "mariano_moro"
+    ],
+    "facts": {
+      "eldorado_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campo_bom": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alvorada": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vale_do_sol": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salvador_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quinze_de_novembro": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_esperanca_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_vitoria_do_palmar": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "miraguai": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mariano_moro": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "forecast": {
+        "2026-12-26": [
+          {
+            "id": "eldorado_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campo_bom",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_alvorada",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vale_do_sol",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "salvador_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campestre_da_serra",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "caraa",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "quinze_de_novembro",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_esperanca_do_sul",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_vitoria_do_palmar",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "miraguai",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mariano_moro",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2026-12-27": [
+          {
+            "id": "eldorado_do_sul",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campo_bom",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_alvorada",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vale_do_sol",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "salvador_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "campestre_da_serra",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "caraa",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "quinze_de_novembro",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nova_esperanca_do_sul",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "santa_vitoria_do_palmar",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "miraguai",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mariano_moro",
+            "max_c": 30,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "e5efb68d1fe385fe3b6a",
+    "dedupe_key": "8adf309a4f84780f51df74464ddc05473848e8c836e211dd95320d65703b6cef",
+    "created_at": "2026-12-26T17:41:32.093897-03:00",
+    "expires_at": "2026-12-26T19:41:24-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "campo_bom",
+      "nova_alvorada"
+    ],
+    "facts": {
+      "campo_bom": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alvorada": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 5.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "nova_alvorada",
+          "name": "Nova Alvorada",
+          "value": 25.0
+        },
+        "high": {
+          "id": "campo_bom",
+          "name": "Campo Bom",
+          "value": 30.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "a29c0ba9b439eedbdcf5",
+    "dedupe_key": "7370a78bb889ead5c1eda21cc18536e72ae5a928aa8fe939a3e9fc96feaef98a",
+    "created_at": "2026-12-26T17:41:32.093897-03:00",
+    "expires_at": "2026-12-26T19:41:24-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "eldorado_do_sul",
+      "campo_bom",
+      "nova_alvorada",
+      "vale_do_sol",
+      "salvador_do_sul",
+      "campestre_da_serra",
+      "caraa",
+      "quinze_de_novembro",
+      "nova_esperanca_do_sul",
+      "santa_vitoria_do_palmar",
+      "miraguai",
+      "mariano_moro"
+    ],
+    "facts": {
+      "eldorado_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campo_bom": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alvorada": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vale_do_sol": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salvador_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quinze_de_novembro": {
+        "max_c": 29,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_esperanca_do_sul": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_vitoria_do_palmar": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "miraguai": {
+        "max_c": 31,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mariano_moro": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-27"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "3ce1c301d6f1d6ac024f",
+    "dedupe_key": "c1615b229c1b239d8dc2d2a3c6475c1f9e8870b3ae5b8068a220cbca19bf38f5",
+    "created_at": "2026-12-26T17:41:32.093897-03:00",
+    "expires_at": "2026-12-26T19:41:24-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 81.6,
+    "language": "forecast",
+    "claimed_at": "2026-12-26T18:00:05-03:00",
+    "published_at": "2026-12-26T18:01:04-03:00",
+    "media_id": "18162951208522761",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Rio Grande do Sul: sensação de até 35 graus e chuva à tarde. Em relação a hoje, fica menos quente: as máximas caem cerca de 4 graus.",
+      "tema": "chuva",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 39.39,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "campo_bom",
+      "salvador_do_sul",
+      "caraa",
+      "miraguai"
+    ],
+    "facts": {
+      "campo_bom": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salvador_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "miraguai": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "e47270fc30068c11b120",
+    "dedupe_key": "439905b79c4eb8f2e06919fce53a1cee8a7590ae7633ff637931412354191968",
+    "created_at": "2026-12-26T17:41:32.093897-03:00",
+    "expires_at": "2026-12-26T19:41:24-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "eldorado_do_sul",
+      "campo_bom",
+      "nova_alvorada",
+      "vale_do_sol",
+      "salvador_do_sul",
+      "campestre_da_serra",
+      "caraa",
+      "quinze_de_novembro",
+      "nova_esperanca_do_sul",
+      "santa_vitoria_do_palmar",
+      "miraguai",
+      "mariano_moro"
+    ],
+    "facts": {
+      "eldorado_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campo_bom": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_alvorada": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vale_do_sol": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "salvador_do_sul": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "campestre_da_serra": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "caraa": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "quinze_de_novembro": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nova_esperanca_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "santa_vitoria_do_palmar": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "miraguai": {
+        "max_c": 28,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mariano_moro": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "0ef87f3f9ae8c9759d16",
+    "dedupe_key": "a2fa5d9545da6c78c5f47d264de6e9a3e0711806ef0e7d2fe4a9fbbfcc879726",
+    "created_at": "2026-12-26T17:41:32.093897-03:00",
+    "expires_at": "2026-12-26T19:41:24-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
   }
 ]
