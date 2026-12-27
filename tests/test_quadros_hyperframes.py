@@ -61,3 +61,30 @@ def test_animacao_da_chuva_nao_atinge_coluna_de_mm_do_quadro():
     src = (Path(__file__).resolve().parents[1] / "hyperframes" / "compor.py").read_text(encoding="utf-8")
     assert "querySelectorAll(\"[class$='-chuva']\")" not in src
     assert "querySelectorAll(\"svg g[class$='-chuva']\")" in src
+
+
+def test_doze_cidades_em_duas_paginas_de_seis():
+    from html.parser import HTMLParser
+
+    class Paginas(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.contagens = []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if attrs.get('class') == 'qd-pagina':
+                self.contagens.append(0)
+            if attrs.get('class') == 'qd-linha':
+                self.contagens[-1] += 1
+
+    cidades = [dict(nome=f'Município {i}', min=20, max=30) for i in range(12)]
+    html = cena_quadro(dict(ceu='sol', dur=20),
+                       dict(id='quadro', tipo='quadro', ini=0, batidas=[0]),
+                       [dict(dados=dict(cidades=cidades))])
+    paginas = Paginas()
+    paginas.feed(html)
+    assert paginas.contagens == [6, 6]
+    assert 'PÁGINA 1 DE 2' in html and 'PÁGINA 2 DE 2' in html
+    for i in range(12):
+        assert f'MUNICÍPIO {i}<' in html

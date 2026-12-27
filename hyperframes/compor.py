@@ -475,13 +475,19 @@ def cena_quadro(p, cena, bat):
    <div class="qd-cels"><span class="qd-min">{metric(c, "min", "°")}</span><span class="qd-max">{metric(c, "max", "°")}</span><span class="qd-chuva">{metric(c, "chuva_mm", "", 1)}</span></div></div>
    <div class="qd-metrics{(" qd-regional" if c.get("faixa_regional") else "")}">{f'<span>FAIXA REGIONAL: <b>{esc(c["faixa_regional"])}</b></span>' if c.get("faixa_regional") else metricas(c)}</div>
   </div>''')
+    paginas = [linhas[i:i + 6] for i in range(0, len(linhas), 6)]
+    paginas_html = "".join(
+        f'<div class="qd-pagina" style="display:{"block" if i == 0 else "none"}">'
+        + "".join(itens)
+        + (f'<div class="qd-dicas">PÁGINA {i + 1} DE {len(paginas)}</div>' if len(paginas) > 1 else "")
+        + '</div>' for i, itens in enumerate(paginas))
     miolo = f'''{paisagem(p["ceu"], "qd")}
  <div class="qd-veu"></div>
  <div class="qd-topo"><span class="qd-check">✓</span><span class="qd-titulo">{esc(res["dados"].get("titulo", "NA REGIÃO"))}</span></div>
  <div class="qd-painel">
   <div class="qd-head"><span>{f"{len(cidades)} CIDADES-BASE" if tem_faixa_regional else f"AS {len(cidades)} REGIÕES"}</span><span class="qd-cols"><b>MÍN</b><b>MÁX</b><b>CHUVA (mm)</b></span></div>
    {'<div class="qd-local-label">VALORES DA CIDADE</div>' if tem_faixa_regional else ""}
-  {"".join(linhas)}
+  {paginas_html}
   <div class="qd-dicas" data-qa-bounds="true">{esc(" · ".join(p.get("dicas_praticas", [])))}</div>
  </div>'''
     return _scene(cena, p, NAVY2, miolo)
@@ -818,6 +824,13 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
       tl.fromTo(q(id, ".qd-topo"), {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }}, c.ini + 0.05);
       tl.fromTo(q(id, ".qd-painel"), {{ y: 120, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, c.ini + 0.15);
       tl.fromTo(qa(id, ".qd-linha"), {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, stagger: 0.1, ease: "power2.out" }}, c.ini + 0.3);
+      // Seis linhas por página: todas ficam acima da bancada (1520px).
+      var paginas = qa(id, ".qd-pagina");
+      paginas.forEach(function (pagina, k) {{
+        var t = c.ini + (c.fim - c.ini) * k / paginas.length;
+        tl.set(paginas, {{display:"none"}}, t);
+        tl.set(pagina, {{display:"block"}}, t);
+      }});
       var seq = "0123456789";
       qa(id, ".flap").forEach(function (f, k) {{
         var alvoF = f.getAttribute("data-alvo"), fim = seq.indexOf(alvoF), t0 = c.ini + 0.45 + k * 0.04;
@@ -918,7 +931,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {NAVY
   if (D.direcao.length) tl.to("#ap-wrap", {{scale:1,duration:.22,ease:"power2.out"}},Math.max(0,D.dur-.27));
   D.cenas.forEach(function (c) {{
     // O avatar não pode cobrir as últimas linhas do quadro estadual.
-    tl.set("#ap-wrap", {{ y: c.tipo === "quadro" ? 220 : 0 }}, c.ini);
+    tl.set("#ap-wrap", {{ autoAlpha: c.tipo === "quadro" ? 0 : 1, y: 0 }}, c.ini);
     var dado = (c.tipo === "numero" || c.tipo === "alerta");
     tl.to("#ap-pupilas", {{ x: dado ? 8 : 0, y: dado ? -7 : 0, duration: 0.2 }}, c.ini + 0.1);
     if (dado) {{
