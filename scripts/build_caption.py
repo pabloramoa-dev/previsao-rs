@@ -64,6 +64,12 @@ def main() -> None:
     except Exception as _erro:
         print(f'[boletim_util] legenda antiga ({_erro!r})')
     texto = finalizar(texto or build_caption(snapshot, item), snapshot, (item or {}).get('format'))
+    try:  # aviso do INMET para amanhã no topo (só no Reel das 18h) e legenda sem emojis
+        from alerta_completo import legenda_noite, sem_emoji
+        noite = (item or {}).get('format') == 'amanha_no_estado'
+        texto = legenda_noite(texto, snapshot) if noite else sem_emoji(texto)
+    except Exception as _erro:
+        print(f'[alerta_amanha] legenda sem o bloco de alerta ({_erro!r})')
     saida.write_text(texto, encoding='utf-8')
     print(saida)
 

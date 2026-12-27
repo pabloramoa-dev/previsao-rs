@@ -262,6 +262,10 @@ def roteiro_painel(avisos,agora):
                        severidade=graus.get(nivel(a.get("severidade")),"Minor"),
                        cidades=municipios(a),inicio=a["inicio"],fim=a["fim"],
                        descricao=" ".join(_lista(a.get("riscos")))) for a in avisos]
+    from alerta_amanha import completar
+    normalizados=completar(normalizados,agora)   # opcional: sem ele o alerta sai igual
+    Path("output").mkdir(exist_ok=True)      # cidades e texto oficial para o vídeo 3D
+    Path("output/consulta_3d.json").write_text(json.dumps({"avisos_oficiais":normalizados},ensure_ascii=False),encoding="utf-8")
     beats,legenda,lista=montar(normalizados,"Rio Grande do Sul","{arroba}",agora,TZ)
     fim=min(datetime.fromisoformat(a["fim"]) for a in avisos)
     if len(legenda)>2150:

@@ -218,6 +218,12 @@ jobs:
       - name: Coletar a previsão atual
         run: python -m scripts.collect_live output/snapshot.json --rodizio --turno noite
 
+      # Falha do INMET não para o Reel: o erro fica no log e o vídeo sai sem o bloco.
+      - name: Avisos do INMET válidos para amanhã
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python fontes_reserva.py -- alerta_amanha output/snapshot.json
+
       - name: Guardar auditoria da cobertura mesmo quando faltar dado
         if: always()
         uses: actions/upload-artifact@v4

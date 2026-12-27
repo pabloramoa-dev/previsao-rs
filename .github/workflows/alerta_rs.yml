@@ -51,7 +51,7 @@ jobs:
       - name: Checar avisos sem ocupar fila de publicação
         id: decisao
         run: |
-          pip install -q PyYAML
+          pip install -q PyYAML requests
           HORA=$(TZ=America/Sao_Paulo date +%H%M)
           if [[ "$HORA" < "1400" || "$HORA" > "1759" ]]; then
             export RS_ALERTA_SEVERO_APENAS=true
@@ -97,7 +97,7 @@ jobs:
       - name: Consultar avisos oficiais do INMET e Defesa Civil
         if: ${{ steps.modo.outputs.publicar != 'atrasado' }}
         run: |
-          pip install -q PyYAML
+          pip install -q PyYAML requests
           python fontes_reserva.py -- scripts.monitor_alertas_rs
 
       - name: Há aviso inédito?
@@ -132,7 +132,7 @@ jobs:
           capa: output/CAPA.jpg
           cenario: cidade-rio
           ligado: ${{ vars.ALERTA_3D || 'sim' }}
-          consulta: output/alertas_rs.json
+          consulta: output/consulta_3d.json
       - name: Preparar HyperFrames
         if: ${{ steps.decisao.outputs.seguir == 'sim' && steps.alerta3d.outputs.usado != '3d' }}
         uses: ./.github/actions/setup-hyperframes
