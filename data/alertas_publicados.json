@@ -768,6 +768,64 @@
       "story_media_id": "18139494133707257",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "29014",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-29T18:00:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "29014",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-29T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28995",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-30T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "idap:206376/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-30T11:35:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-santa-maria-risco-muito-alto-em-rosario-do-sul",
+          "nivel": 3,
+          "tipo": "Inundação",
+          "fim": "2026-12-29T18:00:00-03:00"
+        }
+      ],
+      "media_id": "18076901729789814",
+      "publicado_em": "2026-12-29T14:04:16.678944-03:00",
+      "story_container": "18033573386747073",
+      "story_media_id": "17933953824184972"
+    },
+    {
+      "id_aviso": "28995",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-30T23:59:00-03:00",
+      "media_id": "18076901729789814",
+      "story_media_id": "17933953824184972",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "idap:206376/2026",
+      "nivel": 1,
+      "tipo": "DESLIZAMENTOS",
+      "fim": "2026-12-30T11:35:00-03:00",
+      "media_id": "18076901729789814",
+      "story_media_id": "17933953824184972",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
