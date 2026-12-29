@@ -826,6 +826,108 @@
       "story_media_id": "17933953824184972",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-santa-maria-risco-muito-alto-em-rosario-do-sul-6b342b79b47af",
+      "nivel": 3,
+      "tipo": "Inundação",
+      "fim": "2026-12-29T20:00:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "29014",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-29T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "28995",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-30T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "idap:206376/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-30T11:35:00-03:00"
+        },
+        {
+          "id_aviso": "idap:206401/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-30T15:25:00-03:00"
+        },
+        {
+          "id_aviso": "idap:206432/2026",
+          "nivel": 1,
+          "tipo": "DESLIZAMENTOS",
+          "fim": "2026-12-30T17:15:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-chuva-vento-e-granizo-que-atuam-nas-proximidades-de-bossoroca-6b3432ea86fe4",
+          "nivel": 2,
+          "tipo": "Alagamento",
+          "fim": "2026-12-29T20:00:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-chuva-vento-e-granizo-que-atuam-nas-proximidades-de-bossoroca-6b3432ea-6b343598af036",
+          "nivel": 2,
+          "tipo": "Alagamento",
+          "fim": "2026-12-29T20:00:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-inundacao-do-rio-santa-maria-risco-muito-alto-em-rosario-do-sul-6b342b79b47af",
+          "nivel": 3,
+          "tipo": "Inundação",
+          "fim": "2026-12-30T18:00:00-03:00"
+        }
+      ],
+      "media_id": "18008035727798696",
+      "publicado_em": "2026-12-29T19:50:29.502253-03:00",
+      "story_container": "18033619880747073",
+      "story_media_id": "18128516281934513"
+    },
+    {
+      "id_aviso": "idap:206401/2026",
+      "nivel": 1,
+      "tipo": "DESLIZAMENTOS",
+      "fim": "2026-12-30T15:25:00-03:00",
+      "media_id": "18008035727798696",
+      "story_media_id": "18128516281934513",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "idap:206432/2026",
+      "nivel": 1,
+      "tipo": "DESLIZAMENTOS",
+      "fim": "2026-12-30T17:15:00-03:00",
+      "media_id": "18008035727798696",
+      "story_media_id": "18128516281934513",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-chuva-vento-e-granizo-que-atuam-nas-proximidades-de-bossoroca-6b3432ea86fe4",
+      "nivel": 2,
+      "tipo": "Alagamento",
+      "fim": "2026-12-29T20:00:00-03:00",
+      "media_id": "18008035727798696",
+      "story_media_id": "18128516281934513",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-chuva-vento-e-granizo-que-atuam-nas-proximidades-de-bossoroca-6b3432ea-6b343598af036",
+      "nivel": 2,
+      "tipo": "Alagamento",
+      "fim": "2026-12-29T20:00:00-03:00",
+      "media_id": "18008035727798696",
+      "story_media_id": "18128516281934513",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
