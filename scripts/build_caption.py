@@ -70,6 +70,8 @@ def main() -> None:
         texto = legenda_noite(texto, snapshot) if noite else sem_emoji(texto)
     except Exception as _erro:
         print(f'[alerta_amanha] legenda sem o bloco de alerta ({_erro!r})')
+    from previsto_confirmado import na_legenda   # alerta das 18h que aconteceu
+    texto = na_legenda(texto)
     saida.write_text(texto, encoding='utf-8')
     print(saida)
 
