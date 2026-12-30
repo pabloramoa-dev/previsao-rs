@@ -40046,7 +40046,7 @@
     "created_at": "2026-12-29T18:07:54.393018-03:00",
     "expires_at": "2026-12-29T20:07:33-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -40217,7 +40217,7 @@
     "created_at": "2026-12-29T18:07:54.393018-03:00",
     "expires_at": "2026-12-29T20:07:33-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -40299,7 +40299,7 @@
     "created_at": "2026-12-29T18:07:54.393018-03:00",
     "expires_at": "2026-12-29T20:07:33-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 77.4,
     "language": "forecast"
   },
@@ -40398,6 +40398,621 @@
     "dedupe_key": "76fc370ae384f3add52e9b1f2f1601c513705b00ffc857959d64b5913f331002",
     "created_at": "2026-12-29T18:07:54.393018-03:00",
     "expires_at": "2026-12-29T20:07:33-03:00",
+    "vetoes": [],
+    "status": "expired",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "estancia_velha",
+      "dom_pedrito"
+    ],
+    "facts": {
+      "estancia_velha": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 5,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 11.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "dom_pedrito",
+          "name": "Dom Pedrito",
+          "value": 23.0
+        },
+        "high": {
+          "id": "estancia_velha",
+          "name": "Estância Velha",
+          "value": 34.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "3028c1f642c98d14dc73",
+    "dedupe_key": "13c15192f408136a0111127f63123809c8754f22d49086f15cb45ec94b008fcc",
+    "created_at": "2026-12-30T03:54:03.053682-03:00",
+    "expires_at": "2026-12-30T05:53:54-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "gravatai",
+      "estancia_velha",
+      "poco_das_antas",
+      "vera_cruz",
+      "sao_marcos",
+      "esmeralda",
+      "imbe",
+      "sao_joao_do_polesine",
+      "barra_do_quarai",
+      "dom_pedrito",
+      "novo_machado",
+      "nao_me_toque"
+    ],
+    "facts": {
+      "gravatai": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estancia_velha": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "poco_das_antas": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_marcos": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "esmeralda": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_joao_do_polesine": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_machado": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nao_me_toque": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "forecast": {
+        "2027-01-02": [
+          {
+            "id": "gravatai",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "estancia_velha",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "poco_das_antas",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vera_cruz",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_marcos",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "esmeralda",
+            "max_c": 22,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "imbe",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_joao_do_polesine",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barra_do_quarai",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dom_pedrito",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "novo_machado",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nao_me_toque",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2027-01-03": [
+          {
+            "id": "gravatai",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "estancia_velha",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "poco_das_antas",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "vera_cruz",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_marcos",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "esmeralda",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "imbe",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_joao_do_polesine",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "barra_do_quarai",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "dom_pedrito",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "novo_machado",
+            "max_c": 31,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nao_me_toque",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "3e39e5a753b4ac9cfd3c",
+    "dedupe_key": "5fda00f98b76a1020efb59991c0ab9d520ce9050489cc052dcb966093df9e8f2",
+    "created_at": "2026-12-30T03:54:03.053682-03:00",
+    "expires_at": "2026-12-30T05:53:54-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "gravatai",
+      "estancia_velha",
+      "poco_das_antas",
+      "vera_cruz",
+      "sao_marcos",
+      "esmeralda",
+      "imbe",
+      "sao_joao_do_polesine",
+      "barra_do_quarai",
+      "dom_pedrito",
+      "novo_machado",
+      "nao_me_toque"
+    ],
+    "facts": {
+      "gravatai": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estancia_velha": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "poco_das_antas": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_marcos": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "esmeralda": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_joao_do_polesine": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_machado": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nao_me_toque": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2026-12-31"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "c92a39549714c9fc4be3",
+    "dedupe_key": "b8c59494a8f15a974ba5cf31ab07be28793879c4244a9b41d26e775392720b1b",
+    "created_at": "2026-12-30T03:54:03.053682-03:00",
+    "expires_at": "2026-12-30T05:53:54-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "chove_onde",
+    "topic": "janela_chuva",
+    "location_ids": [
+      "gravatai",
+      "estancia_velha",
+      "poco_das_antas",
+      "vera_cruz",
+      "sao_marcos",
+      "esmeralda",
+      "imbe",
+      "sao_joao_do_polesine",
+      "barra_do_quarai",
+      "dom_pedrito",
+      "novo_machado",
+      "nao_me_toque"
+    ],
+    "facts": {
+      "gravatai": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estancia_velha": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "poco_das_antas": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_marcos": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "esmeralda": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_joao_do_polesine": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_machado": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nao_me_toque": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 4,
+      "contrast": 0,
+      "shareability": 4,
+      "novelty": 5
+    },
+    "extra": {},
+    "total": 17,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "dbbf2bc81db7eac626ec",
+    "dedupe_key": "82b15fb228aa82aa59d5b6a71e9c72fb71cf714739135c6098f05fdbc18bf7b8",
+    "created_at": "2026-12-30T03:54:03.053682-03:00",
+    "expires_at": "2026-12-30T05:53:54-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 77.4,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "gravatai",
+      "estancia_velha",
+      "poco_das_antas",
+      "vera_cruz",
+      "sao_marcos",
+      "esmeralda",
+      "imbe",
+      "sao_joao_do_polesine",
+      "barra_do_quarai",
+      "dom_pedrito",
+      "novo_machado",
+      "nao_me_toque"
+    ],
+    "facts": {
+      "gravatai": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "estancia_velha": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "poco_das_antas": {
+        "max_c": 33,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "vera_cruz": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_marcos": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "esmeralda": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "imbe": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_joao_do_polesine": {
+        "max_c": 32,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "barra_do_quarai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "dom_pedrito": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "novo_machado": {
+        "max_c": 34,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nao_me_toque": {
+        "max_c": 30,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "5aab199c2b239f6147a5",
+    "dedupe_key": "a0262d53dd274b372f83b834c97708191a6b5427649a2a9dd7608b042fb09aac",
+    "created_at": "2026-12-30T03:54:03.053682-03:00",
+    "expires_at": "2026-12-30T05:53:54-03:00",
     "vetoes": [],
     "status": "ready",
     "confidence": 77.4,
