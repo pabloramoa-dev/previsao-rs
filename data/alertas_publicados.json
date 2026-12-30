@@ -928,6 +928,74 @@
       "story_media_id": "18128516281934513",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "29024",
+      "nivel": 2,
+      "tipo": "Tempestade",
+      "fim": "2026-12-30T15:00:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "29024",
+          "nivel": 2,
+          "tipo": "Tempestade",
+          "fim": "2026-12-30T23:59:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-quarai-risco-alto-de-inundacao-em-quarai-6b3531b20a67a",
+          "nivel": 2,
+          "tipo": "Inundação",
+          "fim": "2026-12-31T13:10:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-com-vento-e-granizo-que-atua-nas-proximidades-de-cacapava-do-sul",
+          "nivel": 2,
+          "tipo": "Granizo",
+          "fim": "2026-12-30T15:00:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-com-vento-e-granizo-que-atua-nas-proximidades-de-sao-sepe",
+          "nivel": 2,
+          "tipo": "Granizo",
+          "fim": "2026-12-30T15:50:00-03:00"
+        }
+      ],
+      "media_id": "17878994523637562",
+      "publicado_em": "2026-12-30T13:56:04.096438-03:00",
+      "story_container": "18033757406747073",
+      "story_media_id": "17869440537694601"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-quarai-risco-alto-de-inundacao-em-quarai-6b3531b20a67a",
+      "nivel": 2,
+      "tipo": "Inundação",
+      "fim": "2026-12-31T13:10:00-03:00",
+      "media_id": "17878994523637562",
+      "story_media_id": "17869440537694601",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-com-vento-e-granizo-que-atua-nas-proximidades-de-cacapava-do-sul",
+      "nivel": 2,
+      "tipo": "Granizo",
+      "fim": "2026-12-30T15:00:00-03:00",
+      "media_id": "17878994523637562",
+      "story_media_id": "17869440537694601",
+      "reel_status": "published",
+      "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-condicao-de-alerta-para-tempestade-com-vento-e-granizo-que-atua-nas-proximidades-de-sao-sepe",
+      "nivel": 2,
+      "tipo": "Granizo",
+      "fim": "2026-12-30T15:50:00-03:00",
+      "media_id": "17878994523637562",
+      "story_media_id": "17869440537694601",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
