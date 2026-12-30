@@ -57,7 +57,7 @@ def test_grande_volume_abre_com_alerta_localizado_e_preserva_destaque_final(snap
         assert abertura['tipo'] == 'gancho' and abertura['dados']['alerta_chuva_24h']
         assert abertura['fala'].startswith('Se você mora em ')
         assert 'preste atenção' in abertura['fala']
-        assert f'previsto {quando}' in abertura['fala']
+        assert f'de chuva {quando}' in abertura['fala']
         assert 'Muçum' in abertura['fala'] and '92,5 milímetros' in abertura['fala']
         assert 'defesa civil' not in abertura['fala'].lower()
         # Temperaturas vêm DEPOIS do alerta.

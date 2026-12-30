@@ -323,6 +323,10 @@ def preparar(personagem, out, snapshot=None, formato='antes_de_sair', topico=Non
         except Exception as _erro:
             print(f'[alerta_amanha] bloco não aplicado ({_erro!r}); roteiro normal')
 
+    # Cidade citada no aviso da abertura não é falada de novo no quadro.
+    if com_aviso and _BOLETIM['ativo']:
+        batidas = _bu.sem_repetir_cidades(batidas)
+
     # Todo vídeo termina com a mesma fala (fala_final.py). Alerta em partes
     # já vem encerrado pelo próprio roteiro.
     from fala_final import encerrar
