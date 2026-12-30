@@ -455,8 +455,7 @@ def batidas_util(snapshot, amanha, cidades):
         return _onde_geral() if ja_dita(nome, ' '.join(x['fala'] for x in b)) else _em(nome)
 
     if not grupos and _divergem(locs):
-        b.append(batida('Os modelos não concordam sobre chuva: pode ter pancada isolada. '
-                        'Vale conferir de novo antes de sair.'))
+        b.append(batida('Os modelos não concordam sobre chuva: pode ter pancada isolada.'))
 
     # 3) tempo seco (umidade mínima do INMET): vale no Centro-Oeste e no interior
     secos = sorted([l for l in principais if _n((l.get('inmet') or {}).get('umidade_min'))
@@ -484,18 +483,6 @@ def batidas_util(snapshot, amanha, cidades):
                  f'vento de até {v:g} km/h · {l["name"]}')
     if forte:
         b.append(batida(forte[0], 'alerta', titulo='VENTO FORTE', detalhe=forte[1]))
-
-    # 5) uma dica prática (com alerta de alagamento, guarda-chuva é óbvio)
-    dicas = []
-    if grupos and not alerta:
-        j = grupos[0]['janela']
-        dicas.append('leve guarda-chuva se for sair ' + PER_FALA[j[1]] if j and j[0] == 'periodo'
-                     else 'leve guarda-chuva se for sair ' + _periodo(_h(j[0])) if j and j[1]
-                     else 'leve guarda-chuva')
-    if not grupos and t_max < 22:
-        dicas.append('leve um casaco')
-    if dicas:
-        b.append(batida(_lista(dicas)[0].upper() + _lista(dicas)[1:] + '.'))
 
     # 6) CTA curto
     b.append(batida(FALA_FINAL, 'cta',
@@ -568,10 +555,6 @@ def legenda_util(snapshot, batidas, amanha, assinatura='', hashtags=''):
             extra = f" · chuva {c['hora_chuva']}" if c.get('hora_chuva') else ''
             sens = f" · sensação {c['sensacao']}°" if c.get('sensacao') else ''
             linhas.append(f"📍 {c['nome']}: {c['min']:g}° a {c['max']:g}°{sens}{extra}")
-    dica = next((x for x in batidas[1:] if x['tipo'] == 'nenhum'
-                 and not (x.get('dados') or {}).get('comparacao')), None)
-    if dica:
-        linhas += ['', '💡 ' + dica['legenda']]
     cta = next((x for x in batidas if x['tipo'] == 'cta'), None)
     if cta:
         linhas += ['', cta['legenda'] + ' 👇']
