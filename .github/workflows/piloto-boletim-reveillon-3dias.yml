@@ -1,0 +1,50 @@
+name: Piloto isolado - Reveillon RS (Bia e Bira)
+on:
+  push:
+    branches: ['piloto/boletim-3-dias-2026-12-30']
+    paths: ['.github/workflows/piloto-boletim-reveillon-3dias.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: piloto-boletim-reveillon-rs
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HYPERFRAMES_NO_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/previsao_kokoro
+          key: kokoro-v1.0
+      - uses: ./.github/actions/setup-hyperframes
+      - name: Dependencias
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg espeak-ng
+          pip install -r requirements/test.txt -r requirements/comunicado.txt
+      - name: Conferir roteiro
+        run: python hyperframes/comunicado_dupla.py comunicados/boletim_reveillon_3dias_20261230.yaml --so-validar
+      - name: Renderizar dupla 2D sem publicar
+        run: python hyperframes/comunicado_dupla.py comunicados/boletim_reveillon_3dias_20261230.yaml --out output/REEL.mp4
+      - name: QA
+        run: python scripts/qa_video.py output/REEL.mp4
+      - name: Entregar piloto
+        uses: actions/upload-artifact@v4
+        with:
+          name: boletim-reveillon-rs-dupla
+          path: |
+            output/REEL.mp4
+            output/CAPA.jpg
+            output/LEGENDA.txt
+            output/work_comunicado/roteiro.txt
+          retention-days: 3
+          if-no-files-found: error
