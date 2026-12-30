@@ -1,0 +1,66 @@
+tipo: aviso
+apresenta: bia
+validade: "2027-01-02T23:59:00-03:00"
+titulo: "RÉVEILLON NO RS"
+etiquetas: ["31/12 A 02/01", "RISCO DE TEMPORAIS"]
+selo: "BOLETIM 3 DIAS"
+ceu: nublado
+trilha: false
+fonte: "Defesa Civil RS (29/12), IRGA (28/12) e previsão municipal consultada em 30/12/2026. Projeções sujeitas a atualização."
+ticker: ["31/12: TEMPERATURAS MAIS AMENAS", "01/01: ATENÇÃO NO NORTE E NORDESTE", "02/01: SOL NA METADE SUL"]
+falas:
+  - cena: abertura
+    quem: bia
+    fala: "Atenção, Rio Grande do Sul! A virada terá temperaturas mais amenas, mas o risco de temporais ainda não acabou. Confira a previsão dos próximos três dias."
+  - cena: numero
+    quem: bira
+    icone: chuva
+    numero: "10–30 mm"
+    sub: "QUINTA · 31/12"
+    local: "NORDESTE · CAMPOS DE CIMA DA SERRA"
+    fala: "Na quinta, a Defesa Civil prevê temporais isolados e possibilidade de granizo no Nordeste gaúcho, na região de Vacaria, Bom Jesus e São José dos Ausentes."
+  - cena: numero
+    quem: bia
+    icone: nublado
+    numero: "24°C"
+    sub: "PORTO ALEGRE · 31/12"
+    local: "CAXIAS 21°C · PASSO FUNDO 25°C"
+    fala: "Porto Alegre chega aos vinte e quatro graus, Caxias do Sul aos vinte e um, Passo Fundo aos vinte e cinco e Santa Rosa aos vinte e sete."
+  - cena: cartaz
+    quem: bira
+    rotulo: "RÉVEILLON"
+    nome: "VIRADA DO ANO"
+    quando: "31/12 → 01/01"
+    onde: "BAGÉ · PELOTAS · URUGUAIANA"
+    detalhe: "Litoral Norte: possibilidade de chuva"
+    fala: "Na virada, Bagé, Pelotas e Uruguaiana têm previsão mais favorável. Já no Litoral Norte, na região de Torres, Capão da Canoa e Tramandaí, ainda pode chover."
+  - cena: numero
+    quem: bia
+    icone: vento
+    numero: "70+ km/h"
+    sub: "SEXTA · 01/01"
+    local: "NORTE E NORDESTE"
+    fala: "Na sexta, o Norte e o Nordeste, onde ficam Erechim, Passo Fundo e Vacaria, podem ter temporais, granizo e rajadas acima de setenta quilômetros por hora, segundo a Defesa Civil."
+  - cena: numero
+    quem: bira
+    icone: chuva
+    numero: "10–40 mm"
+    sub: "SEXTA · CHUVA PREVISTA"
+    local: "ÁREAS DE INSTABILIDADE"
+    fala: "A chuva prevista nessas áreas instáveis varia de dez a quarenta milímetros. A distribuição pode ser irregular."
+  - cena: numero
+    quem: bia
+    icone: sol
+    numero: "30°C"
+    sub: "SÁBADO · 02/01"
+    local: "BAGÉ E URUGUAIANA"
+    fala: "No sábado, o sol ganha força na Metade Sul, com máximas de trinta graus em Bagé e Uruguaiana. No Norte, na Serra e no Litoral Norte, ainda há possibilidade de chuva."
+  - cena: cta
+    quem: bira
+    chamada: "QUAL É A SUA CIDADE?"
+    sub: "@previsaors · Previsão RS"
+    fala: "Digite aqui o nome da sua cidade que eu te falo a previsão atualizada!"
+legenda: |
+  Previsão do tempo no Rio Grande do Sul para 31 de dezembro de 2026 a 2 de janeiro de 2027. O Réveillon terá temperaturas mais amenas e possibilidade de chuva no Norte, Nordeste e Litoral Norte. A Defesa Civil indica risco de granizo e rajadas fortes na sexta-feira. Na Metade Sul, o sol tende a ganhar espaço no sábado.
+  Fontes: Defesa Civil RS (29/12), IRGA (28/12) e previsão municipal consultada em 30/12/2026. As cidades citadas contextualizam as regiões; não são alertas municipais individualizados.
+  Comente o nome da sua cidade para receber a previsão atualizada. @previsaors
