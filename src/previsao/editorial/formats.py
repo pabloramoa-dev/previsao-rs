@@ -43,12 +43,13 @@ def abertura_chuva_24h(bloco, quando):
     ordem = sorted(afetados, key=lambda nome: (-afetados[nome], nome))
     pico = afetados[ordem[0]]
     volume = f'{pico:g}'.replace('.', ',')
-    nomes = ', '.join(ordem[:3])
-    if len(ordem) > 3:
-        nomes += ' e outras localidades'
+    # Curto (30/12/2026): até duas cidades na voz; as demais vão na legenda.
+    if len(ordem) > 2:
+        nomes = ', '.join(ordem[:2]) + ' e outras cidades'
+    else:
+        nomes = ' ou '.join(ordem)
     fala = (f'Se você mora em {nomes}, preste atenção! '
-            f'Grande volume de chuva previsto {quando}: até {volume} milímetros em 24 horas, '
-            f'com risco de alagamentos.')
+            f'Até {volume} milímetros de chuva {quando}, com risco de alagamentos.')
     return batida(fala, 'gancho', numero=f'{volume} mm',
                   sub='GRANDE VOLUME DE CHUVA · 24H', local=ordem[0],
                   destaque_local=True, alerta_chuva_24h=True, localidades=ordem)

@@ -12,7 +12,7 @@ def test_calor_ordem_e_limite():
     fala = fala_cinco_cidades(cidades())
     assert [fala.index(f'Cidade {i}') for i in range(6, 1, -1)] == sorted(fala.index(f'Cidade {i}') for i in range(6, 1, -1))
     assert 'Cidade 0' not in fala and 'Cidade 1' not in fala
-    assert 'máxima de 36 graus' in fala
+    assert fala.startswith('Máximas: Cidade 6, 36 graus; Cidade 5, 35;')
 
 
 def test_chuva_ordem_e_valores():
@@ -20,7 +20,8 @@ def test_chuva_ordem_e_valores():
     for i, c in enumerate(rows):
         c['chuva_mm'] = 70-i*10
     fala = fala_cinco_cidades(rows)
-    assert all(f"Cidade {i}: {70-i*10} milímetros" in fala for i in range(5))
+    assert fala == ('Chuva prevista: Cidade 0, 70 milímetros; Cidade 1, 60; '
+                    'Cidade 2, 50; Cidade 3, 40; Cidade 4, 30.')
     assert 'Cidade 5' not in fala and 'Cidade 6' not in fala
 
 
@@ -29,7 +30,7 @@ def test_misto_deduplicacao_e_ausentes():
     rows[0]['chuva_mm'] = 12.5
     rows[1]['chuva_mm'] = float('nan')
     fala = fala_cinco_cidades(rows + [rows[0]])
-    assert fala.startswith('Cidade 0: 12,5 milímetros')
+    assert fala.startswith('Chuva prevista: Cidade 0, 12,5 milímetros. Máximas: ')
     assert fala.count('Cidade 0') == 1
     assert fala.count('Cidade ') == 5
     assert 'nan' not in fala

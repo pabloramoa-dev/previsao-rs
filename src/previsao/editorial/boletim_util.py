@@ -1,12 +1,15 @@
 """Boletim útil — roteiro padrão da rede de previsão (aprovado em 10/12/2026).
 
 O que a pessoa precisa para decidir o dia, nesta ordem:
-  1. grande volume de chuva (>= 50 mm)    -> abre o Reel (regra da rede)
-  2. ONDE e A QUE HORAS chove              -> horário, nunca só "%"
-  3. quanto calor faz de verdade           -> sensação térmica, quando o dado existe
-  4. o quadro das regiões                  -> a voz detalha cinco cidades por chuva ou calor
-  5. uma dica prática                      -> guarda-chuva ou casaco
-  6. CTA curto                             -> a central de atendimento responde
+  1. abertura: grande volume de chuva (>= 50 mm) ou o resumo do dia, numa frase
+  2. o quadro das cidades, LOGO em seguida -> a voz detalha até cinco cidades
+  3. só o que o quadro não diz             -> comparação (18h), tempo seco, vento forte
+  4. uma dica prática                      -> guarda-chuva ou casaco
+  5. CTA curto                             -> a central de atendimento responde
+
+Direto ao quadro (30/12/2026): o Reel das 6h de 29/12 falou Maçambará três
+vezes e só mostrou o quadro aos 23 s. Cada cidade é falada UMA vez; hora da
+chuva e sensação térmica de cada cidade ficam no quadro e na legenda.
 
 Regras:
   - com vários modelos (ICON/ECMWF/GFS/MET), cada número é a MEDIANA deles;
@@ -23,6 +26,7 @@ Qualquer erro aqui também volta ao roteiro antigo (ver gerar_hf.py).
 from __future__ import annotations
 
 import math
+import re
 import sys
 from datetime import datetime
 import os
@@ -318,17 +322,27 @@ def comparacao(snapshot):
 
 
 # ------------------------------------------------------------- roteiro ---
-def fala_cinco_cidades(cidades):
+def ja_dita(nome, texto) -> bool:
+    """A cidade já foi falada? 'Rio Grande' não é 'Rio Grande do Sul'."""
+    return re.search(rf"(?<!\w){re.escape(nome)}(?!\w)(?!\s+d[aeo]s?\s+[A-ZÀ-Ý])",
+                     texto or '') is not None
+
+
+def fala_cinco_cidades(cidades, ditas=''):
     """Prioriza acumulados >= 2 mm; completa com as maiores máximas.
 
     Seleciona só linhas do quadro, sem repetir cidade nem inventar dados.
-    Quando cinco cidades têm chuva significativa, são as cinco mais chuvosas.
+    `ditas` = texto já narrado: cidade citada ali continua no quadro, mas não
+    é falada outra vez; a próxima da lista entra no lugar.
     """
     unicas = {}
     for cidade in cidades:
         if cidade.get('nome'):
             unicas.setdefault(cidade['nome'], cidade)
-    linhas = list(unicas.values())
+    validas = [c for c in unicas.values() if _n(c.get('chuva_mm')) or _n(c.get('max'))]
+    if not validas:
+        raise ValueError('quadro sem dados válidos para narrar')
+    linhas = [c for c in validas if not ja_dita(c['nome'], ditas)]
     chuva = sorted(
         [c for c in linhas if _n(c.get('chuva_mm')) and c['chuva_mm'] >= CHUVA_MM],
         key=lambda c: (-c['chuva_mm'], c['nome']))[:5]
@@ -336,14 +350,39 @@ def fala_cinco_cidades(cidades):
     calor = sorted(
         [c for c in linhas if c['nome'] not in nomes and _n(c.get('max'))],
         key=lambda c: (-c['max'], c['nome']))[:5 - len(chuva)]
+
     def numero(v):
         return f'{v:g}'.replace('.', ',')
-    frases = [f"{c['nome']}: {numero(c['chuva_mm'])} milímetros de chuva prevista."
-              for c in chuva]
-    frases += [f"{c['nome']}: máxima de {numero(c['max'])} graus." for c in calor]
-    if not frases:
-        raise ValueError('quadro sem dados válidos para narrar')
-    return ' '.join(frases)
+
+    def grupo(rotulo, itens, campo, unidade):
+        # A unidade só na primeira: repetir "milímetros de chuva prevista"
+        # em cada cidade deixava o quadro com 18 s.
+        partes = [f"{c['nome']}, {numero(c[campo])}" for c in itens]
+        partes[0] += f' {unidade}'
+        return f"{rotulo}: {'; '.join(partes)}."
+    frases = []
+    if chuva:
+        frases.append(grupo('Chuva prevista', chuva, 'chuva_mm', 'milímetros'))
+    if calor:
+        frases.append(grupo('Máximas', calor, 'max', 'graus'))
+    return ' '.join(frases) or 'Confira as outras cidades no quadro.'
+
+
+def sem_repetir_cidades(batidas):
+    """Refaz a fala do quadro sem as cidades que a voz já citou antes dele.
+
+    Usada também depois que o aviso do INMET entra na abertura das 18h.
+    """
+    saida, ditas = [], ''
+    for b in batidas:
+        cidades = (b.get('dados') or {}).get('cidades')
+        if b['tipo'] == 'resumo' and cidades:
+            fala = fala_cinco_cidades(cidades, ditas)
+            nova = batida(fala)
+            b = dict(b, fala=nova['fala'], legenda=nova['legenda'])
+        ditas += ' ' + b['fala']
+        saida.append(b)
+    return saida
 
 
 def batidas_util(snapshot, amanha, cidades):
@@ -366,7 +405,7 @@ def batidas_util(snapshot, amanha, cidades):
     calor_sens = s_max is not None and s_max >= 32 and s_max - t_max >= 3
     calor_forte = not calor_sens and t_max >= 35
 
-    b = []
+    b, depois = [], []         # `depois` = o que entra após o quadro
     # 1) abertura
     alerta = abertura_chuva_24h(bloco, quando)
     if alerta:
@@ -399,87 +438,35 @@ def batidas_util(snapshot, amanha, cidades):
             comp = comparacao(snapshot)
         except Exception:
             comp = ''
-        if comp:
+        if comp and alerta:        # com alerta na abertura, compara depois do quadro
+            depois.append(batida(comp, comparacao=True))
+        elif comp:
             b[0] = dict(b[0], fala=b[0]['fala'] + ' ' + comp, legenda=b[0]['legenda'] + ' ' + comp)
 
-    # 2) onde e a que horas chove (uma batida)
-    if grupos:
-        falas, legs, num, local = [], [], 'chuva', ''
-        for g in grupos[:2]:
-            outros = 'outros bairros' if _estado is None else 'outras cidades'
-            if g['tipo'] == 'lagos':
-                onde = 'na Região dos Lagos'
-            elif g['n'] > 3:
-                onde = _lista_em(g['nomes'] + [outros])
-            else:
-                onde = _lista_em(g['nomes'])
-            j = g['janela']
-            if j and j[0] == 'periodo' and not falas:
-                falas.append(f'{onde}, a chuva é mais provável {PER_FALA[j[1]]}')
-                legs.append(falas[-1])
-                num, local = j[1].replace('manha', 'manhã').upper(), g['nomes'][0].upper()
-            elif j and j[0] == 'periodo':
-                falas.append(f'{onde}, chuva {PER_FALA[j[1]]}')
-                legs.append(falas[-1])
-            elif j and j[1] and not falas:
-                falas.append(f'{onde}, a chuva é mais provável {faixa_falada(*j)}')
-                legs.append(f'{onde}, a chuva é mais provável {faixa_escrita(*j)}')
-                num, local = f'{_h(j[0])}h', g['nomes'][0].upper()
-            elif j and j[1]:
-                t = f'{onde}, a partir das {_h(j[0])}h'
-                falas.append(t.replace(f'{_h(j[0])}h', faixa_falada(j[0], j[1]).split(' às ')[0].split(' ', 1)[1]))
-                legs.append(t)
-            elif j:
-                t = f'{onde}, chuva em vários momentos do dia'
-                falas.append(t)
-                legs.append(t)
-            else:
-                t = (f'{onde}, pode ter pancada, mas os modelos ainda divergem' if com_prob
-                     else f'{onde}, pode chover em algum momento')
-                falas.append(t)
-                legs.append(t)
-        f, l = '; '.join(falas) + '.', '; '.join(legs) + '.'
-        sub = 'HORA DA CHUVA · ' + quando.upper()
-        if num == 'chuva':   # sem horário: mostra a chance (ou o volume) do 1º local citado
-            g0 = grupos[0]
-            loc0 = next((x for x in locs if NOMES_CURTOS.get(x['name'], x['name']) == g0['nomes'][0]), {})
-            p0, mm0 = consenso(loc0, 'rain_probability_pct'), loc0.get('rain_mm')
-            if com_prob and _n(p0):
-                num, sub = f'{round(p0)}%', 'CHANCE DE CHUVA · ' + quando.upper()
-            elif _n(mm0):
-                num, sub = f'{max(1, round(mm0))} mm', 'CHUVA PREVISTA · ' + quando.upper()
-            local = g0['nomes'][0].upper()
-        b.append(batida(f[0].upper() + f[1:], 'gancho', l[0].upper() + l[1:], numero=num,
-                        tema='chuva', sub=sub, local=local,
-                        destaque_local=True))   # protegido contra o corte de duração
-    elif _divergem(locs):
+    # 2) o quadro, logo depois da abertura. Hora da chuva e sensação térmica de
+    #    cada cidade estão nele: falar antes repetia cidades e atrasava o quadro.
+    fala = fala_cinco_cidades(cidades, ' '.join(x['fala'] for x in b))
+    b.append(batida(fala, 'resumo', cidades=cidades,
+                    titulo=('AMANHÃ' if amanha else 'HOJE') + ' NA REGIÃO'))
+    b.extend(depois)
+
+    def onde_falar(nome):
+        """Cidade ainda não falada; senão, só o estado (a tela mostra a cidade)."""
+        return _onde_geral() if ja_dita(nome, ' '.join(x['fala'] for x in b)) else _em(nome)
+
+    if not grupos and _divergem(locs):
         b.append(batida('Os modelos não concordam sobre chuva: pode ter pancada isolada. '
                         'Vale conferir de novo antes de sair.'))
 
-    # 3) calor de verdade
-    if calor_sens:
-        quentes = [(c['regiao'] if c.get('regiao') in PREP_REGIAO else c['nome']) for c in cidades
-                   if c.get('sensacao', 0) >= s_max - 1]
-        quentes = list(dict.fromkeys(quentes))
-        onde = ('em quase toda a região' if len(quentes) >= 4 else
-                _lista_em(quentes) if quentes else _onde_geral())
-        fala = f'Sensação de até {s_max} graus {onde}.'
-        b.append(batida(fala, 'gancho', numero=f'{s_max}°', tema='calor',
-                        sub='SENSAÇÃO TÉRMICA · ' + quando.upper(), destaque_local=True))
-    elif calor_forte:
-        quente = max(principais, key=lambda l: l.get('max_c') or -99)
-        b.append(batida(f"Calor forte: até {t_max} graus {_em(quente['name'])}.", 'gancho',
-                        numero=f'{t_max}°', tema='calor', sub='MÁXIMA · ' + quando.upper(),
-                        local=quente['name'].upper()))
-
-    # 3b) tempo seco (umidade mínima do INMET): vale no Centro-Oeste e no interior
+    # 3) tempo seco (umidade mínima do INMET): vale no Centro-Oeste e no interior
     secos = sorted([l for l in principais if _n((l.get('inmet') or {}).get('umidade_min'))
                     and l['inmet']['umidade_min'] <= UMIDADE_SECA],
                    key=lambda l: l['inmet']['umidade_min'])
     if secos:
         u = secos[0]['inmet']['umidade_min']
-        b.append(batida(f"Tempo seco: umidade de até {u} por cento {_em(secos[0]['name'])}.", 'gancho',
-                        f"Tempo seco: umidade de até {u}% {_em(secos[0]['name'])}.",
+        onde = onde_falar(secos[0]['name'])
+        b.append(batida(f"Tempo seco: umidade de até {u} por cento {onde}.", 'gancho',
+                        f"Tempo seco: umidade de até {u}% {onde}.",
                         numero=f'{u}%', tema='seco', sub='UMIDADE DO AR · ' + quando.upper(),
                         local=secos[0]['name'].upper()))
 
@@ -489,23 +476,18 @@ def batidas_util(snapshot, amanha, cidades):
     forte = None
     if raj and max(raj, key=lambda x: x[0])[0] >= RAJADA_KMH:
         v, l = max(raj, key=lambda x: x[0])
-        forte = (f'Vento forte: rajadas de até {v:g} quilômetros por hora {_em(l["name"])}.',
+        forte = (f'Vento forte: rajadas de até {v:g} quilômetros por hora {onde_falar(l["name"])}.',
                  f'rajadas de até {v:g} km/h · {l["name"]}')
     elif not raj and med and max(med, key=lambda x: x[0])[0] >= VENTO_MEDIO_KMH:
         v, l = max(med, key=lambda x: x[0])
-        forte = (f'Vento forte: até {v:g} quilômetros por hora {_em(l["name"])}.',
+        forte = (f'Vento forte: até {v:g} quilômetros por hora {onde_falar(l["name"])}.',
                  f'vento de até {v:g} km/h · {l["name"]}')
     if forte:
         b.append(batida(forte[0], 'alerta', titulo='VENTO FORTE', detalhe=forte[1]))
 
-    # 5) cinco destaques entre as cidades efetivamente exibidas.
-    fala = fala_cinco_cidades(cidades)
-    b.append(batida(fala, 'resumo', cidades=cidades,
-                    titulo=('AMANHÃ' if amanha else 'HOJE') + ' NA REGIÃO'))
-
-    # 6) uma dica prática
+    # 5) uma dica prática (com alerta de alagamento, guarda-chuva é óbvio)
     dicas = []
-    if grupos:
+    if grupos and not alerta:
         j = grupos[0]['janela']
         dicas.append('leve guarda-chuva se for sair ' + PER_FALA[j[1]] if j and j[0] == 'periodo'
                      else 'leve guarda-chuva se for sair ' + _periodo(_h(j[0])) if j and j[1]
@@ -515,7 +497,7 @@ def batidas_util(snapshot, amanha, cidades):
     if dicas:
         b.append(batida(_lista(dicas)[0].upper() + _lista(dicas)[1:] + '.'))
 
-    # 7) CTA curto
+    # 6) CTA curto
     b.append(batida(FALA_FINAL, 'cta',
                     chamada=CHAMADA_FINAL,
                     sub='Previsão todo dia às 6h e às 18h'))
@@ -570,6 +552,10 @@ def fonte_dos_dados(snapshot, amanha):
 
 def legenda_util(snapshot, batidas, amanha, assinatura='', hashtags=''):
     linhas = [batidas[0]['legenda'], '']
+    fortes = ((batidas[0].get('dados') or {}).get('localidades') or [])[2:12]
+    if fortes:      # 50 mm ou mais, além das duas cidades faladas na abertura
+        linhas.append('Chuva volumosa prevista também em: ' + _lista(fortes) + '.')
+    linhas += [x['legenda'] for x in batidas[1:] if (x.get('dados') or {}).get('comparacao')]
     for x in batidas[1:]:
         if x['tipo'] == 'gancho':
             linhas.append(('🌧️ ' if (x['dados'] or {}).get('tema') == 'chuva' else '🌡️ ') + x['legenda'])
@@ -582,7 +568,8 @@ def legenda_util(snapshot, batidas, amanha, assinatura='', hashtags=''):
             extra = f" · chuva {c['hora_chuva']}" if c.get('hora_chuva') else ''
             sens = f" · sensação {c['sensacao']}°" if c.get('sensacao') else ''
             linhas.append(f"📍 {c['nome']}: {c['min']:g}° a {c['max']:g}°{sens}{extra}")
-    dica = next((x for x in batidas[1:] if x['tipo'] == 'nenhum'), None)
+    dica = next((x for x in batidas[1:] if x['tipo'] == 'nenhum'
+                 and not (x.get('dados') or {}).get('comparacao')), None)
     if dica:
         linhas += ['', '💡 ' + dica['legenda']]
     cta = next((x for x in batidas if x['tipo'] == 'cta'), None)
