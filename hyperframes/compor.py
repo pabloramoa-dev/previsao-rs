@@ -380,12 +380,25 @@ def cena_abertura(p, cena, bat):
     return _scene(cena, p, CEUS.get(p["ceu"], CEUS["sol"])[0], miolo)
 
 
+def separar_numero_painel(valor):
+    """Preserva intervalos, sinal, decimal e unidade (sem concatenar extremos)."""
+    texto = str(valor).strip()
+    m = re.match(r"^([+-]?\d+(?:[.,]\d+)?)(?:\s*(?:[-–—]|a|até)\s*([+-]?\d+(?:[.,]\d+)?))?(.*)$", texto, re.IGNORECASE)
+    if not m:
+        return texto, "", False
+    inicio, fim, sufixo = m.groups()
+    if fim is not None:
+        return f"{inicio} a {fim}", sufixo, True
+    return inicio, sufixo, False
+
+
 def cena_numero(p, cena, bat):
     b = bat[cena["batidas"][0]]
     d = b["dados"]
     num = str(d.get("numero", ""))
-    digitos = "".join(ch for ch in num if ch.isdigit() or ch in ",.-")
-    sufixo = num[len(digitos):] if num.startswith(digitos) else ""
+    digitos, sufixo, intervalo = separar_numero_painel(num)
+    estilo_val = ' style="font-size:160px;top:580px"' if intervalo else ""
+    estilo_suf = ' style="font-size:112px"' if intervalo else ""
     chuva = "%" in sufixo or "CHUVA" in d.get("sub", "").upper()
     sid = cena["id"]
     if chuva:
@@ -414,7 +427,7 @@ def cena_numero(p, cena, bat):
  <div class="nu-veu"></div>
  <div class="nu-icone">{icone}</div>
  <div class="nu-rot" data-layout-allow-overlap="true">{esc(d.get("sub", ""))}</div>
- <div class="nu-val"><span class="nu-dig" data-alvo="{esc(digitos or 0)}">{esc(digitos or num)}</span><span class="nu-suf">{esc(sufixo)}</span></div>
+ <div class="nu-val"{estilo_val}><span class="nu-dig" data-alvo="{esc(digitos or 0)}">{esc(digitos or num)}</span><span class="nu-suf"{estilo_suf}>{esc(sufixo)}</span></div>
  {carimbo}'''
     return _scene(cena, p, bg, miolo)
 
