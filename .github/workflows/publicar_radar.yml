@@ -2,9 +2,8 @@ name: Publicar edição extraordinária do radar
 
 # Recebe do previsao-modelo (Radar de Ocorrências) uma edição já renderizada,
 # com o vídeo num Release público de lá, e publica neste perfil.
-# Duas travas: o radar só pede publicação com modo=publicacao, e AQUI só publica
-# de verdade com a variável do repositório RADAR_PUBLICAR diferente de false. Fora disso,
-# apenas confere a conta e a legenda (dry-run). Não mexe nos Reels diários.
+# No @previsaors a edição automática do radar NUNCA publica: só o resumo diário
+# de alertas das 14h vai ao ar. Aqui apenas confere. Não mexe nos Reels diários.
 
 on:
   repository_dispatch:
@@ -42,8 +41,10 @@ jobs:
       LEGENDA_B64: ${{ github.event.client_payload.legenda_b64 || inputs.legenda_b64 }}
       OCORRENCIA_ID: ${{ github.event.client_payload.id }}
       HANDLE: previsaors
-      # publica só se o radar mandou publicar (modo=publicacao) E este canal liberou (RADAR_PUBLICAR não é false)
-      PUBLICAR: ${{ (github.event_name == 'repository_dispatch' && github.event.client_payload.publicar == 'sim' && vars.RADAR_PUBLICAR != 'false') || (github.event_name == 'workflow_dispatch' && inputs.publicar) }}
+      # Regra do titular (24/12/2026): no @previsaors só o resumo diário das 14h
+      # publica alertas. Edição automática do radar é sempre conferência, mesmo
+      # com ocorrência confirmada (em 30/12 uma de granizo saiu às 0h18).
+      PUBLICAR: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar }}
     steps:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
