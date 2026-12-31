@@ -996,6 +996,42 @@
       "story_media_id": "17869440537694601",
       "reel_status": "published",
       "story_status": "published"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-ibicui-risco-alto-de-inundacao-em-manoel-viana-6b36550f0edf3",
+      "nivel": 2,
+      "tipo": "Inundação",
+      "fim": "2026-12-31T16:00:00-03:00",
+      "story_status": "published",
+      "reel_status": "published",
+      "lote": [
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-ibicui-risco-alto-de-inundacao-em-manoel-viana-6b36550f0edf3",
+          "nivel": 2,
+          "tipo": "Inundação",
+          "fim": "2026-12-31T16:00:00-03:00"
+        },
+        {
+          "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-ibicui-risco-alto-de-inundacao-em-manoel-viana-6b36550f0edf3-6b365e9d9a008",
+          "nivel": 2,
+          "tipo": "Inundação",
+          "fim": "2026-12-31T16:00:00-03:00"
+        }
+      ],
+      "media_id": "18128955136981198",
+      "publicado_em": "2026-12-31T13:51:56.118039-03:00",
+      "story_container": "18033984074747073",
+      "story_media_id": "18123180913818329"
+    },
+    {
+      "id_aviso": "dc-rs:defesa-civil-alerta-elevacao-do-rio-ibicui-risco-alto-de-inundacao-em-manoel-viana-6b36550f0edf3-6b365e9d9a008",
+      "nivel": 2,
+      "tipo": "Inundação",
+      "fim": "2026-12-31T16:00:00-03:00",
+      "media_id": "18128955136981198",
+      "story_media_id": "18123180913818329",
+      "reel_status": "published",
+      "story_status": "published"
     }
   ]
 }
