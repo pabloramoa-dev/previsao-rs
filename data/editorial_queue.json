@@ -41900,7 +41900,7 @@
     "created_at": "2026-12-31T05:42:33.156245-03:00",
     "expires_at": "2026-12-31T07:42:25-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -42002,7 +42002,7 @@
     "created_at": "2026-12-31T05:42:33.156245-03:00",
     "expires_at": "2026-12-31T07:42:25-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -42060,7 +42060,7 @@
     "created_at": "2026-12-31T05:42:33.156245-03:00",
     "expires_at": "2026-12-31T07:42:25-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -42094,7 +42094,7 @@
     "created_at": "2026-12-31T05:42:33.156245-03:00",
     "expires_at": "2026-12-31T07:42:25-03:00",
     "vetoes": [],
-    "status": "ready",
+    "status": "expired",
     "confidence": 79.2,
     "language": "forecast"
   },
@@ -42208,5 +42208,531 @@
       "duracao_s": 22.51,
       "capa_s": 0.55
     }
+  },
+  {
+    "format": "fim_de_semana",
+    "topic": "fim_de_semana",
+    "location_ids": [
+      "mariana_pimentel",
+      "feliz",
+      "progresso",
+      "boqueirao_do_leao",
+      "serafina_correa",
+      "jaquirana",
+      "mampituba",
+      "sao_pedro_do_sul",
+      "sao_vicente_do_sul",
+      "turucu",
+      "pejucara",
+      "nonoai"
+    ],
+    "facts": {
+      "mariana_pimentel": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "feliz": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "progresso": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "boqueirao_do_leao": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "serafina_correa": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mampituba": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_pedro_do_sul": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_vicente_do_sul": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "turucu": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pejucara": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nonoai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 4,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 5,
+      "novelty": 5
+    },
+    "extra": {
+      "dates": [
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "forecast": {
+        "2027-01-02": [
+          {
+            "id": "mariana_pimentel",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "feliz",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "progresso",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "boqueirao_do_leao",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "serafina_correa",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "jaquirana",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mampituba",
+            "max_c": 23,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_pedro_do_sul",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_vicente_do_sul",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "turucu",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pejucara",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nonoai",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ],
+        "2027-01-03": [
+          {
+            "id": "mariana_pimentel",
+            "max_c": 27,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "feliz",
+            "max_c": 32,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "progresso",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "boqueirao_do_leao",
+            "max_c": 24,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "serafina_correa",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "jaquirana",
+            "max_c": 28,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "mampituba",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_pedro_do_sul",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "sao_vicente_do_sul",
+            "max_c": 26,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "turucu",
+            "max_c": 25,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "pejucara",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          },
+          {
+            "id": "nonoai",
+            "max_c": 29,
+            "rain_probability_pct": null,
+            "wind_gust_max_kmh": null
+          }
+        ]
+      }
+    },
+    "total": 20,
+    "classification": "reel_priority",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "56e5ec111465e2007dd6",
+    "dedupe_key": "cb5edcd87fc022d458c38d6912b8c520adc0ad87356b0b18a5ca4cecb309ab05",
+    "created_at": "2026-12-31T18:06:55.094291-03:00",
+    "expires_at": "2026-12-31T20:06:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "amanha_no_estado",
+    "topic": "amanha",
+    "location_ids": [
+      "mariana_pimentel",
+      "feliz",
+      "progresso",
+      "boqueirao_do_leao",
+      "serafina_correa",
+      "jaquirana",
+      "mampituba",
+      "sao_pedro_do_sul",
+      "sao_vicente_do_sul",
+      "turucu",
+      "pejucara",
+      "nonoai"
+    ],
+    "facts": {
+      "mariana_pimentel": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "feliz": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "progresso": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "boqueirao_do_leao": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "serafina_correa": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mampituba": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_pedro_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_vicente_do_sul": {
+        "max_c": 26,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "turucu": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pejucara": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nonoai": {
+        "max_c": 27,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 4,
+      "novelty": 3
+    },
+    "extra": {
+      "date": "2027-01-01"
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "noite",
+    "character": "bia",
+    "hook_key": "21b3abc7ba6029a62b84",
+    "dedupe_key": "0cc3835d8cea152a01611790e20762ff8164057a6975460a8f62322d198485f4",
+    "created_at": "2026-12-31T18:06:55.094291-03:00",
+    "expires_at": "2026-12-31T20:06:36-03:00",
+    "vetoes": [],
+    "status": "published",
+    "confidence": 81.6,
+    "language": "forecast",
+    "claimed_at": "2026-12-31T18:09:07-03:00",
+    "published_at": "2026-12-31T18:09:50-03:00",
+    "media_id": "17974962306264866",
+    "retencao": {
+      "versao": "gancho_factual_v2",
+      "gancho": "Amanhã no Rio Grande do Sul: máximas entre 21 e 27 graus e chuva em vários momentos do dia. A temperatura fica parecida com a de hoje.",
+      "tema": "chuva",
+      "cta": "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atualizada.",
+      "duracao_s": 26.47,
+      "capa_s": 0.55
+    }
+  },
+  {
+    "format": "chove_onde",
+    "topic": "temperatura",
+    "location_ids": [
+      "jaquirana",
+      "nonoai"
+    ],
+    "facts": {
+      "jaquirana": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nonoai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 5,
+      "urgency": 2,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 5
+    },
+    "extra": {
+      "contrast": {
+        "spread": 6.0,
+        "threshold": 4,
+        "relevant": true,
+        "crosses_gust_threshold": false,
+        "low": {
+          "id": "jaquirana",
+          "name": "Jaquirana",
+          "value": 19.0
+        },
+        "high": {
+          "id": "nonoai",
+          "name": "Nonoai",
+          "value": 25.0
+        },
+        "available_locations": 12
+      }
+    },
+    "total": 18,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "a3f02977b2a4a150f697",
+    "dedupe_key": "c6b1ed3415961f60acc67af8414e7126f6e026ba41ea3fd3ab3fbb2248178f90",
+    "created_at": "2026-12-31T18:06:55.094291-03:00",
+    "expires_at": "2026-12-31T20:06:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
+  },
+  {
+    "format": "antes_de_sair",
+    "topic": "resumo",
+    "location_ids": [
+      "mariana_pimentel",
+      "feliz",
+      "progresso",
+      "boqueirao_do_leao",
+      "serafina_correa",
+      "jaquirana",
+      "mampituba",
+      "sao_pedro_do_sul",
+      "sao_vicente_do_sul",
+      "turucu",
+      "pejucara",
+      "nonoai"
+    ],
+    "facts": {
+      "mariana_pimentel": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "feliz": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "progresso": {
+        "max_c": 22,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "boqueirao_do_leao": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "serafina_correa": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "jaquirana": {
+        "max_c": 19,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "mampituba": {
+        "max_c": 21,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_pedro_do_sul": {
+        "max_c": 23,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "sao_vicente_do_sul": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "turucu": {
+        "max_c": 20,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "pejucara": {
+        "max_c": 24,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      },
+      "nonoai": {
+        "max_c": 25,
+        "rain_probability_pct": null,
+        "wind_gust_max_kmh": null
+      }
+    },
+    "parts": {
+      "utility": 3,
+      "urgency": 3,
+      "contrast": 3,
+      "shareability": 3,
+      "novelty": 3
+    },
+    "extra": {},
+    "total": 15,
+    "classification": "reel",
+    "turno": "manha",
+    "character": "bira",
+    "hook_key": "264d99cb392e7eefcf9b",
+    "dedupe_key": "7f5eaf2cb552199e9c95002e4783d81b91d09fbab4dd22425d619d38208eadab",
+    "created_at": "2026-12-31T18:06:55.094291-03:00",
+    "expires_at": "2026-12-31T20:06:36-03:00",
+    "vetoes": [],
+    "status": "ready",
+    "confidence": 81.6,
+    "language": "forecast"
   }
 ]
