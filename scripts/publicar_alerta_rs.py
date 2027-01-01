@@ -35,7 +35,7 @@ def publicar(a):
     rec=next((x for x in h["registros"] if str(x["id_aviso"])==str(d["id_aviso"]) and x["nivel"]==d["nivel"]),None)
     if rec is None:
         rec={k:d[k] for k in ("id_aviso","nivel","tipo","fim")}
-        rec.update(story_status="pending",reel_status="pending",lote=d.get("lote",[]))
+        rec.update(story_status="pending",reel_status="pending",lote=d.get("lote",[]),assinatura=d.get("assinatura"))
         h["registros"].append(rec)
     if not rec.get("media_id"):
         mid=procurar(marker)

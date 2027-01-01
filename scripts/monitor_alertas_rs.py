@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 from scripts.defesa_civil_portal_rs import consultar_portal
+import cap_sul
 TZ=ZoneInfo("America/Sao_Paulo")
 URL="https://apiprevmet3.inmet.gov.br/avisos/ativos"
 IDAP="https://idapfile.mdr.gov.br/idap/api/rss/cap"
@@ -49,53 +50,27 @@ def normalizar(payload,agora=None):
                     "municipios_rs":len(ibges),"geocodes_rs":ibges,"municipios_texto":str(a.get("municipios") or ""),
                     "riscos":a.get("riscos"),"instrucoes":a.get("instrucoes"),"fonte":URL,"orgao":"INMET"})
     return out
+def converter_cap(a):
+    orgao="INMET" if a["fonte"]=="INMET" else "Defesa Civil"
+    return dict(id_aviso=str(a.get("lista_id") or a["id"]) if orgao=="INMET" else "idap:"+a["id"],
+        tipo=a["evento"],severidade={"Minor":"Perigo potencial","Moderate":"Perigo potencial","Severe":"Perigo","Extreme":"Grande perigo"}[a["severidade"]],
+        inicio=a["inicio"],fim=a["fim"],emitido_em=a["emitido_em"],municipios_rs=len(a["codigos"]),geocodes_rs=a["codigos"],
+        cidades=a["cidades"],municipios_texto="",riscos=a["descricao"],instrucoes=a["instrucoes"],
+        fonte=a["url"],orgao=orgao,cap_urgente=cap_sul.urgente(a,datetime.now(TZ)),assinatura=cap_sul.assinatura(a))
+
 def normalizar_cap(raw, agora):
-    root=ET.fromstring(raw)
-    alertas=list(root.iter(NS+"alert"))
-    if not alertas and root.tag not in ("{http://www.w3.org/2005/Atom}feed","rss"):
-        raise ValueError("Formato IDAP não reconhecido")
-    out=[]
-    for a in alertas:
-        def campo(n): return (a.findtext(NS+n) or "").strip()
-        if campo("status")!="Actual" or campo("scope")!="Public" or campo("msgType") not in ("Alert","Update"):
-            continue
-        for info in a.findall(NS+"info"):
-            def d(n): return (info.findtext(NS+n) or "").strip()
-            if "defesa civil" not in (d("senderName")+" "+campo("sender")).casefold():
-                continue
-            tipo=d("event")
-            if not any(k in tipo.casefold() for k in PALAVRAS): continue
-            sev={"Minor":"Perigo potencial","Moderate":"Perigo potencial","Severe":"Perigo","Extreme":"Grande perigo"}.get(d("severity"))
-            if not sev: continue
-            try:
-                ini=datetime.fromisoformat(d("onset") or d("effective") or campo("sent"))
-                fim=datetime.fromisoformat(d("expires"))
-                if not ini.tzinfo or not fim.tzinfo or not agora<fim or ini>=fim or ini>agora+timedelta(hours=24): continue
-            except ValueError: continue
-            codes=set()
-            for area in info.findall(NS+"area"):
-                for geo in area.findall(NS+"geocode"):
-                    nome=(geo.findtext(NS+"valueName") or "").casefold()
-                    val=(geo.findtext(NS+"value") or "").strip()
-                    if ("ibge" in nome or "brasil" in nome) and re.fullmatch(r"43\d{5}",val):
-                        codes.add(val)
-            if not codes or not campo("identifier"): continue
-            out.append(dict(id_aviso="idap:"+campo("identifier"),tipo=tipo,severidade=sev,
-                inicio=ini.astimezone(TZ).isoformat(),fim=fim.astimezone(TZ).isoformat(),
-                municipios_rs=len(codes),geocodes_rs=sorted(codes),municipios_texto="",
-                riscos=d("description"),instrucoes=d("instruction"),fonte=IDAP,orgao="Defesa Civil"))
-    return out
+    return [converter_cap(a) for a in cap_sul.ler(cap_sul.raiz(raw),agora,cap_sul.cadastro(),"RS","Defesa Civil (IDAP)")]
 
 def consultar_defesa_civil(agora):
     resultado={"portal":PORTAL,"feed":IDAP,"status":"indisponivel","avisos":[]}
     try:
-        req=Request(IDAP,headers={"User-Agent":"previsaors/1.0"})
-        with urlopen(req,timeout=35) as response:
-            raw=response.read(30_000_001)
-            if len(raw)>30_000_000: raise ValueError("Feed excedeu limite")
-        resultado.update(status="ok",avisos=normalizar_cap(raw,agora))
+        aa, erros=cap_sul.consultar(agora,cap_sul.cadastro(),"RS","Defesa Civil (IDAP)")
+        resultado.update(status="parcial" if erros else "ok",avisos=[converter_cap(a) for a in aa],pendencias=erros)
+        if erros:
+            for a in resultado["avisos"]:a["cap_urgente"]=False
     except Exception as e:
         resultado["erro"]=type(e).__name__
+    if os.getenv("RS_ALERTA_URGENTE")=="true":return resultado
     try:
         req=Request(PORTAL,headers={"User-Agent":"previsaors/1.0"})
         with urlopen(req,timeout=25) as response:
@@ -120,14 +95,24 @@ def main():
     req=Request(URL,headers={"User-Agent":"previsaors/1.0 (github.com/pabloramoa-dev/previsao-rs)"})
     now=datetime.now(TZ)
     inmet_status="ok"
+    rapido=os.getenv("RS_ALERTA_URGENTE")=="true"
     try:
-        with urlopen(req,timeout=35) as r:payload=json.load(r)
-        avisos=normalizar(payload,now)
+        aa,erros=cap_sul.consultar(now,cap_sul.cadastro(),"RS","INMET")
+        avisos=[converter_cap(a) for a in aa]
+        if erros:
+            inmet_status="parcial"
+            print("INMET revisão:",erros)
+            for a in avisos:a["cap_urgente"]=False
     except Exception as e:
         inmet_status="indisponivel:"+type(e).__name__
         avisos=[]
+        if not rapido:
+            try:
+                with urlopen(req,timeout=35) as r:avisos=normalizar(json.load(r),now)
+                inmet_status="lista_sem_cap"
+            except Exception:pass
     defesa=consultar_defesa_civil(now)
-    portal_avisos, portal_status=consultar_portal(now)
+    portal_avisos, portal_status=([],"não consultado no plantão CAP") if rapido else consultar_portal(now)
     defesa["avisos_portal"]=portal_avisos
     defesa["alertas_html_status"]=portal_status
     avisos+=defesa["avisos"]+portal_avisos
@@ -161,6 +146,7 @@ def main():
     riscos=json.loads(riscos_path.read_text(encoding="utf-8"))
     hidro={"fonte":riscos["portal_hidrologia"],"bacias":riscos["bacias"],"status":"revisao_humana_necessaria","cotas_verificadas":False}
     try:
+        if rapido:raise ValueError("plantão CAP")
         with urlopen(Request(hidro["fonte"],headers={"User-Agent":"previsaors/2.0"}),timeout=20) as response:
             hidro["portal_http"]=response.status
     except Exception as e:

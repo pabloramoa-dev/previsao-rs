@@ -44,8 +44,9 @@ jobs:
       # Regra do titular (24/12/2026): no @previsaors só o resumo diário das 14h
       # publica alertas. Edição automática do radar é sempre conferência, mesmo
       # com ocorrência confirmada (em 30/12 uma de granizo saiu às 0h18).
-      PUBLICAR: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar }}
+      PUBLICAR: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.publicar == 'sim' && contains(github.event.client_payload.id, '-oficialrs_') && vars.AUTOMATION_ENABLED == 'true' }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Publicador do radar (previsao-modelo, público)
@@ -59,6 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$LEGENDA_B64" | base64 -d > /tmp/LEGENDA.txt
+          if [[ -f data/meta_auth_bloqueio.json && "$PUBLICAR" == "true" ]]; then echo "::error::Trava Meta ativa"; exit 1; fi
           ref=""
           if [[ "$PUBLICAR" == "true" ]]; then
             # Trava por ocorrência e versão editorial; não bloqueia novos fatos.
@@ -78,6 +80,7 @@ jobs:
             --legenda /tmp/LEGENDA.txt --handle "$HANDLE" ${CAPA_URL:+--capa-url "$CAPA_URL"} $EXTRA \
             | tee -a "$GITHUB_STEP_SUMMARY"
           if [[ -n "$ref" ]]; then
-            # Só registra após o publicador confirmar a mídia na Meta.
+            # Só registra após confirmação explícita do ID Meta.
+            grep -Eq '^(PUBLICADO|DUPLICADA) media_id=[0-9]+( |$)' "$GITHUB_STEP_SUMMARY" || { echo "::error::Sem recibo Meta; não registrar"; exit 1; }
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/$ref" -f "sha=$GITHUB_SHA" --silent
           fi

@@ -24,6 +24,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import yaml
+from cap_sul import assinatura
 
 TZ = ZoneInfo("America/Sao_Paulo")
 ROOT = Path(__file__).resolve().parents[1]
@@ -282,11 +283,29 @@ def decidir(a) -> None:
     # Política de alertas (10/12/2026): amarelo não vira vídeo. RS_ALERTA_SEVERO_APENAS=false volta ao antigo.
     if os.getenv("RS_ALERTA_SEVERO_APENAS", "true") == "true":
         avisos = [v for v in avisos if nivel(v.get("severidade")) >= 2 or str(v.get("orgao", "")).casefold().startswith("defesa civil")]
+    urgente = os.getenv("RS_ALERTA_URGENTE") == "true"
+    if urgente:
+        avisos = [v for v in avisos if v.get("cap_urgente") is True and nivel(v.get("severidade")) >= 2]
+    # Por aviso/nível ou assinatura semântica; recibo incerto reserva todo o lote.
+    feitos={}
+    for r in historico.get("registros",[]):
+        if r.get("media_id") or r.get("reel_status")=="unknown" or "reel_status" not in r:
+            for x in [r]+r.get("lote",[]):
+                for k in (str(x.get("id_aviso")),x.get("assinatura")):
+                    if k:feitos[k]=max(feitos.get(k,0),int(x.get("nivel",1)))
+    novos=[]
+    pendentes={(str(r["id_aviso"]),int(r.get("nivel",1))) for r in historico.get("registros",[]) if r.get("story_status")=="pending" and r.get("media_id")}
+    for v in avisos:
+        v.setdefault("assinatura",assinatura(v))
+        n=nivel(v.get("severidade"))
+        if n>max(feitos.get(str(v["id_aviso"]),0),feitos.get(v["assinatura"],0)) or (str(v["id_aviso"]),n) in pendentes:
+            novos.append(v)
+    avisos=novos
     aviso = escolher(avisos, historico)
     limite_dia = False
     try:  # no máximo 1 alerta por dia; vermelho fura o limite
         from politica_alertas import publicados_hoje, _limite
-        if aviso and int(os.getenv("ALERTA_LIMITE_DIA", "0")) > 0 and nivel(aviso.get("severidade")) < 3 and publicados_hoje(agora) >= _limite():
+        if aviso and not urgente and int(os.getenv("ALERTA_LIMITE_DIA", "0")) > 0 and nivel(aviso.get("severidade")) < 3 and publicados_hoje(agora) >= _limite():
             aviso, limite_dia = None, True
     except ImportError:
         pass
@@ -299,8 +318,8 @@ def decidir(a) -> None:
         out.with_name('LISTA_COMPLETA.txt').write_text(lista,encoding='utf-8')
         decisao.update(seguir="sim", roteiro=str(out), id_aviso=str(aviso["id_aviso"]),
                        nivel=nivel(aviso.get("severidade")), tipo=aviso["tipo"],
-                       severidade=aviso.get("severidade"), fim=min(v["fim"] for v in avisos),
-                       lote=[dict(id_aviso=str(v["id_aviso"]),nivel=nivel(v.get("severidade")),tipo=v["tipo"],fim=v["fim"]) for v in avisos])
+                       severidade=aviso.get("severidade"), assinatura=aviso.get("assinatura"), fim=min(v["fim"] for v in avisos),
+                       lote=[dict(id_aviso=str(v["id_aviso"]),nivel=nivel(v.get("severidade")),tipo=v["tipo"],fim=v["fim"],assinatura=v["assinatura"]) for v in avisos])
     else:
         decisao["motivo"] = ("limite de 1 alerta por dia já atingido" if limite_dia else
                              "nenhum aviso laranja ou vermelho vigente" if not avisos else "avisos vigentes já publicados")

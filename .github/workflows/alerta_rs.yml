@@ -7,6 +7,7 @@ name: Resumo diário de alertas — 14h BRT
 on:
   schedule:
     - cron: '0 17 * * *' # 14h BRT
+    - cron: '8,23,38,53 * * * *' # Plantão CAP urgente a cada 15 min
   push:
     paths:
       - '.github/workflows/alerta_rs.yml'
@@ -15,6 +16,9 @@ on:
       - 'scripts/alerta_auto_rs.py'
       - 'scripts/publicar_alerta_rs.py'
       - 'tests/test_alerta_rs_rede.py'
+      - 'tests/test_cap_sul.py'
+      - 'cap_sul.py'
+      - 'data/sedes_cap.json'
   # Gatilho principal: cron-job.org às 13h40 (Brasília), POST /dispatches
   # {"event_type":"alertas"}. O agendamento do GitHub atrasa horas: fica de reserva.
   repository_dispatch:
@@ -34,6 +38,7 @@ env:
   ALVO: "14:00"
   PRAZO: "18:00"
   FUSO_UTC: "-3"
+  RS_ALERTA_URGENTE: ${{ github.event_name == 'schedule' && github.event.schedule == '8,23,38,53 * * * *' && 'true' || 'false' }}
 
 jobs:
   prechecagem:
@@ -56,7 +61,12 @@ jobs:
           if [[ "$HORA" < "1400" || "$HORA" > "1759" ]]; then
             export RS_ALERTA_SEVERO_APENAS=true
           fi
-          python fontes_reserva.py --ate 15:00 -- scripts.monitor_alertas_rs --e scripts.alerta_auto_rs decidir
+          if [[ "$RS_ALERTA_URGENTE" == "true" ]]; then
+            python -m scripts.monitor_alertas_rs
+            python -m scripts.alerta_auto_rs decidir
+          else
+            python fontes_reserva.py --ate 15:00 -- scripts.monitor_alertas_rs --e scripts.alerta_auto_rs decidir
+          fi
   alerta:
     needs: prechecagem
     if: ${{ always() && ((github.event_name != 'schedule' && github.event_name != 'repository_dispatch') || (vars.AUTOMATION_ENABLED == 'true' && needs.prechecagem.outputs.seguir == 'sim')) }}
@@ -72,6 +82,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
 
+      - name: Testes CAP em push (sem publicação)
+        if: github.event_name == 'push'
+        run: |
+          pip install -q pytest requests PyYAML
+          python -m pytest -q tests/test_cap_sul.py
       - name: Publicar nesta execução?
         id: modo
         env:
@@ -95,10 +110,10 @@ jobs:
           echo "publicar=$P" >> "$GITHUB_OUTPUT"
 
       - name: Consultar avisos oficiais do INMET e Defesa Civil
-        if: ${{ steps.modo.outputs.publicar != 'atrasado' }}
+        if: ${{ steps.modo.outputs.publicar == 'true' || github.event_name == 'workflow_dispatch' }}
         run: |
           pip install -q PyYAML requests
-          python fontes_reserva.py -- scripts.monitor_alertas_rs
+          if [[ "$RS_ALERTA_URGENTE" == "true" ]]; then python -m scripts.monitor_alertas_rs; else python fontes_reserva.py -- scripts.monitor_alertas_rs; fi
 
       - name: Há aviso inédito?
         id: decisao
