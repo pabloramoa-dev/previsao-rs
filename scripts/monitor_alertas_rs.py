@@ -17,7 +17,7 @@ NS="{urn:oasis:names:tc:emergency:cap:1.2}"
 # Tudo o que o INMET emite e afeta o RS: temporal, granizo, chuva volumosa,
 # alagamento/inundação, vento (incl. tornado e ciclone), frio, calor e mar.
 PALAVRAS=("tempestade","temporal","chuva","acumulado","granizo","inunda","alaga","enchente","deslizamento",
-          "vendaval","ventos costeiros","tornado","ciclone","ressaca","geada","onda de frio","declínio de temperatura",
+          "vendaval","vento","enxurrada","tornado","ciclone","ressaca","geada","onda de frio","declínio de temperatura",
           "declinio de temperatura","onda de calor","baixa umidade","neve")
 def lista(v):
     if isinstance(v,list):return [str(s).strip() for s in v]
@@ -50,6 +50,9 @@ def normalizar(payload,agora=None):
                     "municipios_rs":len(ibges),"geocodes_rs":ibges,"municipios_texto":str(a.get("municipios") or ""),
                     "riscos":a.get("riscos"),"instrucoes":a.get("instrucoes"),"fonte":URL,"orgao":"INMET"})
     return out
+def evento_meteorologico(a):
+    return any(cap_sul.norm(k) in cap_sul.norm(a["evento"]) for k in PALAVRAS)
+
 def converter_cap(a):
     orgao="INMET" if a["fonte"]=="INMET" else "Defesa Civil"
     return dict(id_aviso=str(a.get("lista_id") or a["id"]) if orgao=="INMET" else "idap:"+a["id"],
@@ -59,13 +62,13 @@ def converter_cap(a):
         fonte=a["url"],orgao=orgao,cap_urgente=cap_sul.urgente(a,datetime.now(TZ)),assinatura=cap_sul.assinatura(a))
 
 def normalizar_cap(raw, agora):
-    return [converter_cap(a) for a in cap_sul.ler(cap_sul.raiz(raw),agora,cap_sul.cadastro(),"RS","Defesa Civil (IDAP)")]
+    return [converter_cap(a) for a in cap_sul.ler(cap_sul.raiz(raw),agora,cap_sul.cadastro(),"RS","Defesa Civil (IDAP)") if evento_meteorologico(a)]
 
 def consultar_defesa_civil(agora):
     resultado={"portal":PORTAL,"feed":IDAP,"status":"indisponivel","avisos":[]}
     try:
         aa, erros=cap_sul.consultar(agora,cap_sul.cadastro(),"RS","Defesa Civil (IDAP)")
-        resultado.update(status="parcial" if erros else "ok",avisos=[converter_cap(a) for a in aa],pendencias=erros)
+        resultado.update(status="parcial" if erros else "ok",avisos=[converter_cap(a) for a in aa if evento_meteorologico(a)],pendencias=erros)
         if erros:
             for a in resultado["avisos"]:a["cap_urgente"]=False
     except Exception as e:
@@ -98,7 +101,7 @@ def main():
     rapido=os.getenv("RS_ALERTA_URGENTE")=="true"
     try:
         aa,erros=cap_sul.consultar(now,cap_sul.cadastro(),"RS","INMET")
-        avisos=[converter_cap(a) for a in aa]
+        avisos=[converter_cap(a) for a in aa if evento_meteorologico(a)]
         if erros:
             inmet_status="parcial"
             print("INMET revisão:",erros)
@@ -113,8 +116,9 @@ def main():
             except Exception:pass
     defesa=consultar_defesa_civil(now)
     portal_avisos, portal_status=consultar_portal(now)
+    sedes=cap_sul.cadastro()
     for a in portal_avisos:
-        a["cidades"]=[cap_sul.cadastro()[c][0] for c in a["geocodes_rs"] if c in cap_sul.cadastro()]
+        a["cidades"]=[sedes[c][0] for c in a["geocodes_rs"] if c in sedes]
         a["assinatura"]=cap_sul.assinatura(a)
         a["cap_urgente"]=cap_sul.urgente(dict(a,evento=a["tipo"],severidade={"Perigo":"Severe","Grande perigo":"Extreme"}.get(a["severidade"],""),emitido_em=a["inicio"]),now)
     defesa["avisos_portal"]=portal_avisos
