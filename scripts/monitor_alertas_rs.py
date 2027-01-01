@@ -112,7 +112,11 @@ def main():
                 inmet_status="lista_sem_cap"
             except Exception:pass
     defesa=consultar_defesa_civil(now)
-    portal_avisos, portal_status=([],"não consultado no plantão CAP") if rapido else consultar_portal(now)
+    portal_avisos, portal_status=consultar_portal(now)
+    for a in portal_avisos:
+        a["cidades"]=[cap_sul.cadastro()[c][0] for c in a["geocodes_rs"] if c in cap_sul.cadastro()]
+        a["assinatura"]=cap_sul.assinatura(a)
+        a["cap_urgente"]=cap_sul.urgente(dict(a,evento=a["tipo"],severidade={"Perigo":"Severe","Grande perigo":"Extreme"}.get(a["severidade"],""),emitido_em=a["inicio"]),now)
     defesa["avisos_portal"]=portal_avisos
     defesa["alertas_html_status"]=portal_status
     avisos+=defesa["avisos"]+portal_avisos
