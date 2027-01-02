@@ -44,7 +44,8 @@ jobs:
       # Regra do titular (24/12/2026): no @previsaors só o resumo diário das 14h
       # publica alertas. Edição automática do radar é sempre conferência, mesmo
       # com ocorrência confirmada (em 30/12 uma de granizo saiu às 0h18).
-      PUBLICAR: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.publicar == 'sim' && contains(github.event.client_payload.id, '-oficialrs_') && vars.AUTOMATION_ENABLED == 'true' }}
+      # 02/01/2027: o titular mandou desligar toda publicação automática do radar.
+      PUBLICAR: 'false'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

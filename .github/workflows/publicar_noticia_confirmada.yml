@@ -12,7 +12,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publicar:
-    if: github.event.client_payload.publicar == 'sim' && vars.RADAR_PUBLICAR != 'false' && vars.AUTOMATION_ENABLED == 'true'
+    # 02/01/2027: o titular mandou desligar a publicação automática do radar neste perfil.
+    if: false && github.event.client_payload.publicar == 'sim' && vars.RADAR_PUBLICAR != 'false' && vars.AUTOMATION_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
