@@ -22,6 +22,9 @@
     ".github/workflows/alerta_rs.yml": [
       "previsao-modelo"
     ],
+    ".github/workflows/publicar_noticia_confirmada.yml": [
+      "previsao-modelo"
+    ],
     ".github/workflows/publicar_radar.yml": [
       "previsao-modelo"
     ],
